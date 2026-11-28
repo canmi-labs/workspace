@@ -1,7 +1,8 @@
 /** The author's account name kept out of code's structure, `account-name` in naming.res. */
 let name = "canmi21"
 let kinds = [".res", ".ts", ".tsx", ".js", ".mjs", ".rs", ".svelte"]
-let literal = mark => `${mark}(?:[^${mark}\\\\\\n]|\\\\.)*${mark}`
+/** A string literal, a backslash escaping any character, a continuation's newline among them. */
+let literal = mark => `${mark}(?:[^${mark}\\\\\\n]|\\\\[\\s\\S])*${mark}`
 let strings = RegExp.fromString(
   ["\\x22", "\\x27", "\\x60"]->Array.map(literal)->Array.join("|"),
   ~flags="g",

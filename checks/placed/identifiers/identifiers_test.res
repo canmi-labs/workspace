@@ -16,6 +16,9 @@ describe("the author's account name", () => {
     expect(Account.problems(`let a = "line\nbreak"\nlet ${name} = 1`, ~file="a.res"))->toEqual([
       say(3, `${name} is in an identifier`),
     ])
+    expect(
+      Account.problems(`let a = "one\\\n\t${name}/web\\\n\ttwo";\nlet b = 1;`, ~file="a.rs"),
+    )->toEqual([])
   })
 
   test("is never what code decides by", () => {
