@@ -116,7 +116,7 @@ let problems = () => problemsIn(items, ~rules=Rules.all, ~statuses=statuses(), ~
 
 let red = text => Node.envOn("NO_COLOR") ? text : `\u001b[31m${text}\u001b[0m`
 
-/** Each item, or those naming `repo`, one line each, the due first. */
+/** Each item not parked, or those naming `repo`, one line each, the due first. */
 let shown = (~repo: option<string>) => {
   let known = statuses()
   let due = item =>
@@ -127,7 +127,7 @@ let shown = (~repo: option<string>) => {
     | Some(Author) | None => false
     }
   items
-  ->Array.filter(item => item.waits->Option.isSome)
+  ->Array.filter(item => item.waits->Option.isSome && !(item.parked->Option.getOr(false)))
   ->Array.filter(item => repo->Option.mapOr(true, name => item.repos->Array.includes(name)))
   ->Array.toSorted((a, b) => (due(a) ? 0. : 1.) -. (due(b) ? 0. : 1.))
   ->Array.map(item => {

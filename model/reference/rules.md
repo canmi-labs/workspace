@@ -10,5 +10,5 @@
 - [Format](rules-format.md), 7 rules
 - [Voice](rules-voice.md), 4 rules
 - [Readme](rules-readme.md), 2 rules
-- [Planning](rules-planning.md), 6 rules
+- [Planning](rules-planning.md), 7 rules
 - [Delegation](rules-delegation.md), 44 rules

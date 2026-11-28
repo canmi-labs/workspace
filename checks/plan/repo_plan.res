@@ -45,7 +45,20 @@ let split = reference =>
 /** An item's id as shown, always with its repository. */
 let label = id => id->String.includes(":") ? id : `workspace:${id}`
 
-let itemKeys = ["id", "says", "repos", "after", "holds", "why", "waits", "needs", "delivers"]
+let itemKeys = [
+  "id",
+  "says",
+  "repos",
+  "after",
+  "holds",
+  "why",
+  "waits",
+  "needs",
+  "delivers",
+  "line",
+  "defect",
+  "parked",
+]
 
 let text = (table: dict<JSON.t>, name, ~at) =>
   switch table->Dict.get(name) {
@@ -96,6 +109,25 @@ let waitsOf = (table: dict<JSON.t>, ~at): option<until> =>
   | Some(String("author")) => Some(Author)
   | Some(Object(waiting)) => Some(Closes(text(waiting, "closes", ~at)))
   | Some(_) => bad(`${at}: waits is not "author" or {"closes": id}`)
+  }
+
+let lineOf = (table: dict<JSON.t>, ~at): option<line> =>
+  switch table->Dict.get("line") {
+  | None => None
+  | Some(String(name)) =>
+    switch Plan.lines->Array.find(((one, _)) => one == name) {
+    | Some((_, line)) => Some(line)
+    | None => bad(`${at}: line ${name} is not one of monoflake, webstack, side`)
+    }
+  | Some(_) => bad(`${at}: line is no text`)
+  }
+
+/** A mark, written only where it holds. */
+let markOf = (table: dict<JSON.t>, name, ~at): option<bool> =>
+  switch table->Dict.get(name) {
+  | None => None
+  | Some(Boolean(true)) => Some(true)
+  | Some(_) => bad(`${at}: ${name} is written only as true, and left out otherwise`)
   }
 
 /** The items of a repository's plan, ids as written. */
@@ -151,6 +183,9 @@ let parse = (json: string, ~owner): result<array<item>, string> =>
           waits: ?waitsOf(table, ~at=id),
           needs: ?texts(table, "needs", ~at=id),
           delivers: ?texts(table, "delivers", ~at=id),
+          line: ?lineOf(table, ~at=id),
+          defect: ?markOf(table, "defect", ~at=id),
+          parked: ?markOf(table, "parked", ~at=id),
         }
       }),
     )
@@ -302,7 +337,16 @@ let ownProblems = (
   ~committed: (string, string) => option<bool>,
   ~listed,
 ): array<string> => {
-  let found = Plan.problemsIn(source.items, ~repos, ~rules, ~has, ~passes, ~rfc, ~committed)
+  let found = Plan.problemsIn(
+    source.items,
+    ~repos,
+    ~rules,
+    ~has,
+    ~passes,
+    ~rfc,
+    ~committed,
+    ~owner=source.owner,
+  )
   source.items->Array.forEach(item => {
     let say = why => found->Array.push(`plan ${item.id}: ${why}`)
     item.needs
@@ -439,7 +483,7 @@ let waitingIn = (
   ->Array.filter(source => source.owner != "workspace")
   ->Array.flatMap(source =>
     source.items
-    ->Array.filter(item => item.waits->Option.isSome)
+    ->Array.filter(item => item.waits->Option.isSome && !(item.parked->Option.getOr(false)))
     ->Array.filter(item => repo->Option.mapOr(true, name => item.repos->Array.includes(name)))
     ->Array.map(item => (source, item))
   )
@@ -461,8 +505,7 @@ let waitingIn = (
     }
   })
 
-let waiting = (~repo: option<string>) => {
-  let (sources, _) = load()
+let waiting = (sources, ~repo: option<string>) => {
   let known = Waiting.statuses()
   waitingIn(sources, ~repo, ~hidden=leaves(), ~due=item =>
     switch item.waits {
@@ -471,4 +514,31 @@ let waiting = (~repo: option<string>) => {
     | _ => false
     }
   )
+}
+
+/** The waiting items of every plan that are parked, those naming `repo` where one is given. */
+let parkedIn = (sources: array<source>, ~repo: option<string>) =>
+  sources
+  ->Array.flatMap(source => source.items)
+  ->Array.filter(item =>
+    item.waits->Option.isSome &&
+    item.parked->Option.getOr(false) &&
+    repo->Option.mapOr(true, name => item.repos->Array.includes(name))
+  )
+  ->Array.length
+
+/** The line a check ends with in place of the parked items it no longer lists, none if none. */
+let parkedLine = count =>
+  count == 0
+    ? []
+    : [
+        Waiting.red(
+          `deferred and parked: ${Int.toString(count)}; mise run plan --parked lists them`,
+        ),
+      ]
+
+/** The deferred items a check ends with, the workspace's and every repository's, parked counted. */
+let deferred = (~repo: option<string>) => {
+  let (sources, _) = load()
+  Array.flat([Waiting.shown(~repo), waiting(sources, ~repo), parkedLine(parkedIn(sources, ~repo))])
 }

@@ -31,6 +31,15 @@ let newFormHeadingsRefused = ["Steps", "Plan", "Order", "Next", "Roadmap", "Phas
 /** The repositories whose docs `docs-in-force` reads beside the workspace's, by path prefix. */
 let docsReadIn = ["monoflake/"]
 
+/** The repositories on the monoflake line, each a path or a prefix ending in a slash. */
+let monoflakeLine = ["monoflake/"]
+
+/** The side projects, on neither line, each a path or a prefix ending in a slash. */
+let sideProjects = ["seam", "apps/"]
+
+/** The repositories both lines write, which give an item no line. */
+let bothLines = ["canmi/rfcs"]
+
 /** The repositories keeping a checklist of their own, whose todo may name a row of it. */
 let rowsKept = ["monoflake/platform"]
 
@@ -56,6 +65,12 @@ let rules: array<Rule.t> = [
   {
     name: "plan-named",
     says: "An item of the plan has a unique id, names registered repositories, items and RFCs that exist, an acyclic order, and a check part, commit or dated observation that holds it",
+    doc,
+    held: Check("plan"),
+  },
+  {
+    name: "plan-line-marked",
+    says: "A plan item is on the line its plan and repositories give, monoflake, webstack or side, the author's direction and not parked unless marked; `mise run plan` lists the direction not parked, `--defects` and `--parked` the rest, and a parked item leaves the check's deferred list for one line counting it",
     doc,
     held: Check("plan"),
   },

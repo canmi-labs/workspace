@@ -336,10 +336,7 @@ let repository = (repo): int => {
     Console.log(`\n=== ${Registry.label(repo)} ${name}, the workspace's ===`)
     outcome(part) != 0
   })
-  let waiting = Array.concat(
-    Waiting.shown(~repo=Some(Registry.label(repo))),
-    Repo_plan.waiting(~repo=Some(Registry.label(repo))),
-  )
+  let waiting = Repo_plan.deferred(~repo=Some(Registry.label(repo)))
   if waiting != [] {
     Console.log("")
     waiting->Array.forEach(line => Console.log(line))
@@ -457,9 +454,7 @@ let run = (given: array<string>): int => {
         owed,
       )} pending a check: check workspace --pending`,
   )
-  Array.concat(Waiting.shown(~repo=None), Repo_plan.waiting(~repo=None))->Array.forEach(line =>
-    Console.log(line)
-  )
+  Repo_plan.deferred(~repo=None)->Array.forEach(line => Console.log(line))
   if failed->Array.length > 0 {
     Console.log(`failed: ${failed->Array.join(", ")}`)
   }

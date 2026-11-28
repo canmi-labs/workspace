@@ -2,7 +2,7 @@
 
 # Rules
 
-6 rules, 0 pending a check.
+7 rules, 0 pending a check.
 
 ## Planning
 
@@ -23,6 +23,13 @@ A deferred item waits on an RFC that exists and waives only rules a part can.
 ### plan-named
 
 An item of the plan has a unique id, names registered repositories, items and RFCs that exist, an acyclic order, and a check part, commit or dated observation that holds it.
+
+- doc: [docs/planning.md](../../docs/planning.md)
+- held by: check part `plan`
+
+### plan-line-marked
+
+A plan item is on the line its plan and repositories give, monoflake, webstack or side, the author's direction and not parked unless marked; `mise run plan` lists the direction not parked, `--defects` and `--parked` the rest, and a parked item leaves the check's deferred list for one line counting it.
 
 - doc: [docs/planning.md](../../docs/planning.md)
 - held by: check part `plan`

@@ -379,3 +379,36 @@ describe("an id space", () => {
     },
   )
 })
+
+describe("the plan's arguments", () => {
+  let asked = (~defects=false, ~parked=false, ~done=false, line): option<
+    Rfc_plan.arguments,
+  > => Some({
+    asked: {defects, parked, line},
+    done,
+  })
+
+  test("read a line, its older name and the flags in any order", () => {
+    expect(Rfc_plan.parse([]))->toEqual(asked(None))
+    expect(Rfc_plan.parse(["monoflake"]))->toEqual(asked(Some(Work.Monoflake)))
+    expect(Rfc_plan.parse(["workspace"]))->toEqual(asked(Some(Work.Webstack)))
+    expect(Rfc_plan.parse(["--parked", "side", "--defects"]))->toEqual(
+      asked(~defects=true, ~parked=true, Some(Work.Side)),
+    )
+    expect(Rfc_plan.parse(["--done"]))->toEqual(asked(~done=true, None))
+  })
+
+  test("refuse a word no line names, two lines and a flag unknown", () => {
+    expect(Rfc_plan.parse(["web"]))->toEqual(None)
+    expect(Rfc_plan.parse(["monoflake", "webstack"]))->toEqual(None)
+    expect(Rfc_plan.parse(["--all"]))->toEqual(None)
+  })
+
+  test("print a line's own RFC space, and none for the side projects", () => {
+    let known = ["workspace", "monoflake"]
+    expect(Rfc_plan.spacesOf(None, ~known))->toEqual(known)
+    expect(Rfc_plan.spacesOf(Some(Work.Monoflake), ~known))->toEqual(["monoflake"])
+    expect(Rfc_plan.spacesOf(Some(Work.Webstack), ~known))->toEqual(["workspace"])
+    expect(Rfc_plan.spacesOf(Some(Work.Side), ~known))->toEqual([])
+  })
+})

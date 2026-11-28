@@ -81,6 +81,13 @@ what is under way, what is ready because nothing before it is undone, and what w
 `mise run plan --done` lists what is done. A pending rule appears there by name. The RFCs it prints
 after are the drafts and the older accepted ones, history not yet read against the code.
 
+**An item is marked only where it differs from its default**, `plan-line-marked`: `line` where its
+plan and repositories give it another, `defect: true` and `parked: true`, the values in
+[model/rules/planning.res](../model/rules/planning.res). `mise run plan monoflake`, `webstack` or
+`side` lists one line, `workspace` naming webstack too, with its own RFCs; `--defects` and
+`--parked` list the rest. A parked item that waits leaves the red list a check ends with, one line
+counting it in its place.
+
 **A repository holds its own plan in `model/plan.json`, or `model/plan/plan.json` where its `model/` is
 full, and declares its boundary in `workspace.toml`.**
 The plan is plain JSON of the item shape, its `after` naming its own items alone. `[boundary]` lists

@@ -521,7 +521,7 @@ let checked = async (repo, ~skipped, ~verbose) => {
       }
     }
   let result = await walked(planned(checkParts(repo, []), verifyParts(repo)), run)
-  let waiting = Array.concat(Waiting.shown(~repo=Some(place)), Repo_plan.waiting(~repo=Some(place)))
+  let waiting = Repo_plan.deferred(~repo=Some(place))
   if verbose && waiting != [] {
     Console.log("")
     waiting->Array.forEach(line => Console.log(line))

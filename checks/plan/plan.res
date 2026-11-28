@@ -76,6 +76,52 @@ let reached = (items: array<item>, item: item) => {
   found
 }
 
+/** Whether a list of paths and prefixes ending in a slash names `repo`. */
+let named = (list, repo) =>
+  list->Array.some(one => one->String.endsWith("/") ? repo->String.startsWith(one) : repo == one)
+
+/** The lines by the names a mark and `plan` give them. */
+let lines = [("monoflake", Monoflake), ("webstack", Webstack), ("side", Side)]
+
+let lineName = line =>
+  lines->Array.find(((_, one)) => one == line)->Option.mapOr("", ((name, _)) => name)
+
+/** The line its plan, `owner`, and its repositories give an item, docs/planning.md. */
+let lineGiven = (item: item, ~owner) => {
+  let own = item.repos->Array.filter(repo => !named(Planning.bothLines, repo))
+  if (
+    named(Planning.monoflakeLine, owner) ||
+    own->Array.some(repo => named(Planning.monoflakeLine, repo))
+  ) {
+    Monoflake
+  } else if own != [] && own->Array.every(repo => named(Planning.sideProjects, repo)) {
+    Side
+  } else {
+    Webstack
+  }
+}
+
+/** The line an item is on, its mark or else the one given. */
+let lineOf = (item: item, ~owner) => item.line->Option.getOr(lineGiven(item, ~owner))
+
+/** What `plan` lists beside the direction not parked, and on which line. */
+type asked = {defects: bool, parked: bool, line: option<line>}
+
+/**
+ * Whether `plan` lists an item: the direction not parked unless asked otherwise, a defect not
+ * parked on `defects`, a parked one on `parked`, and only the asked line's.
+ */
+let listed = (item: item, ~owner, ~asked: asked) =>
+  asked.line->Option.mapOr(true, line => lineOf(item, ~owner) == line) && if (
+      item.parked->Option.getOr(false)
+    ) {
+      asked.parked
+    } else if item.defect->Option.getOr(false) {
+      asked.defects
+    } else {
+      !asked.defects && !asked.parked
+    }
+
 /** The pending rules, which the plan lists as ready by name and never as items. */
 let pendingRules = (rules: array<Rule.t>) =>
   rules->Array.filterMap(rule =>
@@ -94,6 +140,7 @@ let problemsIn = (
   ~passes: string => option<bool>,
   ~rfc: (item, string) => bool,
   ~committed: (string, string) => option<bool>,
+  ~owner="workspace",
 ): array<string> => {
   let found = []
   let seen = []
@@ -131,6 +178,11 @@ let problemsIn = (
     }
     switch item.why {
     | Some(id) if !rfc(item, id) => say(`names ${id}, which is no RFC`)
+    | _ => ()
+    }
+    switch item.line {
+    | Some(line) if line == lineGiven(item, ~owner) =>
+      say(`marks the line ${lineName(line)}, which its plan and repositories already give`)
     | _ => ()
     }
     switch item.holds {

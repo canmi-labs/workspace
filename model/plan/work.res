@@ -20,6 +20,12 @@ type holds =
   /** Done by evidence no program can decide, dated yyyy-mm-dd. */
   | Observed({at: string, what: string})
 
+/** A line of work, docs/planning.md, "Work runs on two lines at once"; side is on neither. */
+type line =
+  | Monoflake
+  | Webstack
+  | Side
+
 type item = {
   id: string,
   says: string,
@@ -40,6 +46,12 @@ type item = {
   needs?: array<string>,
   /** What the item delivers to others, each a name of its repository's `exports`. */
   delivers?: array<string>,
+  /** Its line where its plan and repositories do not give it, `Plan.lineOf`. */
+  line?: line,
+  /** A defect an agent found, where the default is the author's direction. */
+  defect?: bool,
+  /** Kept in the plan and listed only on asking, until a page or the author takes it back. */
+  parked?: bool,
 }
 
 let items: array<item> = [
@@ -54,6 +66,7 @@ let items: array<item> = [
   },
   {
     id: "plan-accepted-read",
+    parked: true,
     says: "Each accepted RFC is read against the code, by repository, and what it left is moved into this plan",
     repos: ["workspace"],
     after: [],
@@ -62,6 +75,7 @@ let items: array<item> = [
   },
   {
     id: "plan-rfc-status",
+    parked: true,
     says: "The accepted status is removed from an RFC's statuses, and the docs on RFCs and planning are reworded",
     repos: ["workspace"],
     after: ["plan-accepted-read"],
@@ -86,6 +100,7 @@ let items: array<item> = [
   },
   {
     id: "inline-data-path",
+    parked: true,
     says: "driver(cloudflare)'s deploy gives a Worker bindings to what the same binding holds, as a service binding to the driver's own object Worker, as the control compiles each call's paths fewest jumps first, a machine's equivalent its loopback, so the data plane on a Cloudflare account is inlined inside Cloudflare and never crosses the control or the public network, RFCs vr5lw and 94y0d and monoflake/driver's nrs5v; its machine half, a deployment reaching the deployments of its own binding it declares, is under way since 2026-10-24 for the component test bench, and its Cloudflare half waits until the products land, or the advisor judges the moment right. A slot speaks the product's contract, never the kind's, RFC ahcrp, so on Cloudflare a storage slot binds to the storage product's Worker, not the driver's object Worker, when that home is built",
     repos: ["monoflake/platform", "monoflake/driver"],
     after: [],
@@ -94,6 +109,7 @@ let items: array<item> = [
   },
   {
     id: "bench-footing",
+    parked: true,
     says: "monoflake/platform's test bench stands in for the footing, answering a bundle's read alone, RFC 9bq0y; retired once the footing and its samples land, RFC n8jq5, when the issuer's run reads the real footing and the stand-in is deleted",
     repos: ["monoflake/platform"],
     after: [],
@@ -102,6 +118,7 @@ let items: array<item> = [
   },
   {
     id: "d1-per-item",
+    parked: true,
     says: "driver(cloudflare) gives each database item a D1 of its own, made for it and removed with it, replacing the one database and its clearing lease, monoflake/driver's RFC nrs5v, once database is first offered on a Cloudflare binding; it also ends install refusing over a forged `install` table in a user D1",
     repos: ["monoflake/driver"],
     after: [],
@@ -126,6 +143,7 @@ let items: array<item> = [
   },
   {
     id: "driver-lock-reset",
+    parked: true,
     says: "monoflake/machine's system/containers/manifest.lock keeps its driver-machine entry, and machine.driver its package path, for the frozen machines that still take the released driver that way, while a machine on the driver's channel takes it from its signed driver pointer, RFC oej2a item 6; both go once every machine is on the channel after step 5's reset, beside the old cache code, as the advisor decided on 2026-10-30, platforms A and B then following GitHub Releases through their own rings while the test platform's ring also takes builds of unreleased code, as the author decided that day",
     repos: ["monoflake/machine", "monoflake/cloud"],
     after: [],
@@ -134,6 +152,7 @@ let items: array<item> = [
   },
   {
     id: "nudge-key",
+    parked: true,
     says: "the author's nudge key, made on 2026-10-30 and named in monoflake/cloud's okra configuration, carries expiry-time 20291030Z in the nudge account's authorized key, so sshd refuses it from 2029-10-30 UTC; the author makes a new one before then and the integrator enters its public half and the new expiry as this one was",
     repos: ["monoflake/cloud", "monoflake/machine"],
     after: [],
@@ -167,6 +186,7 @@ let items: array<item> = [
   },
   {
     id: "rdm-machine-names",
+    parked: true,
     says: "apps/rdm's release assets named by the machine as uname -m prints it, rdm-nightly-linux-x86_64 and rdm-nightly-macos-aarch64 rather than x64 and arm64, docs/naming.md's rule for a release asset, once rdm is worked on again",
     repos: ["apps/rdm"],
     after: [],
@@ -175,6 +195,7 @@ let items: array<item> = [
   },
   {
     id: "machine-extlinux-board",
+    parked: true,
     says: "monoflake/machine learns a board U-Boot boots from extlinux with two disks, so the overrides in monoflake/cloud's board.nix for its one such machine move into the module: a small ext4 /boot and a btrfs /cold on its UFS, a 5 GB ext4 / and a btrfs /data with simple quotas on its NVMe, small partitions ext4 and large ones btrfs as decided by the author on 2026-10-25, its serial console named by the board",
     repos: ["monoflake/machine", "monoflake/cloud"],
     after: [],
@@ -183,6 +204,7 @@ let items: array<item> = [
   },
   {
     id: "d1-rows-weekly",
+    parked: true,
     says: "a weekly read of the controls' D1 rows read per query, through Cloudflare's GraphQL analytics, flagging any query above about 1000 rows an execution, the fourth measure after the address allocation's cost of 2026-10-27, the other three a budget in monoflake/platform's model, a rule in its docs/code.md and an item in every review",
     repos: ["monoflake/platform", "monoflake/cloud"],
     after: [],
@@ -191,6 +213,7 @@ let items: array<item> = [
   },
   {
     id: "control-binding-scans",
+    parked: true,
     says: "monoflake/platform's control reads every binding row for three statements, storage, addressed_at and routed, and its address allocation reads 327,681 rows at full occupancy against the old statement's 262,146, measured through local D1 by lane 18 on 2026-10-27; a migration adds an index on binding's address and on its bound, and allocate_address finds the first gap through the address index, each budget in monoflake/platform's model/rules/control_sql.res lowered to what it then reads, provisional, chosen by the advisor on 2026-10-27",
     repos: ["monoflake/platform"],
     after: [],
@@ -199,6 +222,7 @@ let items: array<item> = [
   },
   {
     id: "domain-proof",
+    parked: true,
     says: "monoflake/platform's control proves an organization holds a domain an app declares as its ingress before the gateway carries it, by RFC vr5lw's TXT record, CNAME or HTTP challenge; until then a declared domain is taken by the first live app that declares it, and only names the author binds to the gateway Worker by hand reach the gateway at all, RFC oomwh, provisional, chosen by the advisor on 2026-10-27",
     repos: ["monoflake/platform"],
     after: [],
@@ -207,6 +231,7 @@ let items: array<item> = [
   },
   {
     id: "binding-hex-rest",
+    parked: true,
     says: "after the binding hex wave of 2026-10-25: a binding made before it whose last container item goes names its next one in hex, its images left in its decimal namespace",
     repos: ["monoflake/driver", "monoflake/platform"],
     after: [],
@@ -215,6 +240,7 @@ let items: array<item> = [
   },
   {
     id: "retire-deploy-race",
+    parked: true,
     says: "monoflake/platform's control removes a retired app's rows unconditionally once its driver answered the deployment gone, so a deploy of the same app racing the retire, its row written before the removal and its driver call arriving after the delete, leaves a container running with no row; both calls are the operator's alone, so the race needs the operator racing themselves; on the D1 state it closes by a per-app lease, a conditional insert with an expiry answered `held`, taken by deploy and retire alike, once any caller besides the operator may deploy or retire; on the objects state it is the cross-isolate gap of objects-draw-conditional and retires with the production platform at RFC 8yl4b, provisional, chosen by the advisor on 2026-10-25",
     repos: ["monoflake/platform"],
     after: [],
@@ -223,6 +249,7 @@ let items: array<item> = [
   },
   {
     id: "deploy-move-stops-old",
+    parked: true,
     says: "monoflake/platform's control moves an app to another binding by rewriting its deployment row and never stops its container on the old binding, and retire stops only on the binding the row names, so the old container runs on with no row; until a deploy that moves an app stops it on the old binding first, moving an app across bindings is done by hand as a retire, which stops it where it runs, and a deploy under a new id, provisional, chosen by the advisor on 2026-10-25",
     repos: ["monoflake/platform"],
     after: [],
@@ -231,6 +258,7 @@ let items: array<item> = [
   },
   {
     id: "objects-draw-conditional",
+    parked: true,
     says: "monoflake/platform's control on its objects state draws an app's id serialized per isolate rather than by a conditional insert across requests, against RFC b8f35, odds about one in 2^32, and its forget deletes unconditionally, so a deploy in another request can declare between its read and its deletes and run an app the control has forgotten; both retire with the production platform at RFC 8yl4b, when the footing rebuilds it",
     repos: ["monoflake/platform"],
     after: [],
@@ -239,6 +267,7 @@ let items: array<item> = [
   },
   {
     id: "machine-system-review",
+    parked: true,
     says: "monoflake/machine's system reviewed whole and slimmed where it can be -- crun's Python, libkrun, what else a set carries, its criu kept while monoflake/platform's C39 is open -- once monoflake/platform's driver's abilities are built, capability first",
     repos: ["monoflake/machine"],
     after: [],
@@ -247,6 +276,7 @@ let items: array<item> = [
   },
   {
     id: "envelope-operations-table",
+    parked: true,
     says: "envelope generates a table of every operation by its interface and name, its output type among it, and monoflake/platform's runner reads that in place of bindings/generated.res reading the generated module as data",
     repos: ["monoflake/platform"],
     after: [],
@@ -255,6 +285,7 @@ let items: array<item> = [
   },
   {
     id: "seam-rfcs",
+    parked: true,
     says: "seam's RFCs move out of canmi/rfcs into seam's own docs/rfcs",
     repos: ["seam", "canmi/rfcs"],
     after: [],
@@ -279,6 +310,8 @@ let items: array<item> = [
   },
   {
     id: "docs-drained",
+    line: Webstack,
+    parked: true,
     says: "Every doc of the workspace and monoflake keeps only the rules in force, drained one repository at a time, monoflake/cloud first, the history moving into RFCs, and the `docs-in-force` check holds the whole",
     repos: [
       "workspace",
@@ -301,6 +334,7 @@ let items: array<item> = [
   },
   {
     id: "machine-platform",
+    parked: true,
     says: "the machine's option naming the platform it belongs to, one configured value, RFC y6lg7, is added by the first code that reads the name",
     repos: ["monoflake/machine"],
     after: [],
@@ -309,6 +343,7 @@ let items: array<item> = [
   },
   {
     id: "test-orphan-binding",
+    parked: true,
     says: "close the binding the test control opened on 2026-10-29, 4141627861 (f6dc39d5) under the test platform's organization, whose route was refused by the old control's and whose tunnel was deleted by hand, no host joined, once the control can close bindings, monoflake/platform's RFC m2ks6; until then it stays, read from its D1 and never deleted by hand, and the database is not wiped",
     repos: ["monoflake/cloud", "monoflake/platform"],
     after: [],
@@ -317,6 +352,7 @@ let items: array<item> = [
   },
   {
     id: "oak-orphan-binding",
+    parked: true,
     says: "close the binding the test control opened on 2026-10-30, 1110519418 (42312e7a) under the test platform's organization, by oak's reset running bind before its driver was installed, so no host joined it and it holds no address and no tunnel, once the control can close bindings, monoflake/platform's RFC m2ks6; until then it stays, read from its D1 and never deleted by hand",
     repos: ["monoflake/cloud", "monoflake/platform"],
     after: [],
@@ -325,6 +361,7 @@ let items: array<item> = [
   },
   {
     id: "driver-single-build",
+    parked: true,
     says: "a push carrying a version bump builds monoflake/driver twice: build.yml always builds and uploads the driver-machine artifact that monoflake/cloud's ring.yml `--build <run>` deploys to the test ring, and release.yml builds again when the version is unreleased, so the released archives are a second build of the tested commit rather than the tested files; the fix, when wanted, has release publish build's artifact, by calling build.yml or downloading its run's artifact, which changes ring.yml's source and the 06:31 UTC run; low priority, the author judging it no problem on 2026-11-01",
     repos: ["monoflake/driver"],
     after: [],
@@ -333,6 +370,7 @@ let items: array<item> = [
   },
   {
     id: "driver-binds-domains",
+    parked: true,
     says: "monoflake/driver's Cloudflare driver binds the domains its apps declare as their ingress by itself, as Custom Domains, where the author binds each by hand today, its token holding Workers Scripts Edit alone; RFC 7dbmi and monoflake/platform's RFC oomwh",
     repos: ["monoflake/driver"],
     after: [],
@@ -341,6 +379,7 @@ let items: array<item> = [
   },
   {
     id: "driver-workers-dev",
+    parked: true,
     says: "monoflake/driver's Cloudflare driver's three Workers, its management, object and database Workers, are reached at their generated addresses today, so `workers_dev` goes false on each once it is reached at a name bound to it, the workspace's custom-domains rule; RFC 7dbmi",
     repos: ["monoflake/driver"],
     after: [],
@@ -349,6 +388,8 @@ let items: array<item> = [
   },
   {
     id: "cdn-redirect",
+    line: Monoflake,
+    parked: true,
     says: "the Worker cdn-redirect in the monoflake Cloudflare account answers cdn.monoflake.com with a 307 to cdn.ffoni.com and Access-Control-Allow-Origin *, and is deleted only once nothing names cdn.monoflake.com, neither web's own source, by the sdk patch below landing when web unfreezes, nor the published content records, whose favicon and icon addresses still name it; it was deployed by the advisor on 2026-10-28 and is in no repository by design, and its custom domain was bound by the author by hand, as cloud's Cloudflare API token cannot write the zone's routes. After the zone moved canmi.net answered 500, since the site Worker in the canmi account fetches the CDN server-side and that account's Workers still got error 1016 for cdn.monoflake.com from the moved zone, since deleted, while outside requests reached cdn-redirect; at the author's direction the advisor deployed the site as version c6f1d7fa from a scratchpad clone of web's remote main, 2f61940e, with a pnpm patch on @monoflake/sdk@2026.1007.1 setting URLS.apps.production.cdn to https://cdn.ffoni.com, after which canmi.net, /atom.xml and /feed answered 200 on every try, as of 2026-10-29 02:20 UTC. The author decided the patch is not pushed to web's remote, web staying frozen and the fix living in the deployed version alone, so a redeploy from web's main names cdn.monoflake.com again and still works through cdn-redirect, by one more hop. The probe Worker the advisor used to diagnose it is deleted",
     repos: ["canmi/web"],
     after: [],
@@ -357,6 +398,8 @@ let items: array<item> = [
   },
   {
     id: "canmi-frozen-tokens",
+    line: Webstack,
+    parked: true,
     says: "five older account tokens in the canmi Cloudflare account stay frozen, untouched, as the advisor left them on 2026-11-01 after revoking Artifact Download and Artifact Upload, whose bucket did not exist: ATA R2 Read and ATA R2 Write (bucket ata, last written 2026-02-28), R2 Objects Bucket (last written 2026-10-11), All Tunnel Edit (last used 2026-10-15), All Zones Automation (2026-10-15) and All Zones DNS (2026-10-08); an R2 token's last use stays empty under S3 calls, so never used is no evidence for the first three; each is renamed under the token naming rule or revoked with canmi/web's unfreeze, or once monoflake is mostly done, whichever is first, the author's word of 2026-11-01",
     repos: ["monoflake/cloud", "canmi/web"],
     after: [],
@@ -365,6 +408,8 @@ let items: array<item> = [
   },
   {
     id: "user-tokens-move",
+    line: Webstack,
+    parked: true,
     says: "the author's three user tokens, Proxmox ACME, Edge Proxy DDNS and canmi worker build, are reissued as account-owned tokens in the canmi Cloudflare account under the token naming rule, each when what it serves is migrated, not in monoflake/cloud's reset of B, the author's word of 2026-11-01",
     repos: ["monoflake/cloud", "canmi/web"],
     after: [],
@@ -383,6 +428,7 @@ let items: array<item> = [
   },
   {
     id: "driver-check-higher",
+    parked: true,
     says: "levels 4 and 5 of a driver update's health check, asking each app through a health path, and conform on the machine during an update, wanted later; until then a candidate's rehearsal covers them, monoflake/machine's update",
     repos: ["monoflake/machine", "monoflake/driver"],
     after: [],
@@ -399,6 +445,7 @@ let items: array<item> = [
   },
   {
     id: "absent-system-pointer",
+    parked: true,
     says: "with B and A out of systems.yml's schedule, each of their machines' daily system update ends failed once its pointer expires, a day or two after a roll, inferred from monoflake/machine's flow.rs and not seen on a machine; the next machine candidate treats an absent system pointer or signature, a 404 alone, as nothing to do, as the driver does, lanes/absentptr, and this closes when it reaches B and A",
     repos: ["monoflake/machine", "monoflake/cloud"],
     after: [],
@@ -407,6 +454,7 @@ let items: array<item> = [
   },
   {
     id: "token-pushes-start-ci",
+    defect: true,
     says: "A commit the scheduled update pushes with GITHUB_TOKEN starts no workflow, so it lands with no verify or build run; the update pushes by a token that starts them, or runs verify itself before it pushes",
     repos: ["workspace"],
     after: [],
@@ -414,6 +462,7 @@ let items: array<item> = [
   },
   {
     id: "hook-review-lows",
+    defect: true,
     says: "The hooks' known limits left by the review of 300015bf. From its verification: a registration inside a here-document inside a substitution still registers, a shell line's misreads and one wrong directory in Jj_command.running, an advisor's unwatched line reaching only itself, watchFailure hiding `worker 0 failed` and missing `errors: 0`, the advisor's race test forcing no race, a short --stall reporting a late job as missing, `handing` writing an unchecked name. From the review of the idle set: rounds reading today's registry for past time, the supervisor's allowance running from when a report was due, a green restarting a stretch, a died job losing its time, an unfilled template's step counting as ready. From the review of thread second: a registration with no end so a moved session counts in a thread not ended, the normalized command joining different work, recurring by UTC day and by `--since`, a table run from a lane dropping repositories, a session with no line in the registrations being nobody, a stranded comment in ledger.res. From its verification: round-figures and piece-within-minutes words behind the code, the seat cap in figures.res with no test, conform classes crossing a segment and missing the path form, a line quoting queue-operation dropped. From the verification of thread fifth step 4: a task whose session is gone or changed can no longer be ended by any command, the task rules held in runs.md alone and not in job-stop-own, idle-reported or round-figures, limitOf's comment stranded above isTask, a lesson filed under remotes, cloud's platforms.md line 40 past 100 columns. From the review of fifth's step 7: `lane take` checks a handed pass at one snapshot and restores a later one, so a file changed between them is taken unjudged. The review clip at registration in rounds.res has no test. From the review, parked: --transcript and --thread forms, `${HOME}/` in an output path, a holder's claim of another name and tasks.advisor needing a build, a bare file's dropped failures and rereads in the watch, context figures past a compaction, a subagent's transcript unreadable for good, an unwritable figures.txt stopping a look",
     repos: ["workspace"],
     after: [],
@@ -428,6 +477,7 @@ let items: array<item> = [
   },
   {
     id: "protocol-switch-lines",
+    defect: true,
     says: "The shared protocol runner, scripts/protocol/protocol_runner.res:270-274, prints one line per switch naming the property it broke, where today a spec's one `passed` line stands for its main model and every switch alike, as step 10's run 20261103-062838-a8c9 needed reading from the code",
     repos: ["workspace"],
     after: [],
@@ -435,6 +485,7 @@ let items: array<item> = [
   },
   {
     id: "compacting-not-idle",
+    defect: true,
     says: "The watchdog's `idle` says a session stopped for a compaction as idle: at 06:40:52 UTC on 2026-11-03 it reported integrator workspace-d3 with no job, seat or turn for 321 s while the author compacted it by hand after its 06:38 savepoint. A session whose savepoint marks it compacting is said as compacting, not idle, until its next turn",
     repos: ["workspace"],
     after: [],
@@ -462,6 +513,7 @@ let items: array<item> = [
   },
   {
     id: "unread-to-dispatcher",
+    defect: true,
     says: "The watchdog's `unread` of a seat's ended job goes to=supervisor alone, never to the integrator that dispatched it, so a seat's end waits unseen while that integrator is busy: f5's objectcalls, job 1091, on 2026-11-03 at 08:15 UTC",
     repos: ["workspace"],
     after: [],
@@ -471,6 +523,7 @@ let items: array<item> = [
   },
   {
     id: "land-dry-parts",
+    defect: true,
     says: "`land --dry-run` says each step's command but not the parts its check would run, which step 12 of thread fifth settled it would say",
     repos: ["workspace"],
     after: [],
@@ -478,6 +531,7 @@ let items: array<item> = [
   },
   {
     id: "green-to-push-measured",
+    defect: true,
     says: "`job table --by-class` gives a step's time from its local green to its push, which needs a record of the local green and of which landing is the step's own; until then it prints that it is not measured, as a step's green is recorded after its own landing",
     repos: ["workspace"],
     after: [],
@@ -485,6 +539,7 @@ let items: array<item> = [
   },
   {
     id: "hook-adapters-match",
+    defect: true,
     says: "A check that .claude/settings.json and .codex/hooks.json declare the same matchers, each difference naming its reason; that Codex lacks the SendMessage and Read tools is unverified",
     repos: ["workspace"],
     after: [],
