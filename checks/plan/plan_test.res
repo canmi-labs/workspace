@@ -31,8 +31,14 @@ describe("the line of a plan item", () => {
     expect(Plan.lineOf(item("a", ~repos=["apps/rdm"]), ~owner="workspace"))->toEqual(Work.Side)
   })
 
+  test("is base's for an item naming the workspace alone", () => {
+    expect(Plan.lineOf(item("a"), ~owner="workspace"))->toEqual(Work.Base)
+    expect(
+      Plan.lineOf(item("a", ~repos=["workspace", "canmi-labs/works"]), ~owner="workspace"),
+    )->toEqual(Work.Webstack)
+  })
+
   test("is webstack's for the rest, a side project beside canmi/web among them", () => {
-    expect(Plan.lineOf(item("a"), ~owner="workspace"))->toEqual(Work.Webstack)
     expect(Plan.lineOf(item("a", ~repos=["canmi/web", "seam"]), ~owner="workspace"))->toEqual(
       Work.Webstack,
     )
@@ -122,7 +128,7 @@ describe("the marks of a repository's plan", () => {
   test("refuses a line that is none of the three", () => {
     expect(
       parsed(`{"items": [{"id": "a", "says": "a", "holds": {"owes": "x"}, "line": "web"}]}`),
-    )->toEqual(Error("a: line web is not one of monoflake, webstack, side"))
+    )->toEqual(Error("a: line web is not one of base, monoflake, webstack, side"))
   })
 
   test("refuses a mark written false", () => {

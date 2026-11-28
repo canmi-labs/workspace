@@ -4,7 +4,7 @@
 
 - [Commits](rules-commits.md), 16 rules
 - [Naming](rules-naming.md), 16 rules
-- [Layout](rules-layout.md), 15 rules
+- [Layout](rules-layout.md), 18 rules
 - [Toolchain](rules-toolchain.md), 46 rules
 - [Code](rules-code.md), 8 rules
 - [Format](rules-format.md), 7 rules

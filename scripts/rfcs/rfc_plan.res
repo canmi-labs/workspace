@@ -175,7 +175,7 @@ let work = (~done, ~asked: Plan.asked): array<string> => {
             "plan, waiting on a moment",
             awaits->Array.map(item => line(item, ~extra=why(item))),
           ),
-          plain && asked.line->Option.mapOr(true, line => line == Work.Webstack)
+          plain && asked.line->Option.mapOr(true, line => line == Work.Base)
             ? section(
                 "plan, pending rules, ready, each owed a check",
                 owed->Array.map(((name, needs)) => `  ${name}  owed: ${brief(needs)}`),
@@ -199,10 +199,10 @@ let work = (~done, ~asked: Plan.asked): array<string> => {
 /** What `plan` is asked, read off its arguments, or why they cannot be read. */
 type arguments = {asked: Plan.asked, done: bool}
 
-/** The line a word names, `workspace` the webstack line's older name. */
+/** The line a word names, `workspace` the base line's other name. */
 let lineNamed = word =>
   word == "workspace"
-    ? Some(Work.Webstack)
+    ? Some(Work.Base)
     : Plan.lines->Array.find(((name, _)) => name == word)->Option.map(((_, line)) => line)
 
 let parse = (given: array<string>): option<arguments> => {
@@ -228,7 +228,8 @@ let spacesOf = (line: option<Work.line>, ~known) =>
   switch line {
   | None => known
   | Some(Work.Monoflake) => known->Array.filter(space => space == "monoflake")
-  | Some(Work.Webstack) => known->Array.filter(space => space == Planning.workspaceSpace)
+  | Some(Work.Base | Work.Webstack) =>
+    known->Array.filter(space => space == Planning.workspaceSpace)
   | Some(Work.Side) => []
   }
 
@@ -237,7 +238,7 @@ let main = () => {
   switch parse(Node.args()) {
   | None =>
     Console.error(
-      "usage: mise run plan [monoflake|webstack|side] [--defects] [--parked] [--done]; workspace names webstack",
+      "usage: mise run plan [base|monoflake|webstack|side] [--defects] [--parked] [--done]; workspace names base",
     )
     Node.exit(2)
   | Some({asked, done}) =>

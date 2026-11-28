@@ -7,6 +7,7 @@ monorepo_root = true
 config_roots = [
 	"repos/canmi/web*",
 	"repos/canmi-labs/works*",
+	"repos/canmi-labs/workshop*",
 	"repos/canmi/rfcs*",
 	"repos/seam*",
 	"repos/monoflake/platform*",
@@ -14,7 +15,6 @@ config_roots = [
 	"repos/monoflake/driver*",
 	"repos/monoflake/machine*",
 	"repos/monoflake/runtime*",
-	"repos/monoflake/egress*",
 	"repos/monoflake/console*",
 	"repos/apps/rdm*",
 	"repos/apps/cue*",
@@ -157,7 +157,7 @@ depends = ["build"]
 run = "node scripts/rfcs/rfc_new.res.mjs"
 
 [tasks.plan]
-description = "What is under way, ready, waiting and done, then the RFCs: `plan [line] [--defects] [--parked] [--done]`"
+description = "What is under way, ready, waiting and done, then the RFCs: `plan [base|monoflake|webstack|side] [--defects] [--parked] [--done]`"
 depends = ["build"]
 run = "node scripts/rfcs/rfc_plan.res.mjs"
 

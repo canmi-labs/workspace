@@ -2,9 +2,30 @@
 
 # Rules
 
-15 rules, 0 pending a check.
+18 rules, 2 pending a check.
 
 ## Layout
+
+### visibility-declared
+
+A registered repository `visibility` lists states that visibility in its workspace.toml's [push].
+
+- doc: [docs/repos.md](../../docs/repos.md)
+- held by: check part `repos`
+
+### works-shared
+
+A package is in canmi-labs/works when at least two projects use it or it is published for others, and lives with its project otherwise.
+
+- doc: [docs/repos.md](../../docs/repos.md)
+- held by: pending, owed: each works package read against the registered repositories and the workshop for its consumers, one with a single consumer and unpublished named
+
+### workshop-apart
+
+A project in the workshop depends on no other project there, only on works by git.
+
+- doc: [docs/repos.md](../../docs/repos.md)
+- held by: pending, owed: the workshop cloned and registered, each project's manifests read for a dependency on another of its projects
 
 ### not-copied
 

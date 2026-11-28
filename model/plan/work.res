@@ -20,8 +20,9 @@ type holds =
   /** Done by evidence no program can decide, dated yyyy-mm-dd. */
   | Observed({at: string, what: string})
 
-/** A line of work, docs/planning.md, "Work runs on two lines at once"; side is on neither. */
+/** A line of work, docs/planning.md, "Work runs on two lines at once"; base and side on neither. */
 type line =
+  | Base
   | Monoflake
   | Webstack
   | Side
@@ -94,7 +95,7 @@ let items: array<item> = [
     says: "canmi/lib, now canmi-labs/works, worked on again, by the author's word of 2026-11-28: unpaused, its local commits rebased onto origin, publishing on demand so a push to main publishes nothing, each npm package built on prepare so an app iterating fast takes it by git commit, updated and checked green, and pushed once the author clears its first push",
     repos: ["canmi-labs/works"],
     after: [],
-    holds: Owes("lib's first push, its check green"),
+    holds: Committed({repo: "canmi-labs/works", commit: "e553120d"}),
   },
   {
     id: "plan-board",
@@ -102,6 +103,72 @@ let items: array<item> = [
     repos: ["workspace"],
     after: ["lib-revived"],
     holds: Owes("the tool, its repository and its name"),
+  },
+  {
+    id: "rfcs-workspace-part",
+    says: "canmi/rfcs's tooling and process areas, fourteen RFCs, move into the workspace's docs/rfcs, each renamed to the new form with its id kept, docs/rfcs split into areas once past Layout.widest, and docs/rfcs.md reworded",
+    repos: ["workspace", "canmi/rfcs"],
+    after: [],
+    holds: Owes("the fourteen moved and the workspace's check passing over them"),
+  },
+  {
+    id: "rfcs-platform-areas",
+    says: "canmi/rfcs's areas about the old platform, deploy, gateway, nodes, services, data, console and the rest not about the site, read one by one, each RFC moved into the monoflake repository it concerns or left",
+    repos: ["canmi/rfcs", "monoflake/platform", "monoflake/cloud"],
+    after: [],
+    holds: Owes("every RFC of those areas moved or left, and which said"),
+  },
+  {
+    id: "rfcs-site-areas",
+    says: "canmi/rfcs's site areas, site, cms, css, content, space, rendering, video and design, move into the site once canmi21/web is unfrozen as canmi.net",
+    repos: ["canmi/rfcs", "canmi/web"],
+    after: [],
+    holds: Owes("the site unfrozen, and the areas moved into it"),
+    waits: Author,
+  },
+  {
+    id: "rfcs-archived",
+    line: Base,
+    says: "canmi21/rfcs archived once every area is moved or left, and its path taken out of the registry and of Planning.bothLines",
+    repos: ["canmi/rfcs"],
+    after: ["rfcs-workspace-part", "rfcs-platform-areas", "rfcs-site-areas"],
+    holds: Owes("the repository archived and its path gone"),
+  },
+  {
+    id: "driver-into-platform",
+    says: "monoflake/driver moves into monoflake/platform with its history kept, then is archived and taken out of the registry",
+    repos: ["monoflake/driver", "monoflake/platform"],
+    after: [],
+    holds: Owes("the move, its history kept, and the archive"),
+  },
+  {
+    id: "machine-into-platform",
+    says: "monoflake/machine moves into monoflake/platform with its history kept, then is archived and taken out of the registry",
+    repos: ["monoflake/machine", "monoflake/platform"],
+    after: [],
+    holds: Owes("the move, its history kept, and the archive"),
+  },
+  {
+    id: "runtime-into-platform",
+    says: "monoflake/runtime moves into monoflake/platform with its history kept, then is archived and taken out of the registry",
+    repos: ["monoflake/runtime", "monoflake/platform"],
+    after: [],
+    holds: Owes("the move, its history kept, and the archive"),
+  },
+  {
+    id: "egress-into-cloud",
+    says: "monoflake/egress moved into monoflake/cloud with its history kept and taken out of the registry, by workspace-d5 on 2026-11-28, its GitHub repository archived after",
+    repos: ["monoflake/cloud"],
+    after: [],
+    holds: Committed({repo: "monoflake/cloud", commit: "9ca27f88"}),
+  },
+  {
+    id: "workspace-to-canmi-labs",
+    says: "the workspace moves to canmi-labs/workspace, coordinated with the author, and every `canmi21/canmi` reference changes in one sweep, the monoflake workflows' and canmi-labs/works's release.yml among them, since an action's `uses:` does not follow a rename",
+    repos: ["workspace"],
+    after: [],
+    holds: Owes("the transfer and the one sweep"),
+    waits: Author,
   },
   {
     id: "lane-handed-single-writer",
@@ -322,7 +389,7 @@ let items: array<item> = [
   },
   {
     id: "docs-drained",
-    line: Webstack,
+    line: Base,
     parked: true,
     says: "Every doc of the workspace and monoflake keeps only the rules in force, drained one repository at a time, monoflake/cloud first, the history moving into RFCs, and the `docs-in-force` check holds the whole",
     repos: [

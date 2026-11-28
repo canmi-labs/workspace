@@ -46,8 +46,49 @@ let unshaped = path => vendored(path) || appended(path)
 /** A repository kept as it was until it is pushed and deleted, which no rule over prose reads. */
 let archives: array<string> = []
 
+/** Who sees each repository, by the author's word of 2026-11-28, by GitHub name and visibility. */
+let visibility = [
+  ("canmi21/canmi", "public"),
+  ("canmi-labs/works", "public"),
+  ("canmi21/web", "public"),
+  ("monoflake/platform", "public"),
+  ("canmi21/seam", "public"),
+  ("canmi21/rdm", "public"),
+  ("monoflake/cloud", "private"),
+  ("monoflake/console", "private"),
+  ("canmi-labs/workshop", "private"),
+  ("canmi21/still", "private"),
+  ("canmi21/cue", "private"),
+]
+
+/** Where every new private project starts, and the groups it is filed under there. */
+let workshop = "canmi-labs/workshop"
+let workshopGroups = ["apps/", "libs/"]
+
 let doc = "docs/repos.md"
 let rules: array<Rule.t> = [
+  {
+    name: "visibility-declared",
+    says: "A registered repository `visibility` lists states that visibility in its workspace.toml's [push]",
+    doc,
+    held: Check("repos"),
+  },
+  {
+    name: "works-shared",
+    says: "A package is in canmi-labs/works when at least two projects use it or it is published for others, and lives with its project otherwise",
+    doc,
+    held: Pending(
+      "each works package read against the registered repositories and the workshop for its consumers, one with a single consumer and unpublished named",
+    ),
+  },
+  {
+    name: "workshop-apart",
+    says: "A project in the workshop depends on no other project there, only on works by git",
+    doc,
+    held: Pending(
+      "the workshop cloned and registered, each project's manifests read for a dependency on another of its projects",
+    ),
+  },
   {
     name: "not-copied",
     says: "No repository below carries a tracked copy of an `inherited` file",

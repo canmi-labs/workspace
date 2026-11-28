@@ -225,6 +225,25 @@ let shadowing = project =>
   shadowingIn(project, Node.output(~cwd=project, "git", ["ls-files", "-z"])->String.split("\x00"))
 
 /** The registry, the task roots and the disk agree, and no project shadows what it inherits. */
+/** Each cloned repository whose declared visibility is not the one `Layout.visibility` gives it. */
+let visibilityProblems = (~skip: string => option<string>) =>
+  registry()->Array.filterMap(((path, (user, repo))) =>
+    switch Layout.visibility->Array.find(((name, _)) => name == `${user}/${repo}`) {
+    | Some((name, wanted)) if skip(path)->Option.isNone && isRepository(Node.join([repos, path])) =>
+      switch Project.read(Node.join([repos, path])) {
+      | Ok({push: {visibility, stated}}) if stated && visibility == wanted => None
+      | Ok({push: {stated: true, visibility}}) =>
+        Some(`repos/${path}: workspace.toml says ${visibility}, where ${name} is ${wanted}`)
+      | Ok(_) =>
+        Some(
+          `repos/${path}: workspace.toml states no [push] visibility, where ${name} is ${wanted}`,
+        )
+      | Error(_) => Some(`repos/${path}: no workspace.toml states ${name} ${wanted}`)
+      }
+    | _ => None
+    }
+  )
+
 let check = (~skip=_ => None, ()): int => {
   let problems = ref(0)
   let say = line => {
@@ -264,6 +283,7 @@ let check = (~skip=_ => None, ()): int => {
       shadowing(path)->Array.forEach(complaint => say(`repos/${directory}/${complaint}`))
     }
   })
+  visibilityProblems(~skip)->Array.forEach(say)
   if problems.contents == 0 {
     Console.log(`${Int.toString(listed->Array.length)} listed, task roots agree`)
   }

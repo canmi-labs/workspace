@@ -117,7 +117,7 @@ let lineOf = (table: dict<JSON.t>, ~at): option<line> =>
   | Some(String(name)) =>
     switch Plan.lines->Array.find(((one, _)) => one == name) {
     | Some((_, line)) => Some(line)
-    | None => bad(`${at}: line ${name} is not one of monoflake, webstack, side`)
+    | None => bad(`${at}: line ${name} is not one of base, monoflake, webstack, side`)
     }
   | Some(_) => bad(`${at}: line is no text`)
   }

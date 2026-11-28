@@ -81,7 +81,7 @@ let named = (list, repo) =>
   list->Array.some(one => one->String.endsWith("/") ? repo->String.startsWith(one) : repo == one)
 
 /** The lines by the names a mark and `plan` give them. */
-let lines = [("monoflake", Monoflake), ("webstack", Webstack), ("side", Side)]
+let lines = [("base", Base), ("monoflake", Monoflake), ("webstack", Webstack), ("side", Side)]
 
 let lineName = line =>
   lines->Array.find(((_, one)) => one == line)->Option.mapOr("", ((name, _)) => name)
@@ -96,6 +96,8 @@ let lineGiven = (item: item, ~owner) => {
     Monoflake
   } else if own != [] && own->Array.every(repo => named(Planning.sideProjects, repo)) {
     Side
+  } else if own != [] && own->Array.every(repo => repo == "workspace") {
+    Base
   } else {
     Webstack
   }

@@ -209,6 +209,32 @@ warning: adding embedded git repository: repos/web
 160000 31cfb453... 0	repos/web
 ```
 
+## Who sees a repository
+
+**Public, by the author's word of 2026-11-28: the workspace, canmi-labs/works, the site, canmi21/web
+and later canmi.net, monoflake/platform, seam and apps/rdm. Private: monoflake/cloud,
+monoflake/console, canmi-labs/workshop, apps/still and apps/cue.** `Layout.visibility` lists them,
+and a registered repository's `[push] visibility` in its workspace.toml is held to it,
+`visibility-declared`. **A new project starts private, in canmi-labs/workshop, and is made public
+only on the author's word**, once the push's scan for private identifiers has read its whole
+history and found nothing, since making a repository public publishes every commit it holds.
+
+## What goes in works
+
+**A package goes in canmi-labs/works when at least two projects use it, or when it is published for
+others**; otherwise it lives with its project, and moves into works when a second project takes it
+up, `works-shared`.
+
+## canmi-labs/workshop holds every new private project
+
+canmi-labs/workshop, private, holds every new private project from its first commit, an app under
+`apps/` and a library under `libs/`, `Layout.workshop` and `Layout.workshopGroups`. **A project in it
+depends on no other project in it, only on works, by git**, as
+[toolchain/dependencies.md](toolchain/dependencies.md) has it, so any one can leave whole,
+`workshop-apart`. **A project graduates into a repository of its own, or into works or the site,
+when it goes public, needs a release or CI of its own, or gains a contributor**, and leaves with its
+history by `git filter-repo`.
+
 ## `repos/registry.toml` lists them; `mise.toml` says it again
 
 `repos/registry.toml` maps a local directory to a remote:

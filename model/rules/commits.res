@@ -56,7 +56,6 @@ let since = [
   ("monoflake/driver", "1853eb60"),
   ("monoflake/machine", "root()"),
   ("monoflake/runtime", "root()"),
-  ("monoflake/egress", "root()"),
   ("monoflake/console", "root()"),
   ("apps/rdm", "ecaa6b03"),
   ("apps/cue", "5655f8a0"),

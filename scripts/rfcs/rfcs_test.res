@@ -391,7 +391,8 @@ describe("the plan's arguments", () => {
   test("read a line, its older name and the flags in any order", () => {
     expect(Rfc_plan.parse([]))->toEqual(asked(None))
     expect(Rfc_plan.parse(["monoflake"]))->toEqual(asked(Some(Work.Monoflake)))
-    expect(Rfc_plan.parse(["workspace"]))->toEqual(asked(Some(Work.Webstack)))
+    expect(Rfc_plan.parse(["workspace"]))->toEqual(asked(Some(Work.Base)))
+    expect(Rfc_plan.parse(["base"]))->toEqual(asked(Some(Work.Base)))
     expect(Rfc_plan.parse(["--parked", "side", "--defects"]))->toEqual(
       asked(~defects=true, ~parked=true, Some(Work.Side)),
     )
@@ -409,6 +410,7 @@ describe("the plan's arguments", () => {
     expect(Rfc_plan.spacesOf(None, ~known))->toEqual(known)
     expect(Rfc_plan.spacesOf(Some(Work.Monoflake), ~known))->toEqual(["monoflake"])
     expect(Rfc_plan.spacesOf(Some(Work.Webstack), ~known))->toEqual(["workspace"])
+    expect(Rfc_plan.spacesOf(Some(Work.Base), ~known))->toEqual(["workspace"])
     expect(Rfc_plan.spacesOf(Some(Work.Side), ~known))->toEqual([])
   })
 })

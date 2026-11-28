@@ -16,13 +16,14 @@ only a question not yet decided is a draft RFC -- RFC 8q1af, and [rfcs.md](rfcs.
 | What to take up next                    | in monoflake, the three tiers below; then `mise run plan` |
 
 **Work runs on two lines at once, by the author's word of 2026-11-28, and neither waits on the
-other.** The monoflake line is monoflake's seven repositories; the webstack line is canmi-labs/works,
-canmi/web and the workspace itself; canmi/rfcs is shared, each line writing its own decisions there.
-The monoflake line uses what canmi-labs/works publishes and asks the webstack line for a change there,
-writing what is urgent in its own repository first and moving it into the library once it settles.
-seam, apps/rdm, apps/cue and apps/still are side projects, on neither line. **Each plan item names
-its line, whether it is the author's direction or a defect an agent found, and whether it is
-parked**, `plan-lines`: `mise run plan` lists the author's direction, a defect is listed on asking,
+other.** The monoflake line is monoflake's repositories; the webstack line is canmi-labs/works, and
+the site once canmi21/web is unfrozen as canmi.net. **The workspace is the base, on no line**: what
+it holds serves both lines, and the integrator the advisor names writes it. seam and apps/rdm are
+side projects, on neither line, as are apps/cue and apps/still while they are kept. The monoflake
+line uses what works publishes and asks the webstack line for a change there, writing what is urgent
+in its own repository first and moving it into works once it settles. **Each plan item names its
+line, base, monoflake, webstack or side**, whether it is the author's direction or a defect an agent
+found, and whether it is parked, `plan-lines`: `mise run plan` lists the author's direction, a defect is listed on asking,
 and a parked item stays in the plan, listed only on asking, until a page or the author takes it back.
 The author directs only through the advisor, [agents/advisor.md](agents/advisor.md).
 
@@ -83,8 +84,8 @@ after are the drafts and the older accepted ones, history not yet read against t
 
 **An item is marked only where it differs from its default**, `plan-line-marked`: `line` where its
 plan and repositories give it another, `defect: true` and `parked: true`, the values in
-[model/rules/planning.res](../model/rules/planning.res). `mise run plan monoflake`, `webstack` or
-`side` lists one line, `workspace` naming webstack too, with its own RFCs; `--defects` and
+[model/rules/planning.res](../model/rules/planning.res). `mise run plan base`, `monoflake`,
+`webstack` or `side` lists one line, `workspace` naming base too, with its own RFCs; `--defects` and
 `--parked` list the rest. A parked item that waits leaves the red list a check ends with, one line
 counting it in its place.
 
