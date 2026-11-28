@@ -18,6 +18,12 @@ let taskLines = 5
 /** Minutes a package version is public before pnpm installs it. */
 let releaseAge = 1440
 
+/** Where a fast app takes our npm packages from by git, each at `pkgs/<name>` of canmi/lib. */
+let ownSource = "github:canmi21/lib"
+
+/** The scope our npm packages are published under. */
+let ownScope = "@canmi/"
+
 /** What a step may do before its one command, which is preparation and not orchestration. */
 let preparationCommands = ["mkdir", "export", "cd", "set", "true"]
 
@@ -210,6 +216,22 @@ let rules: array<Rule.t> = [
     says: "pnpm-workspace.yaml holds a package version back a day before it installs",
     doc: "docs/toolchain/dependencies.md",
     held: Check("repository"),
+  },
+  {
+    name: "own-packages-built",
+    says: "Each npm package of canmi/lib builds its dist/ on `prepare` and carries its own tsdown and typescript, so one taken from git is built where it is installed",
+    doc: "docs/toolchain/dependencies.md",
+    held: Pending(
+      "each pkgs/*/package.json of canmi/lib read for scripts.prepare and devDependencies tsdown and typescript",
+    ),
+  },
+  {
+    name: "own-packages-taken",
+    says: "A repository iterated on fast takes our npm packages by git commit from `ownSource`, allowing the build by name and repository without commit or path, and one changed slowly pins the registry version its update moves",
+    doc: "docs/toolchain/dependencies.md",
+    held: Pending(
+      "the repositories iterated on fast named in the model, and each consumer's package.json and pnpm-workspace.yaml read against them",
+    ),
   },
   {
     name: "actions-pinned",

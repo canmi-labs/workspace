@@ -2,7 +2,7 @@
 
 # Rules
 
-44 rules, 5 pending a check.
+46 rules, 7 pending a check.
 
 ## Toolchain
 
@@ -103,6 +103,20 @@ pnpm-workspace.yaml holds a package version back a day before it installs.
 
 - doc: [docs/toolchain/dependencies.md](../../docs/toolchain/dependencies.md)
 - held by: check part `repository`
+
+### own-packages-built
+
+Each npm package of canmi/lib builds its dist/ on `prepare` and carries its own tsdown and typescript, so one taken from git is built where it is installed.
+
+- doc: [docs/toolchain/dependencies.md](../../docs/toolchain/dependencies.md)
+- held by: pending, owed: each pkgs/*/package.json of canmi/lib read for scripts.prepare and devDependencies tsdown and typescript
+
+### own-packages-taken
+
+A repository iterated on fast takes our npm packages by git commit from `ownSource`, allowing the build by name and repository without commit or path, and one changed slowly pins the registry version its update moves.
+
+- doc: [docs/toolchain/dependencies.md](../../docs/toolchain/dependencies.md)
+- held by: pending, owed: the repositories iterated on fast named in the model, and each consumer's package.json and pnpm-workspace.yaml read against them
 
 ### actions-pinned
 

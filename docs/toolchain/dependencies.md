@@ -127,6 +127,29 @@ found and yanked inside that window. `release-age` in
 `minimumReleaseAgeExclude` holds the exemptions. Keep the list short: every entry is an accepted
 risk, justified only when the wait costs more than it protects.
 
+### Our own packages come by git commit where an app iterates fast, by the registry elsewhere
+
+By the author's word of 2026-11-28, `own-packages-taken` and `own-packages-built` in
+[model/rules/toolchain.res](../../model/rules/toolchain.res).
+
+**An app the author iterates on fast takes our npm packages by git commit**,
+`github:canmi21/lib#<commit>&path:pkgs/<name>`, so a push of lib is usable at once with nothing
+published. **A repository changed slowly pins the registry version**, and its CI's update moves it.
+canmi/lib publishes on demand, [agents/pushing.md](../agents/pushing.md). Rust crates come from
+crates.io, or by git where an app iterates fast.
+
+**A package taken from git is built where it is installed**, so two things hold. Each npm package
+of lib builds its `dist/` on `prepare` and carries its own `tsdown` and `typescript` among its
+devDependencies, since pnpm installs only the package's own when it builds a git dependency. And a
+consumer allows that build in its `pnpm-workspace.yaml`'s `allowBuilds` by the package's name and
+the repository, without commit or path, so moving the commit leaves the entry as it is; the bare
+name is not enough. For GitHub that entry is `"@canmi/<name>@github:canmi21/lib": true`,
+unverified until lib's first push is installed from GitHub; the same entry for a local
+`git+file://` repository was tested on 2026-11-28.
+
+A package taken from git does not wait the day below, which only a registry version does; the
+exemption below applies only where a repository still installs our packages from the registry.
+
 ### A dependency is added and removed by `mise run dep`, never by hand
 
 `mise run dep add <repository> <package> [--dev] [--rust] [--in <member>] [--dry-run]` adds a
