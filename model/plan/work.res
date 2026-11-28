@@ -90,6 +90,20 @@ let items: array<item> = [
     holds: Committed({repo: "workspace", commit: "82f90ad0"}),
   },
   {
+    id: "lib-revived",
+    says: "canmi/lib worked on again, by the author's word of 2026-11-28: unpaused, its local commits rebased onto origin, publishing on demand so a push to main publishes nothing, each npm package built on prepare so an app iterating fast takes it by git commit, updated and checked green, and pushed once the author clears its first push",
+    repos: ["canmi/lib"],
+    after: [],
+    holds: Owes("lib's first push, its check green"),
+  },
+  {
+    id: "plan-board",
+    says: "a small tool of the author's, its name to come: a Cloudflare Worker with D1 built on webstack, SvelteKit with lib's design, kit and ui, showing the plan by line, which integrators are open and what each does, and each repository's latest CI run, with a remote MCP on the same Worker by Cloudflare's Agents SDK so the advisor and integrators read and write it, and a GitHub App for repository and CI reads; no Linux server in its first version",
+    repos: ["workspace"],
+    after: ["lib-revived"],
+    holds: Owes("the tool, its repository and its name"),
+  },
+  {
     id: "lane-handed-single-writer",
     says: "An integrator's lane that changes a single-writer file, as a repository's AGENTS.md or docs/, passes `lane handed` and `lane take`, which refuse it today whoever edits the lane, so the integrator restores it into the main checkout by hand",
     repos: ["workspace"],
@@ -125,7 +139,7 @@ let items: array<item> = [
   },
   {
     id: "release-push",
-    says: "a push that releases a version of our own code outside monoflake/driver, as canmi/lib's, is given whatever further gate it needs once the first such push comes, docs/agents/pushing.md",
+    says: "a push that releases a version of our own code, monoflake/driver's and canmi/lib's releasing only when dispatched, is given whatever further gate it needs once the first such push comes, docs/agents/pushing.md",
     repos: ["workspace"],
     after: [],
     holds: Owes("the author's word"),
@@ -167,8 +181,8 @@ let items: array<item> = [
   },
   {
     id: "paused",
-    says: "only the workspace and monoflake are worked on, so every other repository is passed over by every verb run with --all but pull and push",
-    repos: ["canmi/web", "canmi/lib", "canmi/rfcs", "seam", "apps/rdm", "apps/cue", "apps/still"],
+    says: "only the workspace, monoflake and canmi/lib are worked on, so canmi/web, archived until it returns as canmi.net, canmi/rfcs and the side projects are passed over by every verb run with --all but pull and push",
+    repos: ["canmi/web", "canmi/rfcs", "seam", "apps/rdm", "apps/cue", "apps/still"],
     after: [],
     holds: Owes("the author's word"),
     waits: Author,

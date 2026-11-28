@@ -167,6 +167,14 @@ let owing = (
   })
 }
 
+/** The packages of `root` the versions part rolls, those `Commits.unrolled` names aside. */
+let rolled = (packages: array<Packages.t>, ~root) => {
+  let repo = Registry.label(root)
+  packages->Array.filter(package =>
+    !(Commits.unrolled->Array.some(((owner, name, _)) => owner == repo && name == package.name))
+  )
+}
+
 /** The whole of one repository, read from its working copy and the main line beneath it. */
 let judged = (~root, ~minors=[], ~at=?) => {
   let versions = Project.versionsAt(root)
@@ -185,6 +193,7 @@ let judged = (~root, ~minors=[], ~at=?) => {
   | Some(base) =>
     let tracked = Landing.tracked(~root, ~top)
     let (packages, problems) = Packages.found(~fallback=Node.basename(root), ~read=current, tracked)
+    let packages = packages->rolled(~root)
     let changes =
       Landing.changed(~root, ~base, ~top)->Array.map(path => (
         path,
@@ -202,7 +211,9 @@ let judged = (~root, ~minors=[], ~at=?) => {
             ~fallback=Node.basename(root),
             ~read=path => Landing.at(~root, ~base, path),
             Landing.tracked(~root, ~top=base),
-          )->Pair.first
+          )
+          ->Pair.first
+          ->rolled(~root)
         earlier := Some(found)
         found
       }

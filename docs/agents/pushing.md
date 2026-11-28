@@ -42,6 +42,11 @@ tested onto A and B: that order is the permission, and the Release is one step o
 candidate rehearsed, its Release dispatched, then rings and the rest C, B, A. No Release otherwise, and
 none in C's loop, monoflake/cloud's RFC stc9g.
 
+**canmi/lib's push releases nothing**: its `release.yml` runs by `workflow_dispatch` alone, by the
+author's word of 2026-11-28, publishing each dated package whose tree changed to npm and crates.io
+and making no GitHub Release; dispatching it is a release, asked of the user first as below. See
+lib's `spec/repository.md`, "Versions and publishing".
+
 **Any other push that releases a version of our own code** is asked of the user first, in either mode,
 the deferred item `release-push`, [commits.md](../commits.md), "When a change is done, and when it is
 pushed". As things stand, monoflake/platform's, cloud's and driver's pushes run their verify, an

@@ -10,11 +10,45 @@ let trailers = [("Claude", "noreply@anthropic.com"), ("Codex", "codex@openai.com
 /** Every jj subcommand that takes -m, so every one that can write a description. */
 let describing = ["commit", "ci", "describe", "desc", "split", "new", "squash", "metaedit"]
 
+/** The packages the versions part passes over, each a repository, a package's name and why. */
+let unrolled = [
+  (
+    "canmi/lib",
+    "canmi",
+    "dated: its version is set from the date by the release dispatched on demand, and the source keeps 0.0.0",
+  ),
+  (
+    "canmi/lib",
+    "@canmi/me",
+    "dated: its version is set from the date by the release dispatched on demand, and the source keeps 0.0.0",
+  ),
+  (
+    "canmi/lib",
+    "@canmi/design",
+    "dated: its version is set from the date by the release dispatched on demand, and the source keeps 0.0.0",
+  ),
+  (
+    "canmi/lib",
+    "@canmi/kit",
+    "dated: its version is set from the date by the release dispatched on demand, and the source keeps 0.0.0",
+  ),
+  (
+    "canmi/lib",
+    "@canmi/ui",
+    "dated: its version is set from the date by the release dispatched on demand, and the source keeps 0.0.0",
+  ),
+  (
+    "canmi/lib",
+    "@canmi/web",
+    "dated: its version is set from the date by the release dispatched on demand, and the source keeps 0.0.0",
+  ),
+]
+
 /** Per repository, the commit its history check starts after; what came before stays as written. */
 let since = [
   ("workspace", "71c246fe"),
   ("canmi/web", "8f2d6769"),
-  ("canmi/lib", "0e2abfcf"),
+  ("canmi/lib", "6580a0df"),
   ("canmi/rfcs", "76bab398"),
   ("seam", "ae2feb96"),
   ("monoflake/platform", "94cdfcf0"),

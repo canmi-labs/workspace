@@ -195,8 +195,8 @@ is read by the check as touching nothing where its change only raises that repos
 versions, `scripts/workspace/touched`. The steps by hand stay the way where the task cannot run.
 
 **A push that releases a version of our own code is asked of the user first**, in either mode,
-until the deferred item `release-push` is settled; canmi/lib's `held-back` is one such push.
-monoflake/driver's pushes release nothing, [pushing.md](agents/pushing.md).
+until the deferred item `release-push` is settled. monoflake/driver's and canmi/lib's pushes
+release nothing, each releasing only when dispatched, [pushing.md](agents/pushing.md).
 
 ### Leave the working copy above `main`, not on it
 

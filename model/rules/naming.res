@@ -12,6 +12,7 @@ let assigned = [
   "LICENSE-MIT",
   "LICENSE-APACHE",
   "VENDOR.md",
+  "CODE_OF_CONDUCT.md",
   "Cargo.toml",
   "Cargo.lock",
   "Dockerfile",
