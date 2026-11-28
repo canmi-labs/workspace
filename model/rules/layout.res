@@ -43,8 +43,11 @@ let appended = path => path->String.split("/")->Array.some(part => migrations->A
 /** What the shape of a tree is not measured over, another's files or a tool's migrations. */
 let unshaped = path => vendored(path) || appended(path)
 
-/** A repository kept as it was until it is pushed and deleted, which no rule over prose reads. */
-let archives: array<string> = []
+/**
+ * A repository kept as it is until it is dissolved, never taking new content, which no rule over
+ * prose reads and the form layer passes over.
+ */
+let archives = ["canmi/rfcs"]
 
 /** Who sees each repository, by the author's word of 2026-11-28, by GitHub name and visibility. */
 let visibility = [

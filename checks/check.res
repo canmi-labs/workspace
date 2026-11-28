@@ -352,20 +352,22 @@ let keepsLines = repo =>
     | Error(_) => true
     }
 
-/** The form layer's parts over a tree of `repo`, only their form findings, for a push. */
+/** The form layer's parts over a tree of `repo`, only their form findings, none for an archive. */
 let formed = (repo, tree: Lines.tree): array<(string, part)> =>
-  [
-    (
-      "shape",
-      Waivable(
-        Registry.label(repo),
-        () => Shape.measured(tree)->Array.filter(({rule}) => Form_layer.holds(rule)),
-      ),
-    ),
-    ("lines", Formed(pushing => keepsLines(repo) ? Lines.judged([tree], ~pushing) : 0)),
-    ("comments", Formed(pushing => Comments.measured(tree, ~pushing))),
-    ("ci-shell", Waivable(Registry.label(repo), () => Ci_check.shell(tree))),
-  ]->Array.filter(((name, _)) => Form_layer.parts->Array.includes(name))
+  Form_layer.passedOver(Registry.label(repo))
+    ? []
+    : [
+        (
+          "shape",
+          Waivable(
+            Registry.label(repo),
+            () => Shape.measured(tree)->Array.filter(({rule}) => Form_layer.holds(rule)),
+          ),
+        ),
+        ("lines", Formed(pushing => keepsLines(repo) ? Lines.judged([tree], ~pushing) : 0)),
+        ("comments", Formed(pushing => Comments.measured(tree, ~pushing))),
+        ("ci-shell", Waivable(Registry.label(repo), () => Ci_check.shell(tree))),
+      ]->Array.filter(((name, _)) => Form_layer.parts->Array.includes(name))
 
 /** The commits `bookmarks` point to in `repo`, each once. */
 let pointed = (repo, bookmarks: array<string>) =>

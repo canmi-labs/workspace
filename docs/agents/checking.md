@@ -32,7 +32,8 @@ layer's warnings as failures, in either mode, `push-form-clear`, [pushing.md](pu
 **The commit gate is `hooks/gates/form.res`.** It tells a main checkout from a lane by the checkout
 itself: in a main checkout `.jj/repo` is a directory, and in a lane, a jj workspace, it is the
 pointer to the checkout's store, so a lane copied or opened anywhere is a lane and a clone is its
-own main checkout. Each repository is judged alone, a paused one passed over. **What is judged is
+own main checkout. Each repository is judged alone, a paused one passed over, and an archive too at both gates,
+`Layout.archives`, a repository kept as it is until it is dissolved and never taking new content. **What is judged is
 the tree the commit would leave**, read from the repository and never checked out: the working copy
 whole for a plain commit, and for a commit by path the working copy where the paths name a file and
 its parent's version of every other changed one, so edits left out of the commit are not judged. A

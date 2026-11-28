@@ -179,3 +179,22 @@ describe("the gate before a push", () => {
     expect(Check.gate(root, ~bookmarks=["main"]))->toBe(0)
   })
 })
+
+describe("an archive", () => {
+  let empty: Lines.tree = {root: Registry.root, at: None, paths: [], bytes: _ => None}
+
+  test("is passed over by the label `Layout.archives` names, and no other", () => {
+    expect(Form_layer.passedOver("canmi/rfcs", ~archives=["canmi/rfcs"]))->toBe(true)
+    expect(Form_layer.passedOver("canmi/web", ~archives=["canmi/rfcs"]))->toBe(false)
+    expect(Form_layer.passedOver("canmi/rfcs", ~archives=[]))->toBe(false)
+  })
+
+  test(
+    "leaves the commit gate and the push gate no part to run, and every other repository its parts",
+    () => {
+      let archive = Node.join([Registry.repos, "canmi/rfcs"])
+      expect(Check.formed(archive, {...empty, root: archive}))->toEqual([])
+      expect(Check.formed(Registry.root, empty)->Array.length > 0)->toBe(true)
+    },
+  )
+})

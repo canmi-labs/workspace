@@ -13,6 +13,9 @@ let parts = Rules.all->Array.reduce([], (found, rule) =>
 
 let holds = name => rules->Array.includes(name)
 
+/** Whether the form layer passes over a repository, by its label, as `Layout.archives` names it. */
+let passedOver = (label, ~archives=Layout.archives) => archives->Array.includes(label)
+
 /** Whether a warning of the form layer fails here, under AUDIT or before a push. */
 let fails = (~pushing) => pushing || Node.envIs("AUDIT", "1")
 
