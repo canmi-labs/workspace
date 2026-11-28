@@ -177,7 +177,44 @@ let pythonTexts = (read: array<(string, option<array<string>>)>) =>
   )
 
 let widest = body => body->Array.reduce(0, (most, line) => Math.Int.max(most, columns(line)))
-let spoken = body => body->Array.filter(prose)->Array.length
+/** The openers of a doc comment, whose fenced examples a doc tool runs or shows. */
+let documenting = ["///", "//!", "/**"]
+
+/** Whether a block is a doc comment, by the opener of its first line. */
+let isDoc = (body: array<string>) =>
+  body[0]->Option.mapOr(false, line => startsWithAny(line->String.trim, documenting))
+
+/**
+ * The indexes of a doc comment's fenced examples, fences included, each closed one alone, so a
+ * fence left open counts as prose and cannot hide text.
+ */
+let examples = (body: array<string>): Set.t<int> => {
+  let inside = Set.make()
+  if isDoc(body) {
+    let opened = ref(None)
+    body->Array.forEachWithIndex((line, index) =>
+      if textOf(line)->String.startsWith("```") {
+        switch opened.contents {
+        | None => opened := Some(index)
+        | Some(start) =>
+          for at in start to index {
+            inside->Set.add(at)
+          }
+          opened := None
+        }
+      }
+    )
+  }
+  inside
+}
+
+/** A block's body lines, a doc comment's fenced examples illustrating code rather than being it. */
+let spoken = body => {
+  let shown = examples(body)
+  body
+  ->Array.filterWithIndex((line, index) => !(shown->Set.has(index)) && prose(line))
+  ->Array.length
+}
 
 /** Each block in `lines`, by its first line, its lines and whether it opens the file. */
 let found = (lines: array<string>, ~spans: array<span>=[]): array<(int, array<string>, bool)> =>
@@ -335,7 +372,11 @@ let judged = (~root, read: array<(string, option<array<string>>)>, ~at=?, ~pushi
         let limit = opening ? openingLimit : bodyLimit
         let numbered = body->Array.mapWithIndex((text, at) => (line + at, text))
         let wide = numbered->Array.filter(((_, text)) => columns(text) > width)
-        let spokenLines = numbered->Array.filter(((_, text)) => prose(text))
+        let shown = examples(body)
+        let spokenLines =
+          numbered->Array.filterWithIndex(
+            ((_, text), index) => !(shown->Set.has(index)) && prose(text),
+          )
         let why = []
         if wide != [] {
           why->Array.push(`${Int.toString(widest(body))} columns over ${Int.toString(width)}`)

@@ -33,7 +33,7 @@ let rules: array<Rule.t> = [
   },
   {
     name: "comment-short",
-    says: "A comment block is `blockLines` body lines, `openingLines` opening a file, `columns` wide",
+    says: "A comment block is `blockLines` body lines, `openingLines` opening a file, `columns` wide, a doc comment's closed fenced example, which a doc tool runs or shows, counting no lines",
     doc,
     held: Check("comments"),
     layer: Form,

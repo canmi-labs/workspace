@@ -56,6 +56,42 @@ describe("a comment", () => {
     expect(Comments.blocks(lines))->toEqual([(3, 2, 6, true), (6, 1, 8, false)])
     expect(Comments.blocks(["// @generated", "// x"]))->toEqual([])
   })
+
+  test(
+    "counts no line of a doc comment's closed fenced example, in each of its three forms",
+    () => {
+      let example = ["```rust", "let a = 1;", "let b = 2;", "```"]
+      expect(Comments.spoken(["/// one", "///", ...example->Array.map(l => `/// ${l}`)]))->toBe(1)
+      expect(Comments.spoken(["//! one", ...example->Array.map(l => `//! ${l}`), "//! two"]))->toBe(
+        2,
+      )
+      expect(
+        Comments.spoken(["/**", " * one", ...example->Array.map(l => ` * ${l}`), " */"]),
+      )->toBe(1)
+    },
+  )
+
+  test("counts a fence left open as prose, and a plain comment's fence too", () => {
+    expect(Comments.spoken(["/// one", "/// ```rust", "/// let a = 1;"]))->toBe(3)
+    expect(Comments.spoken(["// one", "// ```", "// let a = 1;", "// ```"]))->toBe(4)
+  })
+
+  test("passes a doc comment whose example alone would take it past the limit", () => {
+    let path = Node.join([Node.tmpdir(), "comments-fenced-example.rs"])
+    let body = Array.concat(
+      ["/// one", "/// two", "/// ```rust"],
+      Array.make(~length=8, "/// x();")->Array.concat(["/// ```", "pub fn f() {}"]),
+    )
+    expect(
+      Comments.judged(~root=Node.tmpdir(), [(path, Some(["fn a() {}", ...body]))], ~pushing=true),
+    )->toBe(0)
+  })
+
+  test("still holds the prose around an example, and its columns, to the limits", () => {
+    let wide = `/// ${"w"->String.repeat(100)}`
+    let block = [wide, "/// ```", "/// x();", "/// ```"]
+    expect(Comments.blocks(block))->toEqual([(1, 1, 104, true)])
+  })
 })
 
 describe("a Python file's docstrings", () => {

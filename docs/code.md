@@ -364,7 +364,10 @@ itself.
 A comment block is at most **`Code.blockLines` body lines**, six. The block that opens a file and
 introduces the whole of it gets **`Code.openingLines`**, ten. A body line is one carrying text:
 `/**`, `*/` and a blank `*` separator are punctuation, and a JSDoc block spends about two lines on
-them.
+them. **A doc comment's closed fenced example counts no lines**, `///`, `//!` or `/**`
+holding an example a doc tool runs or shows, as rustdoc's doctests: like a fenced block in a
+document, it illustrates code rather than being it. The prose around it counts as before, every
+line keeps the columns, and a fence left open counts as prose.
 
 Aim at one or two, **`Code.aimLines`**, and let six be where a check fires, not where the writing
 should land. Most of a tree's comment prose sitting in a few long blocks is how it ends up annotated

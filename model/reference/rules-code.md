@@ -22,7 +22,7 @@ A file of ours aims under `softLines`, and one over `hardLines` fails.
 
 ### comment-short
 
-A comment block is `blockLines` body lines, `openingLines` opening a file, `columns` wide.
+A comment block is `blockLines` body lines, `openingLines` opening a file, `columns` wide, a doc comment's closed fenced example, which a doc tool runs or shows, counting no lines.
 
 - doc: [docs/code.md](../../docs/code.md)
 - held by: check part `comments`
