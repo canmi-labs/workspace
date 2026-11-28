@@ -125,7 +125,9 @@ supervisor's would, and the advisor still dispatches no seat.
 
 **Chrome MCP is the advisor's to schedule.** While the advisor drives it, as when a change to a page
 is shown to the author, no other session touches it; at any other time a session may use it to look
-at what it changed, and leaves no page of its own open once done.
+at what it changed. Each session's Chrome MCP holds the one browser profile alone while the browser
+it launched runs, and another session's cannot attach meanwhile, so a session done with the browser
+closes it.
 
 ## Decision rights
 
