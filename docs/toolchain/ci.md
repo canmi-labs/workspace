@@ -6,7 +6,7 @@ A workflow names each action from outside by the commit a release tag points at,
 beside it as a comment: `uses: actions/checkout@3d3c42e5... # v7.0.1`. A tag can be moved to other
 code after the fact; a commit cannot. An action of the author's own, any owner `repos/registry.toml`
 lists, is inside the boundary and trusted, so it is taken at `main`, as the workspace's
-`canmi21/canmi/.github/actions/workspace@main` is, and a change to it reaches every repository's
+`canmi-labs/workspace/.github/actions/workspace@main` is, and a change to it reaches every repository's
 next run with no pin to move. The workflows part of check holds both, and runs actionlint, with
 shellcheck over each step's shell, on every repository's workflows. A value a workflow passes that
 is itself a release of some repository, such as the Nix an installer action installs, carries that

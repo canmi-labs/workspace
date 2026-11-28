@@ -50,7 +50,7 @@ jobs:
         working-directory: ${{ inputs.path == '' && '.' || format('repos/{0}', inputs.path) }}
     steps:
       - name: Check out the workspace and the repository
-        uses: canmi21/canmi/.github/actions/workspace@main
+        uses: canmi-labs/workspace/.github/actions/workspace@main
         with:
           path: ${{ inputs.path }}
           credentials: true

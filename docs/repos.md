@@ -144,7 +144,7 @@ never committed.
 own configuration stays in that repository.
 
 **CI checks the workspace out where it sits at home.** A job that runs a repository's own task
-takes the workspace's composite action, `canmi21/canmi/.github/actions/workspace@main`, with the
+takes the workspace's composite action, `canmi-labs/workspace/.github/actions/workspace@main`, with the
 repository's path: it checks the workspace out at the root and the repository under
 `repos/<path>`, installs the tools the two pin, and with `scripts: true` compiles the workspace's
 scripts, and the job runs from `repos/<path>`; a job that runs one

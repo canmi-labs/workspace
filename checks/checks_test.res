@@ -223,7 +223,7 @@ describe("a deferred item", () => {
 })
 
 describe("a workflow's actions", () => {
-  let owned = ["canmi21", "monoflake"]
+  let owned = ["canmi21", "canmi-labs", "monoflake"]
   test("pins an outside action by commit, its release beside it", () => {
     let text =
       [
@@ -243,7 +243,7 @@ describe("a workflow's actions", () => {
   test("takes the author's own at main", () => {
     let text =
       [
-        "      - uses: canmi21/canmi/.github/actions/workspace@main",
+        "      - uses: canmi-labs/workspace/.github/actions/workspace@main",
         "      - uses: monoflake/runtime@3d3c42e5aac5ba805825da76410c181273ba90b1 # v1.0.0",
       ]->Array.join("\n")
     expect(Workflows.problems(text, ~file="a.yml", ~owned))->toEqual([

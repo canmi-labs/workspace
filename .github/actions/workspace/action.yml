@@ -28,7 +28,7 @@ runs:
   steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        repository: canmi21/canmi
+        repository: canmi-labs/workspace
         persist-credentials: ${{ inputs.path == '' && inputs.credentials || 'false' }}
         # Checked whole alone or under `history`, as RFCs below name the workspace's commits too.
         fetch-depth: ${{ (inputs.path == '' || inputs.history == 'true') && '0' || '1' }}

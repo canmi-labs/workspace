@@ -100,7 +100,7 @@ let items: array<item> = [
   {
     id: "plan-board",
     says: "a small tool of the author's, its name to come: a Cloudflare Worker with D1 built on webstack, SvelteKit with lib's design, kit and ui, showing the plan by line, which integrators are open and what each does, and each repository's latest CI run, with a remote MCP on the same Worker by Cloudflare's Agents SDK so the advisor and integrators read and write it, and a GitHub App for repository and CI reads; no Linux server in its first version",
-    repos: ["workspace"],
+    repos: ["canmi-labs/workshop"],
     after: ["lib-revived"],
     holds: Owes("the tool, its repository and its name"),
   },
@@ -167,8 +167,10 @@ let items: array<item> = [
     says: "the workspace moves to canmi-labs/workspace, coordinated with the author, and every `canmi21/canmi` reference changes in one sweep, the monoflake workflows' and canmi-labs/works's release.yml among them, since an action's `uses:` does not follow a rename",
     repos: ["workspace"],
     after: [],
-    holds: Owes("the transfer and the one sweep"),
-    waits: Author,
+    holds: Observed({
+      at: "2026-11-28",
+      what: "canmi-labs/workspace read by the API, the old names redirecting to it, and the sweep landed in the workspace and canmi-labs/works",
+    }),
   },
   {
     id: "lane-handed-single-writer",

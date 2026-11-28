@@ -121,7 +121,7 @@ checks the calling repository and the workspace out whole, which the reusable up
 because the workspace's check reads the commits a repository's RFCs name in either.
 
 The workspace and monoflake's platform, driver, machine and runtime call
-`canmi21/canmi/.github/workflows/update-repository.yml@main` from their own
+`canmi-labs/workspace/.github/workflows/update-repository.yml@main` from their own
 `.github/workflows/update.yml`, daily at 22:00 UTC and by hand through `workflow_dispatch`;
 monoflake/cloud's entry follows once the fleet's watched switches of 2026-10-31 are done, as its
 update moves every machine's lock. A paused repository has none.

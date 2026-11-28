@@ -56,7 +56,7 @@ let ciRuns = (~now: float): array<ciRun> => {
     []
   } else {
     Array.concat(
-      ["canmi21/canmi"],
+      ["canmi-labs/workspace"],
       Registry.registry()->Array.map(((_, (owner, repository))) => `${owner}/${repository}`),
     )->Array.flatMap(repository => {
       try {

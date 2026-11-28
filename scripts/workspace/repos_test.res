@@ -5,13 +5,13 @@ open Testing
 describe("a checkout's inherited configuration", () => {
   test("compares remote addresses without transport, credentials or a git suffix", () => {
     [
-      "https://github.com/canmi21/canmi",
-      "https://token@github.com/canmi21/canmi.git",
-      "https://user:password@github.com/canmi21/canmi.git/",
-      "git@github.com:canmi21/canmi.git",
-      "ssh://git@github.com/canmi21/canmi.git",
+      "https://github.com/canmi-labs/workspace",
+      "https://token@github.com/canmi-labs/workspace.git",
+      "https://user:password@github.com/canmi-labs/workspace.git/",
+      "git@github.com:canmi-labs/workspace.git",
+      "ssh://git@github.com/canmi-labs/workspace.git",
     ]->Array.forEach(
-      address => expect(Registry.normalized(address))->toEqual("github.com/canmi21/canmi"),
+      address => expect(Registry.normalized(address))->toEqual("github.com/canmi-labs/workspace"),
     )
     expect(Registry.normalized("https://github.com/another/canmi.git"))->toEqual(
       "github.com/another/canmi",

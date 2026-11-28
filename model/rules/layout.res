@@ -48,7 +48,7 @@ let archives: array<string> = []
 
 /** Who sees each repository, by the author's word of 2026-11-28, by GitHub name and visibility. */
 let visibility = [
-  ("canmi21/canmi", "public"),
+  ("canmi-labs/workspace", "public"),
   ("canmi-labs/works", "public"),
   ("canmi21/web", "public"),
   ("monoflake/platform", "public"),

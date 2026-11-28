@@ -38,7 +38,7 @@ describe("CI runs", () => {
       ~runs=[
         {...failed, conclusion: "success"},
         {...failed, workflow: "release", id: "124"},
-        {...failed, repository: "canmi21/canmi", id: "125"},
+        {...failed, repository: "canmi-labs/workspace", id: "125"},
       ],
       ~said=[],
     )
