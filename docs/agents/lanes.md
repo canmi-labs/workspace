@@ -73,7 +73,10 @@ bumps, runs `mise run check workspace` in the lane, commits, moves `main` and pu
 first, stopping at the first step that fails with the lane as it was. Its bump, check and push run with
 `LANE_LANDING=1`, `Form.landing`, so that lane rolls its versions as a landing on the main line.
 **A landing stopped after its commit, as when main moved during the check, is run again**: it
-rebases the lane's whole branch onto `main` and folds the earlier commit back before committing. Each lane's working copy holds
+rebases the lane's whole branch onto `main` and folds the earlier commit back before committing. **After
+its push it moves the base checkout's working copy onto the new `main`** where that is clean, so the
+tools run from the base are the ones just landed; one that holds a conflict, stands on a commit
+`main` lacks or would conflict there is left where it is and said, nothing in it resolved. Each lane's working copy holds
 its own change alone, so neither a gate nor bump reads another integrator's. The message is held to
 the commit hook's rules before anything runs, since the commit the task makes is one no tool hook
 sees. **The workspace's main checkout is not edited for the workspace's own files**: it keeps the

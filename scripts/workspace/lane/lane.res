@@ -505,7 +505,12 @@ let main = (argv: array<string>): int => {
       ~isWorkspace=Lane_state.realIsWorkspace,
       name,
     )
-    ->Lane_land.plan(~name, ~message=Lane_land.messageOf(argv), ~problems=History.problems)
+    ->Lane_land.plan(
+      ~name,
+      ~base=root,
+      ~message=Lane_land.messageOf(argv),
+      ~problems=History.problems,
+    )
     ->Result.map(steps => steps->Array.map(landed))
     ->finish(~root, ~dry)
   | ["close", name] if siblings == [] && own == [] =>

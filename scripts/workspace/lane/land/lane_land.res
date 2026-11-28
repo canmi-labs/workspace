@@ -27,8 +27,28 @@ let fold = (~cwd) => Exec({
   ],
 })
 
+/**
+ * The base checkout's working copy moved onto the new main where that is clean, said and left
+ * where it holds a conflict, stands on a commit main lacks, or would conflict there.
+ */
+let settle = (~base) => Exec({
+  cwd: base,
+  program: "sh",
+  args: [
+    "-c",
+    [
+      "say() { echo \"lane land: the base checkout's working copy $1, so it stays where it is\"; }",
+      "if [ -n \"$(jj log --no-graph -r '@ & conflicts()' -T commit_id)\" ]; then say 'holds a conflict'",
+      "elif [ -z \"$(jj log --no-graph -r '@- & ::main' -T commit_id)\" ]; then say 'stands on a commit main lacks'",
+      "elif ! jj rebase -s @ -d main >/dev/null 2>&1; then say 'could not be rebased'",
+      "elif [ -n \"$(jj log --no-graph -r '@ & conflicts()' -T commit_id)\" ]; then jj undo >/dev/null 2>&1; say 'would conflict on main'",
+      "fi",
+    ]->Array.join("\n"),
+  ],
+})
+
 /** The steps in order, each stopping the landing where it fails and leaving the lane as it is. */
-let steps = (~cwd, ~dir, ~message) => [
+let steps = (~cwd, ~dir, ~message, ~base) => [
   Hand({cwd, dir}),
   Exec({cwd, program: "jj", args: ["git", "fetch"]}),
   Exec({cwd, program: "jj", args: ["rebase", "-b", "@", "-d", "main"]}),
@@ -39,6 +59,7 @@ let steps = (~cwd, ~dir, ~message) => [
   Exec({cwd, program: "jj", args: ["bookmark", "move", "main", "--to", "@-"]}),
   landing(~cwd, ["push", "--dry-run"]),
   landing(~cwd, ["push"]),
+  settle(~base),
 ]
 
 /**
@@ -47,6 +68,7 @@ let steps = (~cwd, ~dir, ~message) => [
  */
 let plan = (
   ~name,
+  ~base,
   ~message: option<string>,
   ~problems: string => array<string>,
   workspaces: array<Lane_state.found>,
@@ -58,7 +80,7 @@ let plan = (
   | ([_], None) => Error(`lane land ${name} takes the commit's message, -m "<message>"`)
   | ([one], Some(text)) =>
     switch problems(text) {
-    | [] => Ok(steps(~cwd=one.path, ~dir=`lanes/${name}/${one.rel}`, ~message=text))
+    | [] => Ok(steps(~cwd=one.path, ~dir=`lanes/${name}/${one.rel}`, ~message=text, ~base))
     | found => Error(`the message would be refused:\n  ${found->Array.join("\n  ")}`)
     }
   | (_, _) => Error(`lane land lands a workspace lane alone, and lanes/${name} holds several`)
