@@ -448,7 +448,10 @@ configuration**, so a root `Cargo.toml` is a virtual manifest and no source file
 shape part of `check` holds all three over the files version control keeps, so what is built or
 installed is never counted. **Vendored source and a tool's migrations are passed over**,
 `Layout.unshaped`: a migration keeps the name its tool draws and only grows once shipped, so it can
-neither be nested nor merged.
+neither be nested nor merged. **A part is a root too**: a repository's root kept whole inside
+another, as monoflake/platform holds the driver, the machine and the runtimes, is named in that
+repository's `workspace.toml` as `[layout] parts`, by the author's word of 2026-11-28, and holds
+configuration as a root does, its width free and the depth below it counted from it.
 
 ## `each` is the verb for everything else
 

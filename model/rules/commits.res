@@ -55,7 +55,7 @@ let since = [
   // subject since a signed push rewrites the imported commits' ids.
   (
     "monoflake/platform",
-    `94cdfcf0 | description(glob:"docs: plan a machine keeping rewind by its WAL archive*")`,
+    `(94cdfcf0 | description(glob:"docs: plan a machine keeping rewind by its WAL archive*"))`,
   ),
   ("monoflake/cloud", "9a6aaace"),
   ("monoflake/driver", "1853eb60"),

@@ -10,6 +10,8 @@ type layout = {
   packageDirectories: array<string>,
   /** The directories an app's own directory sits in, relative to the root. */
   appRoots: array<string>,
+  /** Each directory that is another repository's root kept whole inside this one, as a root. */
+  parts: array<string>,
 }
 
 /** dependency -> its dependents, or path -> what reads it. */

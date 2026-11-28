@@ -19,6 +19,15 @@ describe("the shape of a tree", () => {
     expect(Shape.problems([deep, "a/1/2/package.json"], ~cargo=None))->toEqual([])
   })
 
+  test("takes a declared part as a root, its width free and its depth counted from it", () => {
+    let wide = Array.fromInitializer(~length=Layout.widest + 1, at => `part/${Int.toString(at)}.md`)
+    expect(Shape.problems(wide, ~cargo=None)->Array.length)->toBe(1)
+    expect(Shape.problems(wide, ~cargo=None, ~parts=["part"]))->toEqual([])
+    let path =
+      Array.fromInitializer(~length=Layout.deepest, at => Int.toString(at + 1))->Array.join("/")
+    expect(Shape.problems([`part/${path}/file.md`], ~cargo=None, ~parts=["part"]))->toEqual([])
+  })
+
   test("keeps the root to configuration, its Cargo.toml virtual and its rules in docs", () => {
     expect(
       Shape.problems(

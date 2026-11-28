@@ -5,6 +5,7 @@ let layout = (): Graph.layout => {
   root: root.contents,
   packageDirectories: ["apps/*/*", "libs/*"],
   appRoots: ["apps/data", "apps/edge"],
+  parts: [],
 }
 
 describe("what a binary carries", () => {

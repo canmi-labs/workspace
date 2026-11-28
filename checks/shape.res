@@ -21,8 +21,15 @@ let parentOf = path => {
   parts->Array.length == 1 ? "." : parts->Array.slice(~start=0, ~end=-1)->Array.join("/")
 }
 
-/** Every way `files` break the layout rules, by rule and path; `cargo` is the root Cargo.toml. */
-let located = (files: array<string>, ~cargo: option<string>): array<(string, string, string)> => {
+/**
+ * Every way `files` break the layout rules, by rule and path; `cargo` is the root Cargo.toml, and
+ * each of `parts` stands as a root does, its width free and depth counted from it.
+ */
+let located = (files: array<string>, ~cargo: option<string>, ~parts=[]): array<(
+  string,
+  string,
+  string,
+)> => {
   let tree = directories(files)
   let inside = path => tree->Dict.get(path)->Option.getOr([])
   let isPackage = path => Layout.manifests->Array.some(name => inside(path)->Array.includes(name))
@@ -34,7 +41,7 @@ let located = (files: array<string>, ~cargo: option<string>): array<(string, str
   ->Array.forEach(path =>
     if path != "." {
       let count = inside(path)->Array.length
-      if count > Layout.widest {
+      if count > Layout.widest && !(parts->Array.includes(path)) {
         found->Array.push((
           "tree-wide",
           path,
@@ -42,7 +49,7 @@ let located = (files: array<string>, ~cargo: option<string>): array<(string, str
         ))
       }
       let parent = parentOf(path)
-      let depth = if parent == "." {
+      let depth = if parent == "." || parts->Array.includes(parent) {
         0
       } else if isPackage(parent) {
         1
@@ -97,9 +104,11 @@ let located = (files: array<string>, ~cargo: option<string>): array<(string, str
   found
 }
 
-let ruled = (files, ~cargo) => located(files, ~cargo)->Array.map(((rule, _, says)) => (rule, says))
+let ruled = (files, ~cargo, ~parts=[]) =>
+  located(files, ~cargo, ~parts)->Array.map(((rule, _, says)) => (rule, says))
 
-let problems = (files, ~cargo) => ruled(files, ~cargo)->Array.map(((_, says)) => says)
+let problems = (files, ~cargo, ~parts=[]) =>
+  ruled(files, ~cargo, ~parts)->Array.map(((_, says)) => says)
 
 /** Since when a directory too wide or too deep has been so, by the files under it. */
 let onset = (~root, rule, path, ~at=?) =>
@@ -115,6 +124,7 @@ let measured = (tree: Lines.tree): array<Form_layer.finding> =>
   located(
     tree.paths->Array.filter(path => !Layout.unshaped(path)),
     ~cargo=tree.bytes("Cargo.toml")->Option.map(Node.chunkText),
+    ~parts=Project.read(tree.root)->Result.mapOr([], declared => declared.layout.parts),
   )->Array.map(((rule, path, says)): Form_layer.finding => {
     rule,
     says,
