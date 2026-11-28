@@ -87,9 +87,7 @@ let items: array<item> = [
     says: "Each plan item, the workspace's and each repository's, names its line, monoflake or webstack, whether it is the author's direction or a defect an agent found, and whether it is parked: `mise run plan` lists the direction alone, `--defects` and `--parked` the rest, and `plan monoflake` or `plan webstack` one line, as docs/planning.md, \"Work runs on two lines at once\", has it, and every item is so marked by the advisor's sorting of 2026-11-28",
     repos: ["workspace"],
     after: [],
-    holds: Owes(
-      "the three fields in Work.item and the repositories' plan.json, the plan's filters, and every item marked",
-    ),
+    holds: Committed({repo: "workspace", commit: "82f90ad0"}),
   },
   {
     id: "lane-handed-single-writer",
