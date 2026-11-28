@@ -176,6 +176,24 @@ let items: array<item> = [
     }),
   },
   {
+    id: "dep-add-git",
+    defect: true,
+    says: "`mise run dep add` has no git form, so a dependency on our packages by commit, `github:canmi-labs/works#<commit>&path:pkgs/<name>`, is added with plain `pnpm add`, as monoflake/console's switch to works was on 2026-11-28",
+    repos: ["workspace"],
+    after: [],
+    holds: Owes(
+      "dep add taking a commit of canmi-labs/works and a package, writing the git form and the allowBuilds entry, with a test",
+    ),
+  },
+  {
+    id: "lane-handed-lockfile",
+    defect: true,
+    says: "`lane handed --integrator` refuses a lockfile and pnpm-workspace.yaml in an integrator's lane, so an integrator switching a dependency writes them in the main checkout after take, as monoflake/console's switch to works was on 2026-11-28; whether an integrator's lane carries its own lockfile change is not decided",
+    repos: ["workspace"],
+    after: [],
+    holds: Owes("the question decided, then handed and take following it, with a test"),
+  },
+  {
     id: "lane-handed-single-writer",
     says: "An integrator's lane that changes a single-writer file, as a repository's AGENTS.md or docs/, passes `lane handed` and `lane take`, which refuse it today whoever edits the lane, so the integrator restores it into the main checkout by hand",
     repos: ["workspace"],
