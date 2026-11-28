@@ -12,7 +12,7 @@ commits:
     canmi/web@89464977,
     platform@455f70ff,
     infra@53188eee,
-    canmi/lib@198fb556,
+    canmi-labs/works@198fb556,
     seam@5c7ac9a0,
   ]
 references: []

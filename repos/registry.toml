@@ -2,7 +2,7 @@
 # config_roots repeats the set, and `mise run check workspace repos` holds the two.
 [repos]
 "canmi/web" = "canmi21:web"
-"canmi/lib" = "canmi21:lib"
+"canmi-labs/works" = "canmi-labs:works"
 "canmi/rfcs" = "canmi21:rfcs"
 seam = "canmi21:seam"
 "monoflake/platform" = "monoflake:platform"

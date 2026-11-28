@@ -100,8 +100,8 @@ describe("what a push sends", () => {
       lineHit("notes.md", 2, "machine.example"),
       lineHit("new.txt", 2, "192.0.2.1"),
     ])
-    expect(Scan.shown("canmi/lib", sent->Array.getUnsafe(0)))->toBe(
-      "canmi/lib: aaaaaaaaaaaa notes.md:2 holds machine.example",
+    expect(Scan.shown("canmi-labs/works", sent->Array.getUnsafe(0)))->toBe(
+      "canmi-labs/works: aaaaaaaaaaaa notes.md:2 holds machine.example",
     )
   })
 

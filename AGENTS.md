@@ -134,7 +134,7 @@ An explicit user request overrides the rest. "App" means a standalone applicatio
 service, or a desktop client depending on context -- read which from the sentence rather than
 asking every time. "Base", unqualified, is this workspace. **"Kit" is either SvelteKit or the
 design package `@canmi/kit`** -- read which from the context; "shared lib" is the whole library,
-the `lib` repository. See [docs/voice.md](docs/voice.md).
+the `works` repository. See [docs/voice.md](docs/voice.md).
 
 **Naming** -- Files and directories are lowercase English, hyphens allowed. A language with its own
 convention wins locally: Rust and ReScript source files use underscores. Identifiers inside code
@@ -254,7 +254,7 @@ project still works.
 | `repos/monoflake/driver`   | the drivers, what each vendor gives the platform through a kind's contract, MIT OR Apache-2.0 -- its own [AGENTS.md](repos/monoflake/driver/AGENTS.md)                                                         |
 | `repos/monoflake/cloud`    | private: what runs the platform as the hosted one -- its control, anchor, console and the three platforms' configuration; start at [docs/platforms.md](repos/monoflake/cloud/docs/platforms.md) for the layers |
 | `repos/apps/still`         | a macOS application; no spec yet                                                                                                                                                                               |
-| `repos/canmi/lib`          | the author's own library, every package and crate they publish that depends on nothing else of theirs, `axum-governor` among them -- [repos/canmi/lib/spec/](repos/canmi/lib/spec/)                            |
+| `repos/canmi-labs/works`   | the author's own library, every package and crate they publish that depends on nothing else of theirs, `axum-governor` among them -- [repos/canmi-labs/works/spec/](repos/canmi-labs/works/spec/)              |
 | `repos/apps/rdm`           | a GPUI download manager for macOS -- [repos/apps/rdm/spec/](repos/apps/rdm/spec/)                                                                                                                              |
 | `repos/apps/cue`           | one bot behind many chat clients: a stateful hub, and a thin bridge per client, QQ first -- [repos/apps/cue/spec/](repos/apps/cue/spec/)                                                                       |
 | `repos/canmi/rfcs`         | why each decision was made, one file per decision; documents only, no spec -- [docs/rfcs.md](docs/rfcs.md)                                                                                                     |

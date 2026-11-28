@@ -295,7 +295,7 @@ describe("a full check's order", () => {
   })
 
   test("a failed summary ends with each failed repository's causes", () => {
-    let causes = [("apps/rdm", ["error: a", "error: b"]), ("canmi/lib", []), ("seam", ["x"])]
+    let causes = [("apps/rdm", ["error: a", "error: b"]), ("canmi-labs/works", []), ("seam", ["x"])]
     let lines = Repos.summaryLines("verify", [], ["apps/rdm", "seam"], ~causes)
     let tail = ["apps/rdm:", "  error: a", "  error: b", "seam:", "  x"]
     expect(lines->Array.slice(~start=-6))->toEqual(["failed: apps/rdm, seam", ...tail])

@@ -16,9 +16,9 @@ only a question not yet decided is a draft RFC -- RFC 8q1af, and [rfcs.md](rfcs.
 | What to take up next                    | in monoflake, the three tiers below; then `mise run plan` |
 
 **Work runs on two lines at once, by the author's word of 2026-11-28, and neither waits on the
-other.** The monoflake line is monoflake's seven repositories; the webstack line is canmi/lib,
+other.** The monoflake line is monoflake's seven repositories; the webstack line is canmi-labs/works,
 canmi/web and the workspace itself; canmi/rfcs is shared, each line writing its own decisions there.
-The monoflake line uses what canmi/lib publishes and asks the webstack line for a change there,
+The monoflake line uses what canmi-labs/works publishes and asks the webstack line for a change there,
 writing what is urgent in its own repository first and moving it into the library once it settles.
 seam, apps/rdm, apps/cue and apps/still are side projects, on neither line. **Each plan item names
 its line, whether it is the author's direction or a defect an agent found, and whether it is

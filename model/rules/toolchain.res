@@ -18,8 +18,11 @@ let taskLines = 5
 /** Minutes a package version is public before pnpm installs it. */
 let releaseAge = 1440
 
-/** Where a fast app takes our npm packages from by git, each at `pkgs/<name>` of canmi/lib. */
-let ownSource = "github:canmi21/lib"
+/** Where a fast app takes our npm packages from by git, each at `pkgs/<name>` of the repository. */
+let ownSource = "github:canmi-labs/works"
+
+/** How a consumer's `allowBuilds` names that repository, without commit or path. */
+let ownAllowed = "git+https://github.com/canmi-labs/works.git"
 
 /** The scope our npm packages are published under. */
 let ownScope = "@canmi/"
@@ -219,10 +222,10 @@ let rules: array<Rule.t> = [
   },
   {
     name: "own-packages-built",
-    says: "Each npm package of canmi/lib builds its dist/ on `prepare` and carries its own tsdown and typescript, so one taken from git is built where it is installed",
+    says: "Each npm package of canmi-labs/works builds its dist/ on `prepare` and carries its own tsdown and typescript, so one taken from git is built where it is installed",
     doc: "docs/toolchain/dependencies.md",
     held: Pending(
-      "each pkgs/*/package.json of canmi/lib read for scripts.prepare and devDependencies tsdown and typescript",
+      "each pkgs/*/package.json of canmi-labs/works read for scripts.prepare and devDependencies tsdown and typescript",
     ),
   },
   {

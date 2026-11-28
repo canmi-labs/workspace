@@ -6,7 +6,7 @@ monorepo_root = true
 [monorepo]
 config_roots = [
 	"repos/canmi/web*",
-	"repos/canmi/lib*",
+	"repos/canmi-labs/works*",
 	"repos/canmi/rfcs*",
 	"repos/seam*",
 	"repos/monoflake/platform*",

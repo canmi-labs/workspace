@@ -91,8 +91,8 @@ let items: array<item> = [
   },
   {
     id: "lib-revived",
-    says: "canmi/lib worked on again, by the author's word of 2026-11-28: unpaused, its local commits rebased onto origin, publishing on demand so a push to main publishes nothing, each npm package built on prepare so an app iterating fast takes it by git commit, updated and checked green, and pushed once the author clears its first push",
-    repos: ["canmi/lib"],
+    says: "canmi/lib, now canmi-labs/works, worked on again, by the author's word of 2026-11-28: unpaused, its local commits rebased onto origin, publishing on demand so a push to main publishes nothing, each npm package built on prepare so an app iterating fast takes it by git commit, updated and checked green, and pushed once the author clears its first push",
+    repos: ["canmi-labs/works"],
     after: [],
     holds: Owes("lib's first push, its check green"),
   },
@@ -139,7 +139,7 @@ let items: array<item> = [
   },
   {
     id: "release-push",
-    says: "a push that releases a version of our own code, monoflake/driver's and canmi/lib's releasing only when dispatched, is given whatever further gate it needs once the first such push comes, docs/agents/pushing.md",
+    says: "a push that releases a version of our own code, monoflake/driver's and canmi-labs/works's releasing only when dispatched, is given whatever further gate it needs once the first such push comes, docs/agents/pushing.md",
     repos: ["workspace"],
     after: [],
     holds: Owes("the author's word"),
@@ -181,7 +181,7 @@ let items: array<item> = [
   },
   {
     id: "paused",
-    says: "only the workspace, monoflake and canmi/lib are worked on, so canmi/web, archived until it returns as canmi.net, canmi/rfcs and the side projects are passed over by every verb run with --all but pull and push",
+    says: "only the workspace, monoflake and canmi-labs/works are worked on, so canmi/web, archived until it returns as canmi.net, canmi/rfcs and the side projects are passed over by every verb run with --all but pull and push",
     repos: ["canmi/web", "canmi/rfcs", "seam", "apps/rdm", "apps/cue", "apps/still"],
     after: [],
     holds: Owes("the author's word"),
@@ -191,7 +191,7 @@ let items: array<item> = [
   {
     id: "ci-scripts-beside",
     says: "each paused repository's scripts read once it is worked on again, and one only its own CI runs moved under its .github/ beside the workflow, as rdm's pkgs/package.sh, docs/repos.md",
-    repos: ["canmi/web", "canmi/lib", "apps/rdm", "apps/cue"],
+    repos: ["canmi/web", "apps/rdm", "apps/cue"],
     after: [],
     holds: Owes("the author's word"),
     waits: Author,
@@ -307,7 +307,7 @@ let items: array<item> = [
   {
     id: "spec-to-docs",
     says: "spec/ is renamed docs/",
-    repos: ["canmi/web", "canmi/lib", "apps/rdm", "apps/cue", "seam"],
+    repos: ["canmi/web", "canmi-labs/works", "apps/rdm", "apps/cue", "seam"],
     after: [],
     holds: Owes("the author's word"),
     waits: Author,
@@ -338,8 +338,8 @@ let items: array<item> = [
   },
   {
     id: "held-back",
-    says: "local commits stay unpushed; a push of canmi/lib publishes packages, so it is asked first",
-    repos: ["canmi/web", "canmi/lib", "apps/cue"],
+    says: "local commits stay unpushed until the repository is worked on again",
+    repos: ["canmi/web", "apps/cue"],
     after: [],
     holds: Owes("the author's word"),
     waits: Author,
@@ -449,8 +449,8 @@ let items: array<item> = [
   },
   {
     id: "versions-on-unpause",
-    says: "a paused repository meets the version rule only when unpaused, and four need settling first: canmi/lib's release publishes each dated package whose tree changed, so its first roll would publish them all; seam's crates/lowering has `version.workspace = true` and a test-app fixture has a package.json with no name, each stuck under the versions part; canmi/web's spec/architecture/workspace.md and apps/rdm's spec/release.md say the opposite of the roll, RFC z7o68",
-    repos: ["canmi/lib", "seam", "canmi/web", "apps/rdm"],
+    says: "a paused repository meets the version rule only when unpaused, and three need settling first: seam's crates/lowering has `version.workspace = true` and a test-app fixture has a package.json with no name, each stuck under the versions part; canmi/web's spec/architecture/workspace.md and apps/rdm's spec/release.md say the opposite of the roll, RFC z7o68",
+    repos: ["seam", "canmi/web", "apps/rdm"],
     after: [],
     holds: Owes("the author's word"),
     waits: Author,

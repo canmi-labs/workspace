@@ -106,10 +106,10 @@ pnpm-workspace.yaml holds a package version back a day before it installs.
 
 ### own-packages-built
 
-Each npm package of canmi/lib builds its dist/ on `prepare` and carries its own tsdown and typescript, so one taken from git is built where it is installed.
+Each npm package of canmi-labs/works builds its dist/ on `prepare` and carries its own tsdown and typescript, so one taken from git is built where it is installed.
 
 - doc: [docs/toolchain/dependencies.md](../../docs/toolchain/dependencies.md)
-- held by: pending, owed: each pkgs/*/package.json of canmi/lib read for scripts.prepare and devDependencies tsdown and typescript
+- held by: pending, owed: each pkgs/*/package.json of canmi-labs/works read for scripts.prepare and devDependencies tsdown and typescript
 
 ### own-packages-taken
 

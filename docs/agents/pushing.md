@@ -42,7 +42,7 @@ tested onto A and B: that order is the permission, and the Release is one step o
 candidate rehearsed, its Release dispatched, then rings and the rest C, B, A. No Release otherwise, and
 none in C's loop, monoflake/cloud's RFC stc9g.
 
-**canmi/lib's push releases nothing**: its `release.yml` runs by `workflow_dispatch` alone, by the
+**canmi-labs/works's push releases nothing**: its `release.yml` runs by `workflow_dispatch` alone, by the
 author's word of 2026-11-28, publishing each dated package whose tree changed to npm and crates.io
 and making no GitHub Release; dispatching it is a release, asked of the user first as below. See
 lib's `spec/repository.md`, "Versions and publishing".

@@ -133,19 +133,20 @@ By the author's word of 2026-11-28, `own-packages-taken` and `own-packages-built
 [model/rules/toolchain.res](../../model/rules/toolchain.res).
 
 **An app the author iterates on fast takes our npm packages by git commit**,
-`github:canmi21/lib#<commit>&path:pkgs/<name>`, so a push of lib is usable at once with nothing
+`github:canmi-labs/works#<commit>&path:pkgs/<name>`, so a push of the library is usable at once with nothing
 published. **A repository changed slowly pins the registry version**, and its CI's update moves it.
-canmi/lib publishes on demand, [agents/pushing.md](../agents/pushing.md). Rust crates come from
+canmi-labs/works publishes on demand, [agents/pushing.md](../agents/pushing.md). Rust crates come from
 crates.io, or by git where an app iterates fast.
 
 **A package taken from git is built where it is installed**, so two things hold. Each npm package
-of lib builds its `dist/` on `prepare` and carries its own `tsdown` and `typescript` among its
+of the library builds its `dist/` on `prepare` and carries its own `tsdown` and `typescript` among its
 devDependencies, since pnpm installs only the package's own when it builds a git dependency. And a
 consumer allows that build in its `pnpm-workspace.yaml`'s `allowBuilds` by the package's name and
 the repository, without commit or path, so moving the commit leaves the entry as it is; the bare
-name is not enough. For GitHub that entry is `"@canmi/<name>@github:canmi21/lib": true`,
-unverified until lib's first push is installed from GitHub; the same entry for a local
-`git+file://` repository was tested on 2026-11-28.
+name is not enough. That entry is `"@canmi/<name>@git+https://github.com/canmi-labs/works.git":
+true`, `Toolchain.ownAllowed`, whatever form the dependency takes: pnpm fetches a `github:` one as a
+tarball, and an entry naming `github:` or the tarball's host does not match. Tested by installing
+`@canmi/response` from GitHub on 2026-11-28.
 
 A package taken from git does not wait the day below, which only a registry version does; the
 exemption below applies only where a repository still installs our packages from the registry.

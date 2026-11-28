@@ -13,32 +13,32 @@ let describing = ["commit", "ci", "describe", "desc", "split", "new", "squash", 
 /** The packages the versions part passes over, each a repository, a package's name and why. */
 let unrolled = [
   (
-    "canmi/lib",
+    "canmi-labs/works",
     "canmi",
     "dated: its version is set from the date by the release dispatched on demand, and the source keeps 0.0.0",
   ),
   (
-    "canmi/lib",
+    "canmi-labs/works",
     "@canmi/me",
     "dated: its version is set from the date by the release dispatched on demand, and the source keeps 0.0.0",
   ),
   (
-    "canmi/lib",
+    "canmi-labs/works",
     "@canmi/design",
     "dated: its version is set from the date by the release dispatched on demand, and the source keeps 0.0.0",
   ),
   (
-    "canmi/lib",
+    "canmi-labs/works",
     "@canmi/kit",
     "dated: its version is set from the date by the release dispatched on demand, and the source keeps 0.0.0",
   ),
   (
-    "canmi/lib",
+    "canmi-labs/works",
     "@canmi/ui",
     "dated: its version is set from the date by the release dispatched on demand, and the source keeps 0.0.0",
   ),
   (
-    "canmi/lib",
+    "canmi-labs/works",
     "@canmi/web",
     "dated: its version is set from the date by the release dispatched on demand, and the source keeps 0.0.0",
   ),
@@ -48,7 +48,7 @@ let unrolled = [
 let since = [
   ("workspace", "71c246fe"),
   ("canmi/web", "8f2d6769"),
-  ("canmi/lib", "6580a0df"),
+  ("canmi-labs/works", "6580a0df"),
   ("canmi/rfcs", "76bab398"),
   ("seam", "ae2feb96"),
   ("monoflake/platform", "94cdfcf0"),
