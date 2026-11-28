@@ -91,7 +91,10 @@ checkout would meet on one lock. The integrator opens one with `mise run lane op
 <repository|workspace> <name> [--with <repository> ...]` and closes it with `mise run lane close
 <name>`, each taking
 `--dry-run`; `lane-task` in [model/rules/delegation.res](../../model/rules/delegation.res). **Lanes
-are opened one at a time**, as several `lane open` run at once fail together. **Open**
+are opened one at a time**, as several `lane open` run at once fail together: `lanes/.opening`
+holds the open under way and refuses another while it lives, and after each open every open lane
+is checked still in its repository's `jj workspace list`, a lane dropped from it named with what to
+do, `lane-open-together`. **Open**
 adds a jj workspace on `main` at `lanes/<name>/<repository path>`, or `lanes/<name>/canmi` for the
 workspace, one for each repository its `workspace.toml` `[boundary]` depends on, transitively, and
 for each `--with` sibling the boundary does not name, and starts `pnpm install` in the background

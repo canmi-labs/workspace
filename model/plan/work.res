@@ -557,7 +557,9 @@ let items: array<item> = [
     says: "`mise run //:lane open monoflake/driver <name>` run twice in a row for two driver lanes loses the first lane's driver workspace: it drops out of `jj workspace list` there, and `lane close` then fails, the workspace having no working-copy commit, while its directory and its platform sibling stay. Two cases in thread fifth, each the first of its pair: slotconfig about 02:49 UTC beside slotsocket, fixcontainer at 03:28 UTC beside fixfunction, both cleaned by hand, nothing lost",
     repos: ["workspace"],
     after: [],
-    holds: Owes("the cause found and the pair reproduced in a test, then open fixed or refusing"),
+    holds: Owes(
+      "the cause, undetermined and guarded since 2026-11-28: lanes/.opening keeps two opens apart and each open checks every lane still listed; not reproduced on canmi-labs/works nor in a scratch race, both cases having a seat at work in the first lane",
+    ),
   },
   {
     id: "protocol-switch-lines",

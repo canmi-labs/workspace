@@ -24,6 +24,9 @@ external execFileSync: (string, array<string>, spawnOptions) => string = "execFi
 @val external env: Dict.t<string> = "process.env"
 @val external exit: int => 'a = "process.exit"
 @val external cwd: unit => string = "process.cwd"
+@val external pid: int = "process.pid"
+/** A signal sent to a process, 0 asking only whether it lives, throwing where it does not. */
+@val external signal: (int, int) => unit = "process.kill"
 @val external isMain: bool = "import.meta.main"
 @val external importMetaUrl: string = "import.meta.url"
 
@@ -55,6 +58,9 @@ type removal = {recursive: bool, force: bool}
 @module("node:fs") external readFileSync: (string, @as("utf8") _) => string = "readFileSync"
 @module("node:fs") external readStdin: (@as(0) _, @as("utf8") _) => string = "readFileSync"
 @module("node:fs") external writeFileSync: (string, string) => unit = "writeFileSync"
+/** A file written only where none stands, throwing where one does. */
+@module("node:fs")
+external writeFileExclusive: (string, string, @as(json`{"flag": "wx"}`) _) => unit = "writeFileSync"
 /** `directory` made, with every parent it lacks. */
 @module("node:fs")
 external mkdirAll: (string, @as(json`{"recursive": true}`) _) => unit = "mkdirSync"

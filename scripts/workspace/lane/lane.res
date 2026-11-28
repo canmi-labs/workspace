@@ -378,6 +378,26 @@ let execute = (~root, steps) =>
     }
   )
 
+/**
+ * An open run under `lanes/.opening`, every open lane then checked still in its repository's
+ * workspace list, a lost one said loudly, `lane-open-together`.
+ */
+let guarded = (~root, run) =>
+  switch Lane_lock.take(~root) {
+  | Error(why) =>
+    Console.error(why)
+    1
+  | Ok() =>
+    let code = run()
+    Lane_lock.release(~root)
+    switch Lane_kept.problems(~root) {
+    | [] => code
+    | lost =>
+      lost->Array.forEach(line => Console.error(line))
+      1
+    }
+  }
+
 /** A step of a landing as one of these, its handing in the integrator's. */
 let landed = (step: Lane_land.step) =>
   switch step {
@@ -434,18 +454,20 @@ let main = (argv: array<string>): int => {
   switch words {
   | _ if words[0] == Some("check") => Lane_check.main(words->Array.slice(~start=1), ~dry)
   | ["open", target, name] =>
-    openPlan(
-      ~root,
-      ~registered,
-      ~cloned=one => Node.existsSync(Node.join([root, "repos", one])),
-      ~exists=Node.existsSync,
-      ~hasPackage=one => Node.existsSync(Node.join([source(~root, one), "package.json"])),
-      ~depends=one => {
-        let file = Node.join([source(~root, one), "workspace.toml"])
-        Node.existsSync(file) ? dependsOf(Node.readFileSync(file)) : []
-      },
-      {target, name, siblings},
-    )->finish(~root, ~dry)
+    let opened = () =>
+      openPlan(
+        ~root,
+        ~registered,
+        ~cloned=one => Node.existsSync(Node.join([root, "repos", one])),
+        ~exists=Node.existsSync,
+        ~hasPackage=one => Node.existsSync(Node.join([source(~root, one), "package.json"])),
+        ~depends=one => {
+          let file = Node.join([source(~root, one), "workspace.toml"])
+          Node.existsSync(file) ? dependsOf(Node.readFileSync(file)) : []
+        },
+        {target, name, siblings},
+      )->finish(~root, ~dry)
+    dry ? opened() : guarded(~root, opened)
   | ["take", name] if siblings == [] && fromBase(root) != Ok() =>
     Console.error(`run lane take ${name} from the base workspace, not from inside a lane`)
     1
