@@ -114,3 +114,24 @@ describe("a lane taken only once handed in", () => {
     },
   )
 })
+
+describe("whose pass a record is", () => {
+  test("is the integrator's only where it was written under --integrator", () => {
+    let pairs = [("canmi", "abc")]
+    expect(Handed_pass.byIntegrator(Handed_pass.written(~integrator=true, pairs)))->toBe(true)
+    expect(Handed_pass.byIntegrator(Handed_pass.written(pairs)))->toBe(false)
+    expect(Handed_pass.byIntegrator("canmi abc\n"))->toBe(false)
+  })
+
+  test("is read back from the lane's record, none where no pass is recorded", () => {
+    let root = Node.mkdtempSync(Node.join([Node.tmpdir(), "handed-integrated-"]))
+    let dir = Node.join([Lane_state.lanes(root), "wave"])
+    Node.mkdirAll(dir)
+    expect(Handed_pass.integrated(~root, "wave"))->toBe(false)
+    Node.writeFileSync(
+      Node.join([dir, "handed"]),
+      Handed_pass.written(~integrator=true, [("canmi", "abc")]),
+    )
+    expect(Handed_pass.integrated(~root, "wave"))->toBe(true)
+  })
+})

@@ -180,7 +180,7 @@ let items: array<item> = [
     says: "An integrator's lane that changes a single-writer file, as a repository's AGENTS.md or docs/, passes `lane handed` and `lane take`, which refuse it today whoever edits the lane, so the integrator restores it into the main checkout by hand",
     repos: ["workspace"],
     after: [],
-    holds: Owes("lane handed and take telling an integrator's lane from a seat's"),
+    holds: Holds("scripts"),
   },
   {
     id: "inline-data-path",

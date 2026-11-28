@@ -166,13 +166,15 @@ let openPlan = (
 
 /**
  * What the steps of a close are. Every working copy is snapshotted and judged first, so a lane
- * with a change not landed loses nothing.
+ * with a change not landed loses nothing, its single-writer files passed where the integrator
+ * handed it in.
  */
 let closePlan = (
   ~root,
   ~registered,
   ~hasCargo,
   ~closed=_ => Ok(false),
+  ~integrator=false,
   ~name,
   workspaces: array<Lane_state.found>,
 ) => {
@@ -208,7 +210,7 @@ let closePlan = (
               dir: `lanes/${name}/${one.rel}`,
               own: [],
               all: false,
-              integrator: false,
+              integrator,
             }),
             Run({cwd: one.path, program: "jj", args: ["st"]}),
             Guard({cwd: one.path, dir: `lanes/${name}/${one.rel}`}),
@@ -476,6 +478,7 @@ let main = (argv: array<string>): int => {
       ~registered,
       ~hasCargo=dir => Node.existsSync(Node.join([dir, "Cargo.toml"])),
       ~closed=cwd => closedIn(~name, cwd),
+      ~integrator=Handed_pass.integrated(~root, name),
       ~name,
       workspaces,
     )->finish(~root, ~dry)

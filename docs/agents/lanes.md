@@ -89,7 +89,10 @@ back**, and `handed` runs from inside the lane too, there as `//:lane`, a bare `
 lane's own repository's task: `mise run lane handed <name> [--own
 <directory> ...]` reads the files each of the lane's workspaces changed from where it forked from
 `main`, and refuses one past `hardLines`, one in `singleWriter`, a lockfile, and, where `--own`
-names the block's directories, a file outside them; a file past `splitBeforeLines` is listed. It
+names the block's directories, a file outside them; a file past `splitBeforeLines` is listed. **An
+integrator's own lane is handed in with `--integrator`**, which passes its single-writer files and
+which a seat's hook refuses; the pass records it, so `take` and `close` take and close that lane
+as handed, `lane-handed-single-writer`. It
 also reports what the form layer would refuse at landing, a file its formatter would change, a
 directory past `Layout.widest`, a comment past its columns, so a seat runs it before it reports.
 `split-before-work` in [model/rules/code.res](../../model/rules/code.res) and `single-writer`, `own-directory` and

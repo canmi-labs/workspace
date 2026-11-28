@@ -33,6 +33,15 @@ let read = text =>
     }
   )
 
+/** Whether a record was written by a pass under `--integrator`, which a seat is refused. */
+let byIntegrator = text => text->String.split("\n")->Array.includes("# integrator yes")
+
+/** Whether lane `name`'s last pass was the integrator's, so its single-writer files are its own. */
+let integrated = (~root, name) => {
+  let path = file(~root, name)
+  Node.existsSync(path) && byIntegrator(Node.readFileSync(path))
+}
+
 /** What the last pass recorded for lane `name`, none where no pass is recorded. */
 let recorded = (~root, name) => {
   let path = file(~root, name)

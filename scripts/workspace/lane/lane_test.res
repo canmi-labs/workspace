@@ -214,6 +214,35 @@ describe("closing a lane", () => {
     `lists a change, lanes/wave/monoflake/${repo}`
   let lengths = repo =>
     `(in /base/lanes/wave/monoflake/${repo}) judge the files changed from main, lengths`
+  test(
+    "passes single-writer files in its judging only where the integrator handed the lane in",
+    () => {
+      let flags = plan =>
+        plan
+        ->Result.getOr([])
+        ->Array.filterMap(
+          step =>
+            switch step {
+            | Lane.Handed({integrator}) => Some(integrator)
+            | _ => None
+            },
+        )
+      expect(flags(plan))->toEqual([false, false])
+      expect(
+        flags(
+          Lane.closePlan(
+            ~root,
+            ~registered,
+            ~hasCargo=_ => true,
+            ~integrator=true,
+            ~name="wave",
+            two,
+          ),
+        ),
+      )->toEqual([true, true])
+    },
+  )
+
   test("snapshots and judges every working copy before it forgets any", () => {
     let steps = plan->Result.getOr([])
     let guards = steps->Array.filterMap(
