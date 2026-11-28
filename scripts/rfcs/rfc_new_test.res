@@ -26,6 +26,7 @@ describe("rfc new options", () => {
           }
           if slot < 1 {
             args->Array.push("Option Probe")
+            args->Array.push("toolchain")
           }
         }
         test(
@@ -35,7 +36,7 @@ describe("rfc new options", () => {
             // Option values must be removed before counting positional arguments.
             expect(result.status->Nullable.toOption)->toEqual(Some(0))
             expect(result.stdout->Nullable.getOr(""))->toMatch(
-              /^would write docs\/rfcs\/\d{4}-\d{4}-option-probe-[a-z0-9]{5}\.md\n/,
+              /^would write docs\/rfcs\/toolchain\/\d{4}-\d{4}-option-probe-[a-z0-9]{5}\.md\n/,
             )
           },
         )
@@ -64,10 +65,10 @@ describe("rfc new options", () => {
 
 describe("rfc new name length", () => {
   test("accepts a name of exactly 32 characters", () => {
-    let result = run([String.repeat("A", 32)])
+    let result = run([String.repeat("A", 32), "toolchain"])
     expect(result.status->Nullable.toOption)->toEqual(Some(0))
     expect(result.stdout->Nullable.getOr(""))->toMatch(
-      /^would write docs\/rfcs\/\d{4}-\d{4}-a{32}-[a-z0-9]{5}\.md\n/,
+      /^would write docs\/rfcs\/toolchain\/\d{4}-\d{4}-a{32}-[a-z0-9]{5}\.md\n/,
     )
     expect(result.stderr->Nullable.getOr(""))->toBe("")
   })

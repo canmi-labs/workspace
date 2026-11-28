@@ -14,8 +14,11 @@ are drawn by the settled design system, which no address reaches before then -- 
 
 **An id is unique within an id space, which a repository declares**, `[rfcs] ids` in its
 `workspace.toml`: `monoflake` for the organization's repositories, `workspace` for this one, its
-name `Planning.workspaceSpace`, and `canmi` for the author's other projects, kept in
-`repos/canmi/rfcs` with web's tools until that repository is taken up again. A citation may cross
+name `Planning.workspaceSpace`, and `canmi` for what is left of `repos/canmi/rfcs`, whose tooling
+and process areas moved into this workspace's on 2026-11-28 but for three RFCs blocked by ones
+still there, its old platform areas going to the
+monoflake repositories they concern and its site areas to the site, before it is archived,
+`rfcs-archived` in the plan. A citation may cross
 spaces and repositories, a public one citing a private id among them, which tells its reader the id
 and nothing more; `supersedes` stays within a space, where a bare id is one RFC.
 A commit an RFC names is `<repo>@<hash>`, `<repo>` being `workspace` or a path from
@@ -40,8 +43,8 @@ decides, so a frozen record never changes when the system does -- RFC ejy85.
 **The tools are the workspace's, `scripts/rfcs/`.** `mise run rfc new <name> [<area>] [--in <path>]`
 starts one in the workspace or in the repository named, making its slug of its name and picking its
 id within its space, and taking an area only once the repository is split, an area of its tree; the `rfcs` part of every check holds each file of a
-space to the format, reading every cloned repository of it. Web's `apps/space/rfcs` draws the
-pages and still checks `canmi/rfcs`. The task is `rfc`, named by one word, docs/toolchain/scripts.md, so an
+space to the format, reading every cloned repository of it. Web's `apps/space/rfcs`, archived
+with web, drew the pages and checks what is left in `canmi/rfcs`. The task is `rfc`, named by one word, docs/toolchain/scripts.md, so an
 RFC landed earlier may call it `new-rfc`.
 
 **An RFC records why, and what is not done is the model's plan** -- RFC 8q1af and

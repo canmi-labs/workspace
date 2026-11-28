@@ -106,21 +106,24 @@ let items: array<item> = [
   },
   {
     id: "rfcs-workspace-part",
-    says: "canmi/rfcs's tooling and process areas, fourteen RFCs, move into the workspace's docs/rfcs, each renamed to the new form with its id kept, docs/rfcs split into areas once past Layout.widest, and docs/rfcs.md reworded",
+    says: "canmi/rfcs's tooling and process areas move into the workspace's docs/rfcs, eleven RFCs renamed to the new form with their ids and text kept, docs/rfcs split into areas, and docs/rfcs.md reworded; open-core, opened-after-a-self-audit and over-the-line-limit stay, blocked by RFCs of the canmi space",
     repos: ["workspace", "canmi/rfcs"],
     after: [],
-    holds: Owes("the fourteen moved and the workspace's check passing over them"),
+    holds: Observed({
+      at: "2026-11-28",
+      what: "the eleven moved into the workspace's docs/rfcs and deleted from canmi/rfcs in one round, both pushed",
+    }),
   },
   {
     id: "rfcs-platform-areas",
-    says: "canmi/rfcs's areas about the old platform, deploy, gateway, nodes, services, data, console and the rest not about the site, read one by one, each RFC moved into the monoflake repository it concerns or left",
+    says: "canmi/rfcs's areas about the old platform, deploy, gateway, nodes, services, data, console and the rest not about the site, read one by one, each RFC moved into the monoflake repository it concerns or left; open-core and opened-after-a-self-audit, left in canmi/rfcs for their blockers q28g5, nzscl and 8vy7x, follow them into the workspace once those are sorted",
     repos: ["canmi/rfcs", "monoflake/platform", "monoflake/cloud"],
     after: [],
     holds: Owes("every RFC of those areas moved or left, and which said"),
   },
   {
     id: "rfcs-site-areas",
-    says: "canmi/rfcs's site areas, site, cms, css, content, space, rendering, video and design, move into the site once canmi21/web is unfrozen as canmi.net",
+    says: "canmi/rfcs's site areas, site, cms, css, content, space, rendering, video and design, move into the site once canmi21/web is unfrozen as canmi.net; over-the-line-limit, left in canmi/rfcs for its blockers vfusa and qsizp, follows them into the workspace once those are sorted",
     repos: ["canmi/rfcs", "canmi/web"],
     after: [],
     holds: Owes("the site unfrozen, and the areas moved into it"),
