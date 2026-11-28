@@ -64,6 +64,23 @@ layer's check, the full check waiting for the push gate, in the order [checking.
 wave runs in one order", gives. The file sets are disjoint, so the order the lanes are merged in
 does not matter.
 
+### An integrator edits the workspace in a lane of its own
+
+**An integrator edits the workspace in a lane of its own and lands it from there**, by the author's
+word of 2026-11-28, so two integrators work on the workspace at once, `workspace-in-lane`. `mise
+run //:lane land <name> -m <message>` hands the lane in as the integrator, rebases it onto `main`,
+bumps, runs `mise run check workspace` in the lane, commits, moves `main` and pushes, its dry run
+first, stopping at the first step that fails with the lane as it was. Its bump, check and push run with
+`LANE_LANDING=1`, `Form.landing`, so that lane rolls its versions as a landing on the main line.
+**A landing stopped after its commit, as when main moved during the check, is run again**: it
+rebases the lane's whole branch onto `main` and folds the earlier commit back before committing. Each lane's working copy holds
+its own change alone, so neither a gate nor bump reads another integrator's. The message is held to
+the commit hook's rules before anything runs, since the commit the task makes is one no tool hook
+sees. **The workspace's main checkout is not edited for the workspace's own files**: it keeps the
+repositories under `repos/`, and a lane reads them there, `Registry.repos`, read-only. Those
+checkouts may hold another integrator's unlanded work, which a lane's check reads as the main
+checkout's always did.
+
 ### A lane is a directory beside `repos/`
 
 **A lane lives under `lanes/` in the base workspace**, beside `repos/` and ignored by git, laid out

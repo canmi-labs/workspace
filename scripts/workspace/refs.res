@@ -30,7 +30,7 @@ let docs = () =>
 
 /** Whether a citation lands in a paused repository or one not cloned here. */
 let uncloned = target => {
-  let rest = Node.relative(Registry.repos, target)
+  let rest = Node.relative(Registry.repos, Registry.located(target))
   !(rest->String.startsWith("..")) &&
   Registry.paths()->Array.some(path =>
     rest->String.startsWith(`${path}/`) && Waiting.skipped(path)->Option.isSome
@@ -39,9 +39,9 @@ let uncloned = target => {
 
 /** Where a citation points, beside the citing file or from the root. */
 let resolve = (path, cited) =>
-  [Node.join([Node.dirname(path), cited]), Node.join([root, cited])]->Array.find(path =>
-    Node.existsSync(path) && !uncloned(path)
-  )
+  [Node.join([Node.dirname(path), cited]), Node.join([root, cited])]
+  ->Array.map(Registry.located)
+  ->Array.find(path => Node.existsSync(path) && !uncloned(path))
 
 let main = (~json=false) => {
   let citing = References.citingFiles(files(), codeSuffixes)

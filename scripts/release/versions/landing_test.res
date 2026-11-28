@@ -120,14 +120,17 @@ describe("a landing", () => {
     )->toBe(true)
   })
 
-  test("in a lane is judged by nothing", () => {
+  test("in a lane is judged by nothing, but while `lane land` lands it", () => {
     let root = root.contents
+    let marked = Node.env->Dict.get(Form.landingVariable)
+    Node.env->Dict.delete(Form.landingVariable)
     scratch(root)
     let lane = Node.join([root, "lane"])
     jj(root, ["workspace", "add", lane])->ignore
     tree(lane, [("a/src/lib.rs", "two\n")])
     expect(Form.mainCheckout(lane))->toBe(false)
     expect(Versions.found(~root=lane))->toEqual([])
+    marked->Option.forEach(value => Node.env->Dict.set(Form.landingVariable, value))
   })
 
   let interfaces = version =>

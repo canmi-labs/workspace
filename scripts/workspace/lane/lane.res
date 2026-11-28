@@ -1,8 +1,8 @@
 /**
  * `lane open <repository|workspace> <name> [--with <repository> ...] [--dry-run]`, which also
  * places every repository the target's workspace.toml [boundary] depends names, and
- * `lane close <name> [--dry-run]`, `lane handed <name> [--own <directory> ...]`, and `lane check`
- * and `lane take`, each in a file of its own, docs/agents/lanes.md.
+ * `lane close <name> [--dry-run]`, `lane handed <name> [--own <directory> ...]`, and `lane check`,
+ * `lane take` and `lane land`, each in a file of its own, docs/agents/lanes.md.
  */
 type step =
   | Run({cwd: string, program: string, args: array<string>})
@@ -378,6 +378,13 @@ let execute = (~root, steps) =>
     }
   )
 
+/** A step of a landing as one of these, its handing in the integrator's. */
+let landed = (step: Lane_land.step) =>
+  switch step {
+  | Hand({cwd, dir}) => Handed({cwd, dir, own: [], all: true, integrator: true})
+  | Exec({cwd, program, args}) => Run({cwd, program, args})
+  }
+
 let finish = (~root, ~dry, plan) =>
   switch plan {
   | Error(why) =>
@@ -403,6 +410,7 @@ let parse = (argv: array<string>) => {
     | list{"--with", one, ...more} => go(more, words, Array.concat(siblings, [one]), own)
     | list{"--own" | "--in", one, ...more} => go(more, words, siblings, Array.concat(own, [one]))
     | list{"-n" | "--dry-run" | "--integrator", ...more} => go(more, words, siblings, own)
+    | list{"-m" | "--message", _, ...more} => go(more, words, siblings, own)
     | list{word, ...more} => go(more, Array.concat(words, [word]), siblings, own)
     | list{} => (words, siblings, own)
     }
@@ -415,7 +423,8 @@ let usage =
   "[--with <repository> ...] [--dry-run]\n" ++
   "       mise run lane close <name> [--dry-run]\n" ++
   "       mise run //:lane handed <name> [--own <directory> ...] [--dry-run]\n" ++
-  "       mise run //:lane check <part> ... [--dry-run], from inside the lane\n" ++ "       mise run //:lane take <name> [--in <repository>] [--dry-run]"
+  "       mise run //:lane check <part> ... [--dry-run], from inside the lane\n" ++
+  "       mise run //:lane take <name> [--in <repository>] [--dry-run]\n" ++ "       mise run //:lane land <name> -m <message> [--dry-run], a workspace lane"
 
 let main = (argv: array<string>): int => {
   let root = Registry.root
@@ -466,6 +475,17 @@ let main = (argv: array<string>): int => {
       Handed_pass.judged(~root, ~name, ~integrator, workspaces, () => finish(~root, ~dry, plan))
     | _ => finish(~root, ~dry, plan)
     }
+  | ["land", name] if siblings == [] && own == [] =>
+    let root = baseOf(root)
+    Lane_state.workspacesOf(
+      ~root,
+      ~subdirs=Lane_state.realSubdirs,
+      ~isWorkspace=Lane_state.realIsWorkspace,
+      name,
+    )
+    ->Lane_land.plan(~name, ~message=Lane_land.messageOf(argv), ~problems=History.problems)
+    ->Result.map(steps => steps->Array.map(landed))
+    ->finish(~root, ~dry)
   | ["close", name] if siblings == [] && own == [] =>
     let workspaces = Lane_state.workspacesOf(
       ~root,

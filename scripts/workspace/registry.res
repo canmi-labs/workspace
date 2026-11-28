@@ -3,8 +3,26 @@
  * `user:repo`. `mise.toml`'s `config_roots` repeats the set, and `check` holds the two to the disk.
  */
 let root = Node.resolve([Node.dirname(Node.fileURLToPath(Node.importMetaUrl)), "..", ".."])
-let repos = Node.join([root, "repos"])
-let registryFile = Node.join([repos, "registry.toml"])
+
+/** The base workspace above a lane's copy of this one, or `path` itself, docs/agents/lanes.md. */
+let baseOf = path => {
+  let marker = `${Node.sep}lanes${Node.sep}`
+  path->String.includes(marker) ? path->String.split(marker)->Array.getUnsafe(0) : path
+}
+
+/** Where the repositories are cloned, a lane reading the base workspace's, docs/agents/lanes.md. */
+let repos = Node.join([baseOf(root), "repos"])
+let registryFile = Node.join([root, "repos", "registry.toml"])
+
+/** A path under a lane's own `repos/` read where the repositories are, its registry file aside. */
+let locatedIn = (path, ~own, ~cloned) => {
+  let prefix = own ++ Node.sep
+  path->String.startsWith(prefix) && own != cloned && Node.basename(path) != "registry.toml"
+    ? Node.join([cloned, path->String.slice(~start=prefix->String.length)])
+    : path
+}
+
+let located = path => locatedIn(path, ~own=Node.join([root, "repos"]), ~cloned=repos)
 let config = Node.join([root, "mise.toml"])
 
 exception Refused(string)
@@ -186,7 +204,7 @@ let extendsWorkspace = (path, provided) =>
     }
 
 /** Files a project keeps under version control that this workspace already provides by position. */
-let shadowingIn = (project: string, files: array<string>, ~workspace=root): array<string> =>
+let shadowingIn = (project: string, files: array<string>, ~workspace=baseOf(root)): array<string> =>
   files
   ->Array.filter(line => line != "")
   ->Array.filter(relative => {

@@ -59,6 +59,10 @@ rehearsals on a test machine, `conform`, `lose` and `replace`, before the push,
 **It tidies a warning of the form layer in a file with one writer itself**; the refactorer tidies
 only what an implementer wrote. Where it needs the code read to integrate, it may send a reader.
 
+**It edits the workspace in a lane of its own and lands it with `lane land`**, never in the
+workspace's main checkout, [lanes.md](lanes.md), "An integrator edits the workspace in a lane of
+its own".
+
 **It pushes without asking**, but for a push that releases a version of our own code, which it asks
 of the user first, as [commits.md](../commits.md), "When a change is done, and when it is pushed",
 has it, at the gate [pushing.md](pushing.md) gives, and keeps the list of private identifiers a push

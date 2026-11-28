@@ -2,7 +2,7 @@
 
 # Rules
 
-44 rules, 6 pending a check.
+46 rules, 7 pending a check.
 
 ## Delegation
 
@@ -89,6 +89,20 @@ A seat is never dispatched into a lane whose working copy is stale, by the Agent
 
 - doc: [docs/agents/lanes.md](../../docs/agents/lanes.md)
 - held by: hook `hooks/gates/seat`
+
+### workspace-in-lane
+
+An integrator edits the workspace in a lane of its own and lands it by `lane land`, never committing the workspace's own files in its main checkout.
+
+- doc: [docs/agents/lanes.md](../../docs/agents/lanes.md)
+- held by: pending, owed: the commit gate refusing a commit onto the workspace's main made in its main checkout
+
+### lane-landed
+
+`lane land` lands a workspace lane alone, its message held to the commit hook's rules first, handed in as the integrator, rebased, bumped, checked, committed and pushed, stopping at the first step that fails.
+
+- doc: [docs/agents/lanes.md](../../docs/agents/lanes.md)
+- held by: check part `scripts`
 
 ### lane-taken-snapshotted
 

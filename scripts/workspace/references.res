@@ -150,7 +150,7 @@ let deadLinks = (root, docs, ~elsewhere: option<string => bool>=?) => {
         )
       ) {
         let landing = Node.join([Node.dirname(doc), target->String.split("#")->Array.getUnsafe(0)])
-        if !Node.existsSync(landing) {
+        if !Node.existsSync(Registry.located(landing)) {
           let entry = `${Node.relative(root, doc)} -> ${target}`
           elsewhere->Option.mapOr(false, elsewhere => elsewhere(landing))
             ? absent->Array.push(entry)

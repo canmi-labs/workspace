@@ -10,7 +10,7 @@ let majorEscape = "major"
 
 let judged = root =>
   Landing.isJj(root) &&
-  Form.mainCheckout(root) &&
+  Form.onMainLine(root) &&
   Waiting.pauser(~repo=Registry.label(root))->Option.isNone
 
 let authorOnly = line => line->String.includes("only the author")

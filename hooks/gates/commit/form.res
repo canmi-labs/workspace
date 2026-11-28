@@ -3,6 +3,15 @@
 let mainCheckout = repo =>
   Node.stat(Node.join([repo, ".jj", "repo"]))->Option.mapOr(false, Node.statsIsDirectory)
 
+/** What `lane land` sets on the steps that land a workspace lane on the main line. */
+let landingVariable = "LANE_LANDING"
+
+/** Whether this lane is being landed on the main line by `lane land`, docs/agents/lanes.md. */
+let landing = () => Node.envIs(landingVariable, "1")
+
+/** Whether `repo` lands on its main line here, its main checkout or a lane `lane land` lands. */
+let onMainLine = repo => mainCheckout(repo) || landing()
+
 /** The repositories the workspace owns, the workspace itself and each one below `repos/`. */
 let ours = repo => repo == Registry.root || repo->String.startsWith(Registry.repos ++ "/")
 

@@ -511,6 +511,20 @@ let rules: array<Rule.t> = [
     held: Hook("hooks/gates/seat"),
   },
   {
+    name: "workspace-in-lane",
+    says: "An integrator edits the workspace in a lane of its own and lands it by `lane land`, never committing the workspace's own files in its main checkout",
+    doc,
+    held: Pending(
+      "the commit gate refusing a commit onto the workspace's main made in its main checkout",
+    ),
+  },
+  {
+    name: "lane-landed",
+    says: "`lane land` lands a workspace lane alone, its message held to the commit hook's rules first, handed in as the integrator, rebased, bumped, checked, committed and pushed, stopping at the first step that fails",
+    doc,
+    held: Check("scripts"),
+  },
+  {
     name: "lane-taken-snapshotted",
     says: "`lane take` snapshots the lane first and restores its changed paths alone, refusing a path main moved since the fork or the main checkout holds an edit to",
     doc,

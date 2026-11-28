@@ -154,7 +154,7 @@ let one = (~request, path) => {
   } else if !Landing.isJj(root) {
     Console.error(`bump: ${path} has no jj beside it, which a landing is read by`)
     1
-  } else if !request.dry && !Form.mainCheckout(root) {
+  } else if !request.dry && !Form.onMainLine(root) {
     Console.error(`bump: ${path} is a lane, and versions roll at landing on a main line`)
     1
   } else {

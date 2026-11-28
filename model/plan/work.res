@@ -591,9 +591,10 @@ let items: array<item> = [
     says: "`land` reads what bump changed from the main checkout's whole working copy before and after it, so a file another session writes there during bump joins a `--paths` commit; it leans on the main checkout having one writer, docs/agents/lanes.md",
     repos: ["workspace"],
     after: [],
-    holds: Owes(
-      "the files bump changed read from bump's own report, or the landing refusing a working copy that moved during bump",
-    ),
+    holds: Observed({
+      at: "2026-11-28",
+      what: "closed by `lane land`, each integrator landing the workspace from a lane whose working copy holds its own change alone, docs/agents/lanes.md",
+    }),
   },
   {
     id: "unread-to-dispatcher",
