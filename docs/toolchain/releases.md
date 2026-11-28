@@ -25,15 +25,21 @@ nothing when no source was read.
 
 A repository that releases on GitHub declares `[release]` in its `workspace.toml`, read by
 `scripts/change/project.res`: `built`, the path of the `built.json` its own build writes, and
-`columns`, the head of the notes' table. Its build stays its own, runtime's images or the driver's
-archives, and names each artifact in `built.json` with its `name`, `version`, `commit`, each asset's
-`target`, `kind` and `path`, an image's `digest`, the fields that are its alone, and its `row` in
-the table, where `{release}` stands for the day's tag. `scripts/release/release.res`, run as the
-repository's `release` task, does the rest: a UTC day's release, `2026.10.22`, drafted whole and
-published last when new, or added to when it stands, each file uploaded with `--clobber`, then one
-`manifest.json` merged and uploaded, each entry carrying its row, and the notes' table, newest row first, rendered from
-it last, on every run that touches the day, one with nothing new among them, so notes a failed edit
-left short are made whole by the next run and none is doubled. A failed read of another day's
+`columns`, the head of the notes' table. A repository holding several that release apart, as
+monoflake/platform holds the driver and the runtimes, declares one table for each directory,
+`[release.driver]` and `[release.runtime]`, its `built` from the root, and the task runs in that
+directory: the script takes the nearest directory up holding `workspace.toml` as the root and the
+first name under it as the part, and the part releases under tags of its own, `runtime-2026.11.29`,
+reading only the releases whose tags begin with its name and a hyphen, so two parts' days never
+share a release. Its build stays its own, runtime's images or the driver's archives, and names each
+artifact in `built.json` with its `name`, `version`, `commit`, each asset's `target`, `kind` and
+`path`, an image's `digest`, the fields that are its alone, and its `row` in the table, where
+`{release}` stands for the day's tag. `scripts/release/release.res`, run as the repository's
+`release` task, does the rest: a UTC day's release, `2026.10.22`, drafted whole and published last
+when new, or added to when it stands, each file uploaded with `--clobber`, then one `manifest.json`
+merged and uploaded, each entry carrying its row, and the notes' table, newest row first, rendered
+from it last, on every run that touches the day, one with nothing new among them, so notes a failed
+edit left short are made whole by the next run and none is doubled. A failed read of another day's
 manifest skips that day's notes with a warning and leaves the released run green. An artifact counts
 as released only once a published release's manifest lists its version, and `release listed` prints
 every one so a build can skip what is out. Every manifest has one shape, `{release, artifacts}`,

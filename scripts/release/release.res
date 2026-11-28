@@ -1,15 +1,43 @@
 /**
  * `release.res.mjs [listed | holds <name> <version> | notes] [--dry-run]`, from a repository
- * declaring `[release]`, puts what its `built.json` names into the UTC day's release, prints what
- * is out or whether a version is, or renders each day's notes again.
- * See docs/toolchain/releases.md.
+ * declaring `[release]`, or from a directory of one declaring `[release.<directory>]`, puts what
+ * its `built.json` names into the UTC day's release, prints what is out or whether a version is, or
+ * renders each day's notes again. See docs/toolchain/releases.md.
  */
 let refuse = why => {
   Console.error(`release: ${why}`)
   Node.exit(1)
 }
 
-let root = Node.cwd()
+/** Where a run stands, the nearest directory up holding a workspace.toml as its root, and the
+ * first name below that root as the part releasing apart, none at the root itself. */
+let placed = (~exists, here) => {
+  let rec up = (directory, below) =>
+    if exists(Node.join([directory, "workspace.toml"])) {
+      (directory, below->Array.at(0))
+    } else {
+      let parent = Node.dirname(directory)
+      parent == directory ? (here, None) : up(parent, [Node.basename(directory), ...below])
+    }
+  up(here, [])
+}
+
+let (root, part) = placed(~exists=Node.existsSync, Node.cwd())
+
+/** What the tags of this run's releases begin with, the part and a hyphen, nothing for a whole. */
+let prefix = part->Option.mapOr("", part => `${part}-`)
+
+/** The day's tag this run releases under. */
+let today = () => prefix ++ Manifest.day(Date.now())
+
+/** The releases a part owns, those its tags begin with; every one for a whole repository. */
+let scoped = (releases, ~prefix) =>
+  prefix == ""
+    ? releases
+    : releases->Array.filter(release =>
+        release->Manifest.text("tag_name")->Option.getOr("")->String.startsWith(prefix)
+      )
+
 let dry = Node.args()->Array.includes("--dry-run") || Node.args()->Array.includes("-n")
 
 /** The repository released to, as the workflow names it, or its checkout's `origin` locally. */
@@ -25,7 +53,7 @@ let repository = () =>
 let json = Github.json
 
 let releases = async repository =>
-  switch await Github.releases(repository) {
+  switch (await Github.releases(repository))->Result.map(all => scoped(all, ~prefix)) {
   | Error(why) if dry && why->String.includes("&page=1 answered 404") =>
     Console.error(`release: ${repository} is not on GitHub, so a dry run reads it as no releases`)
     Ok([])
@@ -189,7 +217,7 @@ let plain = text => text->String.replaceAll("\r\n", "\n")->String.trim
  * the day's published one added to, its files, then its merged manifest, each entry of the same
  * version replaced whole, then its notes rendered from that manifest. */
 let release = async (artifacts, ~releases, ~repository, ~columns, ~directory) => {
-  let tag = Manifest.day(Date.now())
+  let tag = today()
   let named = releases->Array.filter(release => release->Manifest.text("tag_name") == Some(tag))
   let standing =
     named->Array.find(release => release->Manifest.field("draft") != Some(JSON.Encode.bool(true)))
@@ -339,16 +367,29 @@ let releasing = async (artifacts, ~releases, ~repository, ~columns, ~directory) 
     switch await release(artifacts, ~releases, ~repository, ~columns, ~directory) {
     | Error(why) => Error(`not released: ${why}`)
     | Ok() =>
-      await repaired(
-        releases,
-        ~repository,
-        ~columns,
-        ~except=[Manifest.day(Date.now())],
-        ~readingRequired=false,
-      )
+      await repaired(releases, ~repository, ~columns, ~except=[today()], ~readingRequired=false)
     }
   }
 }
+
+/** The `[release]` this run reads, its part's where it runs in one, or its reason and exit 1. */
+let declaredHere = () =>
+  switch Project.read(root) {
+  | Error(why) => refuse(why)
+  | Ok(declared) =>
+    switch part {
+    | None =>
+      switch declared.release {
+      | Some(release) => release
+      | None => refuse("workspace.toml declares no [release] table")
+      }
+    | Some(part) =>
+      switch declared.parts->Dict.get(part) {
+      | Some(release) => release
+      | None => refuse(`workspace.toml declares no [release.${part}] table`)
+      }
+    }
+  }
 
 let main = async () => {
   let repository = switch repository() {
@@ -377,7 +418,7 @@ let main = async () => {
       }
     }
   | [] =>
-    let (_, declared) = Project.here("release", declared => declared.release)
+    let declared = declaredHere()
     let built = Node.join([root, declared.built])
     if !Node.existsSync(built) {
       Console.log(`release: nothing built, ${declared.built} is absent`)
@@ -408,7 +449,7 @@ let main = async () => {
       }
     }
   | ["notes"] =>
-    let (_, declared) = Project.here("release", declared => declared.release)
+    let declared = declaredHere()
     switch await releases(repository) {
     | Error(why) => refuse(why)
     | Ok(releases) =>

@@ -65,3 +65,32 @@ describe("a repository's [boundary]", () => {
     expect(boundary("[boundary]\nneeds = []\n")->Result.isError)->toBe(true)
   })
 })
+
+describe("a repository's [release]", () => {
+  let releasing = toml => {
+    tree(root.contents, [("workspace.toml", toml)])
+    Project.read(root.contents)->Result.map(declared => (declared.release, declared.parts))
+  }
+
+  test("a whole release is read as before, with no parts", () => {
+    let read = releasing("[release]\nbuilt = \"dist/built.json\"\ncolumns = [\"A\"]\n")
+    expect(
+      read->Result.map(((whole, parts)) => (whole->Option.isSome, parts->Dict.keysToArray)),
+    )->toEqual(Ok((true, [])))
+  })
+
+  test("each directory releasing apart is read by its name", () => {
+    let read = releasing(
+      "[release.driver]\nbuilt = \"driver/target/built.json\"\ncolumns = [\"A\"]\n" ++ "[release.runtime]\nbuilt = \"runtime/dist/built.json\"\ncolumns = [\"B\"]\n",
+    )
+    expect(
+      read->Result.map(
+        ((whole, parts)) => (whole, parts->Dict.get("runtime")->Option.map(part => part.built)),
+      ),
+    )->toEqual(Ok((None, Some("runtime/dist/built.json"))))
+  })
+
+  test("a part that is no table is refused", () => {
+    expect(releasing("[release]\ndriver = 3\n")->Result.isError)->toBe(true)
+  })
+})

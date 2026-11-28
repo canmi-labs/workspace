@@ -552,3 +552,30 @@ describe("the shared GitHub reader", () => {
     }
   })
 })
+
+describe("a directory releasing apart", () => {
+  let held = paths => path => paths->Array.includes(path)
+
+  test("a root holding workspace.toml releases whole", () => {
+    expect(Release.placed(~exists=held(["/r/workspace.toml"]), "/r"))->toEqual(("/r", None))
+  })
+
+  test("a directory below takes the root above and the first name under it as its part", () => {
+    expect(Release.placed(~exists=held(["/r/workspace.toml"]), "/r/runtime"))->toEqual((
+      "/r",
+      Some("runtime"),
+    ))
+    expect(Release.placed(~exists=held(["/r/workspace.toml"]), "/r/driver/machine"))->toEqual((
+      "/r",
+      Some("driver"),
+    ))
+  })
+
+  test("a part reads only the releases its tags begin with", () => {
+    let tagged = tag => JSON.parseOrThrow(`{"tag_name": "${tag}"}`)
+    let all = [tagged("driver-2026.11.29"), tagged("runtime-2026.11.29"), tagged("2026.11.02")]
+    let names = releases => releases->Array.map(release => release->Manifest.text("tag_name"))
+    expect(Release.scoped(all, ~prefix="runtime-")->names)->toEqual([Some("runtime-2026.11.29")])
+    expect(Release.scoped(all, ~prefix="")->names)->toEqual(all->names)
+  })
+})

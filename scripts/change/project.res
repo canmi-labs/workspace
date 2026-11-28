@@ -42,6 +42,10 @@ type rfcs = {ids: string}
  * own build writes, and `columns` the head of the notes' table its rows fill. */
 type release = {built: string, columns: array<string>}
 
+/** A repository releasing from more than one directory names each, `[release.<directory>]`, and
+ * each releases under tags of its own, the directory's name and a hyphen before the day. */
+type releases = {whole: option<release>, parts: Dict.t<release>}
+
 /** A file whose code spells the project's own name as data, and the spellings it holds. */
 type datum = {file: string, spelled: array<string>}
 
@@ -81,6 +85,8 @@ type declared = {
   rules: rules,
   rfcs: option<rfcs>,
   release: option<release>,
+  /** Each directory releasing apart, by its name under the root. */
+  parts: Dict.t<release>,
   /** Where the own name is data, docs/naming.md, each spelling passed in its file alone. */
   names: array<datum>,
   format: format,
@@ -231,19 +237,35 @@ let rfcsOf = (table: table): rfcs => {
   }
 }
 
-let releaseOf = (table: table): release => {
-  only(table, "release", ["built", "columns"])
+let releaseOf = (~where="release", table: table): release => {
+  only(table, where, ["built", "columns"])
   {
     built: switch table->Dict.get("built") {
     | Some(String(path)) if path->String.endsWith(".json") => path
-    | _ => fail("release.built: not the path of a .json file")
+    | _ => fail(`${where}.built: not the path of a .json file`)
     },
-    columns: switch texts(table, "columns", "release") {
-    | [] => fail("release.columns: no column for the notes' table")
+    columns: switch texts(table, "columns", where) {
+    | [] => fail(`${where}.columns: no column for the notes' table`)
     | columns => columns
     },
   }
 }
+
+/** `[release]` whole, or a table of the directories releasing apart, never both. */
+let releasesOf = (table: table): releases =>
+  if table->Dict.get("built") != None || table->Dict.get("columns") != None {
+    {whole: Some(releaseOf(table)), parts: Dict.make()}
+  } else {
+    let parts = Dict.make()
+    table->Dict.forEachWithKey((value, name) =>
+      switch value {
+      | Object(part) if /^[a-z][a-z0-9-]*$/->RegExp.test(name) =>
+        parts->Dict.set(name, releaseOf(~where=`release.${name}`, part))
+      | _ => fail(`release.${name}: not a directory's table`)
+      }
+    )
+    {whole: None, parts}
+  }
 
 let namesOf = (table: table): array<datum> => {
   only(table, "names", ["data"])
@@ -354,6 +376,11 @@ let read = (root: string): result<declared, string> => {
     try {
       switch Toml.parse(Node.readFileSync(path)) {
       | Object(top) =>
+        let releases =
+          tableAt(top, "release", "workspace.toml")->Option.mapOr(
+            {whole: None, parts: Dict.make()},
+            releasesOf,
+          )
         only(
           top,
           "workspace.toml",
@@ -390,7 +417,8 @@ let read = (root: string): result<declared, string> => {
           update: updateOf(tableAt(top, "update", "workspace.toml")->Option.getOr(Dict.make())),
           rules: rulesOf(tableAt(top, "rules", "workspace.toml")->Option.getOr(Dict.make())),
           rfcs: tableAt(top, "rfcs", "workspace.toml")->Option.map(rfcsOf),
-          release: tableAt(top, "release", "workspace.toml")->Option.map(releaseOf),
+          release: releases.whole,
+          parts: releases.parts,
           names: tableAt(top, "names", "workspace.toml")->Option.mapOr([], namesOf),
           format: formatOf(tableAt(top, "format", "workspace.toml")->Option.getOr(Dict.make())),
           push: pushOf(tableAt(top, "push", "workspace.toml")->Option.getOr(Dict.make())),
