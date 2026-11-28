@@ -1,7 +1,8 @@
-/** How far monoflake/driver's main has moved past its last Release, one line at a plan's end. */
-let repository = "monoflake/driver"
+/** How far the driver in monoflake/platform has moved past its last Release, one line at a plan's
+ * end, read from the platform's root, its releases the driver's and the runtimes' alike. */
+let repository = "monoflake/platform"
 let package = "driver-machine"
-let manifest = "machine/Cargo.toml"
+let manifest = "driver/machine/Cargo.toml"
 let waited = 10000
 
 /** What a published release lists of the program, its highest version and where it was. */
@@ -32,12 +33,13 @@ let lastOf = entries =>
 /** The line itself, from the main line's version and the last Release's. */
 let said = (~main, ~last: option<(Numbers.t, string)>) =>
   switch last {
-  | None => `${repository} main is ${Numbers.show(main)}, and no Release lists ${package} yet`
+  | None =>
+    `${repository}'s ${package} is ${Numbers.show(main)}, and no Release lists ${package} yet`
   | Some(((major, minor, patch) as held, tag)) =>
     let (now, was, count) = main
     let shown = `Release ${Numbers.show(held)} (${tag})`
     let plural = n => `${n->Int.toString} patch${n == 1 ? "" : "es"}`
-    `${repository} main is ${Numbers.show(main)}, ` ++ if now == major && was == minor {
+    `${repository}'s ${package} is ${Numbers.show(main)}, ` ++ if now == major && was == minor {
       `${plural(count - patch)} past ${shown}`
     } else {
       `a minor and ${plural(count)} past ${shown}`
@@ -69,9 +71,11 @@ let line = () => {
           }
         : None
     switch (main, listed) {
-    | (None, _) => Some(`${repository}: main names no version in ${manifest}`)
+    | (None, _) => Some(`${repository}: main names no ${package} version in ${manifest}`)
     | (Some(main), None) =>
-      Some(`${repository} main is ${Numbers.show(main)}, its last Release could not be read`)
+      Some(
+        `${repository}'s ${package} is ${Numbers.show(main)}, its last Release could not be read`,
+      )
     | (Some(main), Some(entries)) => Some(said(~main, ~last=lastOf(entries)))
     }
   }

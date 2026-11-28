@@ -311,10 +311,10 @@ describe("a manifest", () => {
 describe("the plan's line", () => {
   test("counts the patches past the last Release", () => {
     expect(Released.said(~main=(0, 1, 9), ~last=Some(((0, 1, 4), "2026.10.27"))))->toBe(
-      "monoflake/driver main is 0.1.9, 5 patches past Release 0.1.4 (2026.10.27)",
+      "monoflake/platform's driver-machine is 0.1.9, 5 patches past Release 0.1.4 (2026.10.27)",
     )
     expect(Released.said(~main=(0, 2, 1), ~last=Some(((0, 1, 4), "t"))))->toBe(
-      "monoflake/driver main is 0.2.1, a minor and 1 patch past Release 0.1.4 (t)",
+      "monoflake/platform's driver-machine is 0.2.1, a minor and 1 patch past Release 0.1.4 (t)",
     )
   })
 

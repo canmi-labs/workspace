@@ -102,6 +102,7 @@ let placedExceptions: array<(string, string, string)> = []
  */
 let placedAtRunTime: array<(string, string)> = [
   ("monoflake/driver", "scripts/install/install_parts.res"),
+  ("monoflake/platform", "driver/scripts/install/install_parts.res"),
 ]
 
 /** What a test and its fixtures may write out, docs/agents/pushing.md, RFCs 5737, 3849 and 2606. */

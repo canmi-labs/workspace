@@ -51,7 +51,12 @@ let since = [
   ("canmi-labs/works", "6580a0df"),
   ("canmi/rfcs", "76bab398"),
   ("seam", "ae2feb96"),
-  ("monoflake/platform", "94cdfcf0"),
+  // monoflake/platform's own start, and the driver's as it came in with its history, found by its
+  // subject since a signed push rewrites the imported commits' ids.
+  (
+    "monoflake/platform",
+    `94cdfcf0 | description(glob:"docs: plan a machine keeping rewind by its WAL archive*")`,
+  ),
   ("monoflake/cloud", "9a6aaace"),
   ("monoflake/driver", "1853eb60"),
   ("monoflake/machine", "root()"),

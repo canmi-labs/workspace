@@ -367,10 +367,16 @@ let docs = "docs"
 
 /** An area of the map a scout is pointed at, each with its entry paths under repos/. */
 let areas = [
-  ("update", ["monoflake/machine/system/nix/update", "monoflake/machine/" ++ docs ++ "/update.md"]),
+  (
+    "update",
+    [
+      "monoflake/platform/machine/system/nix/update",
+      "monoflake/platform/machine/" ++ docs ++ "/update.md",
+    ],
+  ),
   ("control", ["monoflake/platform/code/products/control"]),
   ("gateway", ["monoflake/platform/code/products/gateway"]),
-  ("driver", ["monoflake/driver/machine"]),
+  ("driver", ["monoflake/platform/driver/machine"]),
   (
     "fleet",
     [
@@ -383,12 +389,18 @@ let areas = [
     "ci",
     [
       "monoflake/cloud/.github/workflows",
-      "monoflake/machine/.github/workflows",
+      "monoflake/platform/.github/workflows",
       "monoflake/cloud/runner",
     ],
   ),
   ("reset", ["monoflake/cloud/scripts/systems/reset"]),
-  ("network", ["monoflake/machine/system/network", "monoflake/machine/" ++ docs ++ "/network.md"]),
+  (
+    "network",
+    [
+      "monoflake/platform/machine/system/network",
+      "monoflake/platform/machine/" ++ docs ++ "/network.md",
+    ],
+  ),
 ]
 
 /** Where the lanes live, beside repos/, one `<name>/monoflake/<repository>` each. */
