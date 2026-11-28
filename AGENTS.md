@@ -90,7 +90,9 @@ role at its start. **Where an advisor is named, the paraphrase, the judgment and
 belong to the user and the advisor; the sequence, who owns which file, the commits and writing the
 rules belong to the integrator**, which reads every implementer's diff and runs the check once per
 wave. Where no role is named, one session holds both. **The roles and what each decides are [docs/agents/delegation.md](docs/agents/delegation.md),
-"Decision rights"**: one advisor, a supervisor for each thread, two integrators, seats, an on-call
+"Decision rights"**: one advisor the author talks to alone, across both lines of
+[docs/planning.md](docs/planning.md), opening integrators as the work needs, any number, each on one
+line, and holding Chrome MCP's lifecycle; a supervisor for each thread, seats, an on-call
 reviewer and an auditor at each checkpoint; a watchdog program reports what nobody is reading,
 [docs/agents/runs.md](docs/agents/runs.md). The implementers edit, each in a lane of its
 own, owning a declared set of files and touching nothing else. **A round of work ends with its
@@ -211,20 +213,20 @@ project still works.
 
 **Starting, and working with the user**
 
-| Topic                                                                                                   | File                                                           |
-| ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Cold start, decision authority, citing a section or a count, reading upstream, long commands, verifying | [docs/agents/agent-protocol.md](docs/agents/agent-protocol.md) |
-| When the user names a role at a session's start, read that role's file first                            | [docs/agents/](docs/agents/)                                   |
-| Lessons learned the hard way: commits, other sessions, shells, remotes, reading                         | [docs/lessons.md](docs/lessons.md)                             |
-| The model: what a program decides, what holds each rule, what is pending                                | [docs/model.md](docs/model.md)                                 |
-| Spawning implementers: briefs, lanes, who tests, who checks, who commits; the roles and decision rights | [docs/agents/delegation.md](docs/agents/delegation.md)         |
-| A thread's files, its target test and figures, staying on course                                        | [docs/agents/threads.md](docs/agents/threads.md)               |
-| The run ledger and the watchdog                                                                         | [docs/agents/runs.md](docs/agents/runs.md)                     |
-| Voice and communication                                                                                 | [docs/voice.md](docs/voice.md)                                 |
-| Planning: the loop first, monoflake pulled by its console, every open question and decided work an RFC  | [docs/planning.md](docs/planning.md)                           |
-| READMEs, repository descriptions and license years                                                      | [docs/readme.md](docs/readme.md)                               |
-| Why a decision was made: RFCs, drafts, and a rule citing one by id                                      | [docs/rfcs.md](docs/rfcs.md)                                   |
-| Commit conventions, when to commit and push, and their enforcement                                      | [docs/commits.md](docs/commits.md)                             |
+| Topic                                                                                                             | File                                                           |
+| ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Cold start, decision authority, citing a section or a count, reading upstream, long commands, verifying           | [docs/agents/agent-protocol.md](docs/agents/agent-protocol.md) |
+| When the user names a role at a session's start, read that role's file first                                      | [docs/agents/](docs/agents/)                                   |
+| Lessons learned the hard way: commits, other sessions, shells, remotes, reading                                   | [docs/lessons.md](docs/lessons.md)                             |
+| The model: what a program decides, what holds each rule, what is pending                                          | [docs/model.md](docs/model.md)                                 |
+| Spawning implementers: briefs, lanes, who tests, who checks, who commits; the roles and decision rights           | [docs/agents/delegation.md](docs/agents/delegation.md)         |
+| A thread's files, its target test and figures, staying on course                                                  | [docs/agents/threads.md](docs/agents/threads.md)               |
+| The run ledger and the watchdog                                                                                   | [docs/agents/runs.md](docs/agents/runs.md)                     |
+| Voice and communication                                                                                           | [docs/voice.md](docs/voice.md)                                 |
+| Planning: two lines, the loop first, monoflake pulled by its console, every open question and decided work an RFC | [docs/planning.md](docs/planning.md)                           |
+| READMEs, repository descriptions and license years                                                                | [docs/readme.md](docs/readme.md)                               |
+| Why a decision was made: RFCs, drafts, and a rule citing one by id                                                | [docs/rfcs.md](docs/rfcs.md)                                   |
+| Commit conventions, when to commit and push, and their enforcement                                                | [docs/commits.md](docs/commits.md)                             |
 
 **How the arrangement is shaped**
 

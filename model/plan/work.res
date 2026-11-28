@@ -69,6 +69,22 @@ let items: array<item> = [
     why: "8q1af",
   },
   {
+    id: "plan-lines",
+    says: "Each plan item, the workspace's and each repository's, names its line, monoflake or webstack, whether it is the author's direction or a defect an agent found, and whether it is parked: `mise run plan` lists the direction alone, `--defects` and `--parked` the rest, and `plan monoflake` or `plan webstack` one line, as docs/planning.md, \"Work runs on two lines at once\", has it, and every item is so marked by the advisor's sorting of 2026-11-28",
+    repos: ["workspace"],
+    after: [],
+    holds: Owes(
+      "the three fields in Work.item and the repositories' plan.json, the plan's filters, and every item marked",
+    ),
+  },
+  {
+    id: "lane-handed-single-writer",
+    says: "An integrator's lane that changes a single-writer file, as a repository's AGENTS.md or docs/, passes `lane handed` and `lane take`, which refuse it today whoever edits the lane, so the integrator restores it into the main checkout by hand",
+    repos: ["workspace"],
+    after: [],
+    holds: Owes("lane handed and take telling an integrator's lane from a seat's"),
+  },
+  {
     id: "inline-data-path",
     says: "driver(cloudflare)'s deploy gives a Worker bindings to what the same binding holds, as a service binding to the driver's own object Worker, as the control compiles each call's paths fewest jumps first, a machine's equivalent its loopback, so the data plane on a Cloudflare account is inlined inside Cloudflare and never crosses the control or the public network, RFCs vr5lw and 94y0d and monoflake/driver's nrs5v; its machine half, a deployment reaching the deployments of its own binding it declares, is under way since 2026-10-24 for the component test bench, and its Cloudflare half waits until the products land, or the advisor judges the moment right. A slot speaks the product's contract, never the kind's, RFC ahcrp, so on Cloudflare a storage slot binds to the storage product's Worker, not the driver's object Worker, when that home is built",
     repos: ["monoflake/platform", "monoflake/driver"],

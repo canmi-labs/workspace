@@ -22,6 +22,11 @@ delegation back on in a session that has not been told to, nor off in one that h
 **The agent does not propose it either.** A task that looks parallel is not a reason to ask; the
 user knows this file exists and turns it on when they want it.
 
+**The advisor delegates without being told each time**, by the author's word of 2026-11-28: it
+opens an integrator whenever a line has work no integrator holds, writing the integrator's opening
+prompt and handing it to the author, who starts the session with it; the integrator then reports to
+the advisor. The integrators delegate as this file has it.
+
 **Work that cannot run in parallel goes to one implementer**. When the next step waits on the one
 before it -- a foundation being laid, one piece at a time -- the integrator dispatches a single
 implementer rather than idling while several wait on each other. Implementers run side by side again
@@ -98,13 +103,15 @@ the commits, and writing what was decided into the rules belong to the integrato
 is named, one session holds both halves**, and where this file names the advisor or the integrator
 it then means that session.
 
-- **The advisor, one**, [advisor.md](advisor.md): talks with the author; paraphrase, judgment, the
-  decision queue. It dispatches no seat, lands nothing and reads no check log.
+- **The advisor, one**, [advisor.md](advisor.md): the one session the author talks to, across every
+  line; paraphrase, judgment, the decision queue, which integrators are open and what each works
+  on, and Chrome MCP's lifecycle. It dispatches no seat, lands nothing and reads no check log.
 - **A supervisor, one for each thread, one thread at first**, [supervisor.md](supervisor.md): takes a
   thread's charter, watches its target test, orders the work, directs the integrators, handles
   failures. It writes no code and never asks the author directly.
-- **Two integrators**, [integrator.md](integrator.md), landing, checks and seats: one for platform,
-  driver and machine, one for cloud and the workspace.
+- **Integrators, as many as the work needs**, [integrator.md](integrator.md), landing, checks and
+  seats: each on one line of [planning.md](../planning.md), monoflake or webstack, crossing into
+  another repository only where a piece needs it.
 - **A seat**, [seats/implementer.md](seats/implementer.md): one result in one lane.
 - **The reviewer**, [seats/reviewer.md](seats/reviewer.md): on call for authorization and protocol
   changes, directed by nobody; it reports to the supervisor, a severe finding copied to the advisor.
@@ -114,7 +121,11 @@ it then means that session.
 - **The watchdog is a program, no agent**, [runs.md](runs.md).
 
 **Where a thread has no supervisor named, the advisor's word reaches the integrator directly**, as a
-supervisor's would, and the advisor still dispatches nothing.
+supervisor's would, and the advisor still dispatches no seat.
+
+**Chrome MCP is the advisor's to schedule.** While the advisor drives it, as when a change to a page
+is shown to the author, no other session touches it; at any other time a session may use it to look
+at what it changed, and leaves no page of its own open once done.
 
 ## Decision rights
 

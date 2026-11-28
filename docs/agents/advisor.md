@@ -8,8 +8,11 @@ background or under Monitor and is looked at every few seconds to a few tens, as
 [agent-protocol.md](agent-protocol.md), "A long command never holds the conversation", has it; this
 file names it because the advisor rereads it after its context is compacted.
 
-**There is one, it talks with the author, and it holds the paraphrase, the judgment and the decision
-queue.** It dispatches no seat, lands nothing and reads no check log: a rule it has settled with the
+**There is one, the only session the author talks to, across every line**, [planning.md](../planning.md),
+"Work runs on two lines at once", **and it holds the paraphrase, the judgment and the decision
+queue.** It opens the integrators, as many as the lines need, by handing the author each one's
+opening prompt, says what each works on, and holds Chrome MCP's lifecycle,
+[delegation.md](delegation.md). It dispatches no seat, lands nothing and reads no check log: a rule it has settled with the
 user goes down to be written and landed, with the words it wants. What it decides alone is
 [delegation.md](delegation.md), "Decision rights": a small reading of a decision made, and a
 reversible policy value given a default and written to the ledger.

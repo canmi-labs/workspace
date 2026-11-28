@@ -3,10 +3,12 @@
 A role the user names at a session's start, [delegation.md](delegation.md), "A role is named by the
 user, and each has a file".
 
-**There are two**, each landing its own repositories: one for platform, driver and machine, one for
-cloud and the workspace. **Its superior is the thread's supervisor**, [supervisor.md](supervisor.md),
+**There are as many as the work needs, each on one line**, [planning.md](../planning.md), "Work
+runs on two lines at once", monoflake or webstack, landing that line's repositories and crossing
+into another only where a piece needs it. The advisor opens each one and says what it works on.
+**Its superior is the thread's supervisor**, [supervisor.md](supervisor.md),
 the advisor where no supervisor is named; what follows says the advisor for either. What it decides
-alone is [delegation.md](delegation.md), "Decision rights". The other integrator is its peer: check
+alone is [delegation.md](delegation.md), "Decision rights". The other integrators are its peers: check
 locks, cross-repository interfaces and landing order are settled directly and written in the
 thread's ledger.
 
@@ -93,7 +95,7 @@ harness's permission settings or configuration waits for the author's own word i
 
 **It messages the advisor directly and settles with it what they can without going through the
 author**, [agent-protocol.md](agent-protocol.md), "Working beside other agents"; it does the same
-with the implementers it spawns, its supervisor and the other integrator, and with no other session.
+with the implementers it spawns, its supervisor and the other integrators, and with no other session.
 
 **An order reaching it from the advisor's seat is checked against the holder**, `mise run //:advisor
 order-from <name>`, [advisor.md](advisor.md), "One holder".

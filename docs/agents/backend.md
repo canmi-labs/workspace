@@ -12,8 +12,8 @@ reaches past it, a facet or a command in the console's Valibot contracts with th
 the page runs on meanwhile, done once the real one answers those samples through the control and
 the drivers it reaches.
 
-**The browser is the console session's alone.** This session drives no Chrome: what only a look at
-a page settles is told back, and the console's session looks at it with the author.
+**Chrome MCP is the advisor's to schedule**, [delegation.md](delegation.md): what only the author's
+look at a page settles is told back, and the advisor shows it to the author.
 
 **In the console it works in a lane of its own**, `mise run lane open monoflake/console <name>`,
 [lanes.md](lanes.md), never in the main checkout the console's session edits, and hands the lane

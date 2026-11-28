@@ -15,7 +15,18 @@ only a question not yet decided is a draft RFC -- RFC 8q1af, and [rfcs.md](rfcs.
 | What waits on what                      | `after` on the item that waits, by id                     |
 | What to take up next                    | in monoflake, the three tiers below; then `mise run plan` |
 
-**Monoflake's work is pulled by its console, in three tiers.** The console is the critical path:
+**Work runs on two lines at once, by the author's word of 2026-11-28, and neither waits on the
+other.** The monoflake line is monoflake's seven repositories; the webstack line is canmi/lib,
+canmi/web and the workspace itself; canmi/rfcs is shared, each line writing its own decisions there.
+The monoflake line uses what canmi/lib publishes and asks the webstack line for a change there,
+writing what is urgent in its own repository first and moving it into the library once it settles.
+seam, apps/rdm, apps/cue and apps/still are side projects, on neither line. **Each plan item names
+its line, whether it is the author's direction or a defect an agent found, and whether it is
+parked**, `plan-lines`: `mise run plan` lists the author's direction, a defect is listed on asking,
+and a parked item stays in the plan, listed only on asking, until a page or the author takes it back.
+The author directs only through the advisor, [agents/advisor.md](agents/advisor.md).
+
+**Monoflake's work is pulled by its console, in three tiers**, inside the monoflake line. The console is the critical path:
 its pages take the longest and are made with the author watching, so the rest of monoflake works to
 keep it from waiting, and never runs ahead of what it will ask for.
 
@@ -31,7 +42,7 @@ keep it from waiting, and never runs ahead of what it will ask for.
   console settles the contracts of the next page or two ahead of the one it draws, so the
   background always holds one. Which a need is is the console session's to judge, and the
   background is the backend's, [agents/backend.md](agents/backend.md).
-- **Everything else is held, not dropped.** The rest of the plan keeps its items at a lower
+- **Everything else is held, not dropped.** The rest of monoflake's plan keeps its items at a lower
   priority and is worked only once nothing above waits: a contract first, then what the pages in
   hand still lack beneath them, then the rest. An item a contract reaches moves up with it, and how
   held work is taken up again is talked over with the author when a page first calls the backend.
