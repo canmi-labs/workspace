@@ -110,7 +110,7 @@ Written into a file, the bare word is never left to be read the same way: it is 
 ## "Java" in the author's messages is "driver"
 
 The author dictates by voice, and the input method turns "driver" into "Java". So in the author's
-messages, "Java" is read as "driver", the platform's drivers and `monoflake/driver` among them,
+messages, "Java" is read as "driver", the platform's drivers and its `driver/` among them,
 unless the sentence is plainly about the Java language. The word comes from the input method, not
 from the author, so it is read through and never asked about or corrected.
 

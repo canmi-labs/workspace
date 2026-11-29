@@ -101,7 +101,6 @@ let placedExceptions: array<(string, string, string)> = []
  * repository and file, written by the author alone.
  */
 let placedAtRunTime: array<(string, string)> = [
-  ("monoflake/driver", "scripts/install/install_parts.res"),
   ("monoflake/platform", "driver/scripts/install/install_parts.res"),
 ]
 

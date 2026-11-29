@@ -84,7 +84,6 @@ documents and the few settings that check them, no source, and a license written
 badly. Its README's line reads `CC BY-NC-SA 4.0 © 2026 [Canmi](https://canmi.net)`.
 `monoflake/platform` is MIT OR Apache-2.0 throughout, its two texts at the root as Rust's projects
 keep them, and `monoflake/cloud`, the glue and configuration that run it as the hosted platform, is
-private; platform's RFC fhg6w keeps the why. `monoflake/driver`, the drivers, is MIT OR Apache-2.0
-as platform is, RFC 7ykg6. `monoflake/machine`, the NixOS a platform host runs, and
-`monoflake/runtime`, the images of the runtimes it runs, are MIT alone, one `LICENSE` at the root of
-each.
+private; platform's RFC fhg6w keeps the why. The drivers, RFC 7ykg6, the NixOS a platform host
+runs and the images of the runtimes it runs stand in it as `driver/`, `machine/` and `runtime/`,
+under its two texts too, by the author's word of 2026-11-28.

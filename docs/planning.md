@@ -104,7 +104,7 @@ withheld by id when `CI` is set. `Repo_plan` in
 **A reader who reads the roadmap and runs the plan knows where the work stands.** The roadmap says
 where it is going; the plan lists what nothing open blocks, then each of the rest behind the chain
 it waits on. Neither carries an argument, which lives in the RFC. **The plan's last line says how
-many patches monoflake/driver's main is past its last Release**, and says so where it cannot read
+many patches the driver in monoflake/platform is past its last Release**, and says so where it cannot read
 either.
 
 **An RFC moves once, when its question is answered.** A draft is `decided` or `declined`, then

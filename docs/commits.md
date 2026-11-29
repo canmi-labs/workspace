@@ -68,7 +68,7 @@ A commit a workflow makes when it moves a lock names the packages that changed a
 versions, never a fixed line such as `flake.lock: Update` that every such commit repeats. Its type
 is `build` and its verb `update`. The subject names as many packages as fit its width, the rest
 counted as `and N more`; the body lists each as `name old -> new`, packed into its lines and counted
-the same way. `monoflake/machine`'s `.github/update/message.nix` holds the order of the cases:
+the same way. The machine's `machine/.github/update/message.nix` holds the order of the cases:
 
 - the packages a machine holds, where any changed: `build: update linux 6.18.58 and tmux 3.8a`;
 - else the versions changed below them: `build: update dependencies go 1.27.3`;
@@ -195,7 +195,7 @@ is read by the check as touching nothing where its change only raises that repos
 versions, `scripts/workspace/touched`. The steps by hand stay the way where the task cannot run.
 
 **A push that releases a version of our own code is asked of the user first**, in either mode,
-until the deferred item `release-push` is settled. monoflake/driver's and canmi-labs/works's pushes
+until the deferred item `release-push` is settled. monoflake/platform's and canmi-labs/works's pushes
 release nothing, each releasing only when dispatched, [pushing.md](agents/pushing.md).
 
 ### Leave the working copy above `main`, not on it
@@ -250,7 +250,7 @@ escape.
   there. One serving several interfaces, or none, has a minor of its own, an integer from `0.1.0`
   that a breaking change raises, the patch going back to zero, or that the lander raises by
   judgment, `mise run bump --minor <package>`. A raise of one of several interfaces raises the
-  minor as well. `monoflake/driver`'s `driver-machine` continues at `0.1.4`.
+  minor as well. The driver's `driver-machine` continues at `0.1.4`.
 - **A patch rises on a change to what the package counts**: its own files outside `docs/` and
   `tests/` directories, `*_test.*` files, Markdown and license files, and the settings of the
   linter, the formatter and the ignore files; what it declares under `[versions.counts]` in

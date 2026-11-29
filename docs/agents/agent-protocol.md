@@ -333,7 +333,7 @@ Four consequences:
   megabytes -- or used once. One or two small pulled images that the next test will want again, a
   pinned `postgres` say, may stay. **Docker Desktop stays running in the background**, the Mac's 64 GB
   being room for it: whoever needs it and finds it stopped starts it, and nobody quits it after a test.
-  monoflake/machine's `machine-local` and `machine-builder` stay up between runs as well, as the local
+  the machine's `machine-local` and `machine-builder` stay up between runs as well, as the local
   loop's start-up is the cost. If Docker is ever quit, `mise run local down` and the builder's down
   come first. Before the reply ends, `docker ps -a` lists nothing of the test's and `docker images`
   nothing it built.

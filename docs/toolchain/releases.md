@@ -3,7 +3,7 @@
 ### What one repository takes from another's releases is locked beside a manifest by `update`
 
 Where a repository takes an artifact another of the author's repositories releases, as
-`monoflake/machine` takes `monoflake/runtime`'s images, it pairs the two files a package manager
+the machine in monoflake/platform takes the runtimes' images, it pairs the two files a package manager
 does, `Cargo.toml` and `Cargo.lock`. A `manifest.toml`, written by hand, names the source repository
 and lists what is taken from it. A `manifest.lock` beside it, written by `update` alone, holds for
 each artifact its version, the release it came from, and each system's address and SHA-256, the
@@ -15,8 +15,8 @@ reads the source's published releases, takes the highest version an archive is n
 it only once that release's `manifest.json` lists it, each address the release's own download and
 each hash the manifest's. The source holds the delay already, a runtime released a day after
 upstream, so none is waited out again. A table in the manifest naming its own `source` and one list
-takes that list from that repository, as `monoflake/machine`'s `[driver]` takes `driver-machine`
-from `monoflake/driver`, and each pin it locks records its `source`. A source with any name whose
+takes that list from that repository, as the machine's `[driver]` takes `driver-machine` from the
+driver's releases, and each pin it locks records its `source`. A source with any name whose
 releases cannot be read keeps all its pins as they were, moving none of its names, while the others
 are written, and the run exits 2 naming it, which `update` keeps and warns of; it exits 1 and writes
 nothing when no source was read.

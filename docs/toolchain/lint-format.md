@@ -16,7 +16,7 @@ re-triggers the formatter. Deleting the overlap is the only stable arrangement.
 suffix the repositories share, or registers it as formatted by nothing, and `Format.linters` each
 language's linter. **A suffix only one repository uses is registered in that repository's
 `workspace.toml`, under `[format]`**, which the suffixes part reads: a repository's own model would
-not do, since monoflake/machine and monoflake/runtime have no model directory. The same table
+not do, since the machine and the runtimes have no model directory. The same table
 declares a directory of test data, which the suffixes part and the hook pass over. Each formatter is
 versioned by mise or by the package manager whose resolution it takes part in, nixfmt by the
 `flake.lock` of the repository it formats, as [versions.md](versions.md), "Nix is installed on the

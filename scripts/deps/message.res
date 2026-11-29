@@ -1,6 +1,6 @@
 /**
  * The message a scheduled update is committed with, naming what moved by version from the files it
- * changed, as monoflake/machine's message does for its flake. See docs/ci.md.
+ * changed, as the machine's message in monoflake/platform does for its flake. See docs/ci.md.
  */
 let width = 96
 let lines = 5

@@ -381,7 +381,7 @@ let main = async () => {
     }
   }
 
-  // A pin moved raises the version of what is released from it, monoflake/driver's RFC 8c0rg.
+  // A pin moved raises the version of what is released from it, the driver's RFC 8c0rg.
   if wrote.contents && Node.existsSync(Node.join([github, "release", "bump.res"])) {
     if Node.run("mise", ["run", "bump"]) != 0 {
       failed := true

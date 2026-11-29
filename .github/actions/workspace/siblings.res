@@ -28,7 +28,8 @@ let dependenciesFirst = (~direct: dict<array<string>>, repositories) => {
 
 /**
  * The caller's [boundary] depends, transitively, then the named ones, each cloned if absent and
- * moved to the pinned commit as it is met, then every package installed dependencies first.
+ * moved to the pinned commit as it is met, then every package installed dependencies first, a
+ * repository's declared parts each after its root, as a part keeps a workspace of its own.
  */
 let prepare = (~workspace, ~caller, ~beside, tools) => {
   let root = Node.join([workspace, "repos", caller])
@@ -79,12 +80,18 @@ let prepare = (~workspace, ~caller, ~beside, tools) => {
   let named = Spawn.words(Some(beside))->Array.filter(one => one != caller)
   named->Array.forEach(ensure)
   let all = Array.concat(boundary, named)
+  let installed = (status, directory) =>
+    status == 0 && Node.existsSync(Node.join([directory, "package.json"]))
+      ? tools.run(~cwd=Some(directory), "pnpm", ["install", "--frozen-lockfile"])
+      : status
+  let parts = repository =>
+    Project.read(where(repository))->Result.mapOr([], declared => declared.layout.parts)
   dependenciesFirst(~direct, all)
   ->Array.filter(one => all->Array.includes(one))
   ->Array.reduce(status.contents, (status, repository) =>
-    status == 0 && Node.existsSync(Node.join([where(repository), "package.json"]))
-      ? tools.run(~cwd=Some(where(repository)), "pnpm", ["install", "--frozen-lockfile"])
-      : status
+    parts(repository)->Array.reduce(installed(status, where(repository)), (status, part) =>
+      installed(status, Node.join([where(repository), part]))
+    )
   )
 }
 

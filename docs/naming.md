@@ -248,7 +248,7 @@ commits, which is exactly the information the filename does not need.
 monoflake/platform's RFC b8f35 draws one**: 8 lowercase hex digits, bare, drawn at random at or
 above `01000000` and checked against the account's names, the platforms themselves no exception. It
 holds for a platform's control, its database and its buckets, for the bucket its CI uploads to, and
-for a binding's tunnel, named by the binding's own id; it is what monoflake/driver's RFC nrs5v
+for a binding's tunnel, named by the binding's own id; it is what the driver's RFC nrs5v
 already holds driver(cloudflare) to, so a name that is not in the id form marks a resource nobody
 made by rule. A name says nothing of what it holds: what each id is, is written in the repository
 that made it, as monoflake/cloud's `controls.toml` and `systems.toml`.

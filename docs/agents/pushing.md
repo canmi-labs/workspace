@@ -36,7 +36,7 @@ session with no role pushes once the check passes and the form layer holds nothi
 [commits.md](../commits.md), "When a change is done, and when it is pushed". **A public repository
 also passes the scan for leaks** below; a private one is not scanned.
 
-**monoflake/driver's push releases nothing**: `release.yml` runs by `workflow_dispatch` alone, at the
+**monoflake/platform's push releases no driver**: `driver-release.yml` runs by `workflow_dispatch` alone, at the
 version in source. An agent dispatches it at one moment, when the author says to move what C has
 tested onto A and B: that order is the permission, and the Release is one step of that roll, a
 candidate rehearsed, its Release dispatched, then rings and the rest C, B, A. No Release otherwise, and
@@ -49,9 +49,9 @@ lib's `spec/repository.md`, "Versions and publishing".
 
 **Any other push that releases a version of our own code** is asked of the user first, in either mode,
 the deferred item `release-push`, [commits.md](../commits.md), "When a change is done, and when it is
-pushed". As things stand, monoflake/platform's, cloud's and driver's pushes run their verify, an
+pushed". As things stand, monoflake/platform's and cloud's pushes run their verify, an
 after-the-fact check; every repository's update runs on a daily schedule and by hand, never on a push,
-and monoflake/runtime's publish on a push and on a weekly one, and both handle their own edge cases;
+and monoflake/platform's runtime-publish weekly and by hand, and both handle their own edge cases;
 and what runtime publishes is an upstream image
 repackaged, which [lessons.md](../lessons.md) lets be pushed as it is.
 

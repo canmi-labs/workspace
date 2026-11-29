@@ -38,6 +38,25 @@ describe("cloning what the stages read beside the caller", () => {
     ])
   })
 
+  test("installs a sibling's declared parts after its root, each holding a workspace", () => {
+    tree(
+      root.contents,
+      [
+        ("repos/owner/one/workspace.toml", "[layout]\nparts = [\"driver\", \"empty\"]\n"),
+        ("repos/owner/one/driver/package.json", "{}"),
+      ],
+    )
+    let (_, calls) = exercise(~root=root.contents)
+    expect(calls->Array.filter(call => call->String.includes("pnpm")))->toEqual([
+      "one> pnpm install --frozen-lockfile",
+      "driver> pnpm install --frozen-lockfile",
+    ])
+    Node.rmSync(
+      Node.join([root.contents, "repos/owner/one/workspace.toml"]),
+      {recursive: false, force: true},
+    )
+  })
+
   test("an unpinned caller never moves a sibling", () => {
     let (_, calls) = exercise(~root=root.contents, ~ref="abc")
     expect(calls->Array.some(call => call->String.includes("checkout")))->toBe(false)

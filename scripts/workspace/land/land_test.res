@@ -1,7 +1,7 @@
 open Testing
 
 let asked: Land.asked = {
-  repository: "monoflake/driver",
+  repository: "monoflake/platform",
   subject: "test: nothing",
   trailers: [],
   paths: [],
@@ -13,7 +13,7 @@ describe("landing a working copy", () => {
   test("parses a full line", () => {
     expect(
       Land.parse([
-        "monoflake/driver",
+        "monoflake/platform",
         "-m",
         "test: nothing",
         "--trailer",
@@ -68,7 +68,7 @@ describe("landing a working copy", () => {
   })
   test("accepts a clean message with a coauthor trailer", () => {
     let trailer = "Co-Authored-By: Codex GPT-6 <codex@openai.com>"
-    expect(Land.parse(["monoflake/driver", "-m", asked.subject, "--trailer", trailer]))->toEqual(
+    expect(Land.parse(["monoflake/platform", "-m", asked.subject, "--trailer", trailer]))->toEqual(
       Ok({...asked, trailers: [trailer]}),
     )
   })
@@ -80,7 +80,7 @@ describe("landing a working copy", () => {
     expect(problems->Array.length > 1)->toBe(true)
     expect(
       switch Land.parse([
-        "monoflake/driver",
+        "monoflake/platform",
         "-m",
         subject,
         "--trailer",
@@ -97,7 +97,7 @@ describe("landing a working copy", () => {
   })
   test("takes every path before the next flag", () => {
     expect(
-      Land.parse(["monoflake/driver", "-m", "test: nothing", "--paths", "a", "b", "--dry-run"]),
+      Land.parse(["monoflake/platform", "-m", "test: nothing", "--paths", "a", "b", "--dry-run"]),
     )->toEqual(Ok({...asked, paths: ["a", "b"], dry: true}))
   })
   test("keeps two trailers in the commit message", () => {
@@ -105,11 +105,11 @@ describe("landing a working copy", () => {
       "jj",
       [
         "-R",
-        "repos/monoflake/driver",
+        "repos/monoflake/platform",
         "commit",
         "-m",
         "test: nothing\n\nA: b\nC: d",
-        "repos/monoflake/driver/x",
+        "repos/monoflake/platform/x",
       ],
     ))
   })

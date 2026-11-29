@@ -38,9 +38,9 @@ on; mise cannot carry it. What Nix itself runs -- nixfmt, statix, deadnix -- com
 a project's `flake.lock` pins, `nix run --inputs-from`, so that lock is their one manifest, as
 `mise.toml` is every other tool's. A task reaches Nix at `/nix/var/nix/profiles/default/bin`, which
 a project's `[env]` adds to its path. **The Nix that acts for the fleet is the OS channel's, taken
-from the lock**, on CI and on this Mac, and the Mac's daemon changes only by `mise run
-//repos/monoflake/machine:channel mac`, never by `nix upgrade-nix` or Determinate Nix:
-monoflake/machine's docs/releases.md.
+from the lock**, on CI and on this Mac, and the Mac's daemon changes only by `mise -C
+repos/monoflake/platform/machine run channel mac`, never by `nix upgrade-nix` or Determinate Nix:
+monoflake/platform's machine/docs/releases.md.
 
 **The Mac's Nix store collects its own garbage, and the disk is watched**, so an agent runs `nix
 store gc` only when asked. `/etc/nix/nix.custom.conf` sets `min-free` and `max-free`, so a build
