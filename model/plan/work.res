@@ -125,14 +125,17 @@ let items: array<item> = [
   },
   {
     id: "rfcs-platform-areas",
-    says: "canmi/rfcs's areas about the old platform, deploy, gateway, nodes, services, data, console and the rest not about the site, read one by one, each RFC moved into the monoflake repository it concerns or left; open-core and opened-after-a-self-audit, left in canmi/rfcs for their blockers q28g5, nzscl and 8vy7x, follow them into the workspace once those are sorted",
+    says: "canmi/rfcs's areas about the old platform, deploy, gateway, nodes, services, data, console and the rest not about the site, read one by one by workspace-d5: o7eir moved into monoflake/cloud and rpkku into monoflake/platform, the other 125 left as history, every one predating the platform's restart of 2026-10-15; v7g2p stays too, works' spec/response the rule in force for the envelope, and open-core and opened-after-a-self-audit stay, settled by docs/repos.md, \"Who sees a repository\"",
     repos: ["canmi/rfcs", "monoflake/platform", "monoflake/cloud"],
     after: [],
-    holds: Owes("every RFC of those areas moved or left, and which said"),
+    holds: Observed({
+      at: "2026-11-29",
+      what: "o7eir and rpkku moved and deleted from canmi/rfcs in one round, all three pushed, the sort sent to workspace-28 and accepted",
+    }),
   },
   {
     id: "rfcs-site-areas",
-    says: "canmi/rfcs's site areas, site, cms, css, content, space, rendering, video and design, move into the site once canmi21/web is unfrozen as canmi.net; over-the-line-limit, left in canmi/rfcs for its blockers vfusa and qsizp, follows them into the workspace once those are sorted",
+    says: "canmi/rfcs's site areas, site, cms, css, content, space, rendering, video and design, move into the site once canmi21/web is unfrozen as canmi.net; over-the-line-limit, left in canmi/rfcs for its blockers vfusa and qsizp, follows them into the workspace once those are sorted, and with it canmi/rfcs holds only history",
     repos: ["canmi/rfcs", "canmi/web"],
     after: [],
     holds: Owes("the site unfrozen, and the areas moved into it"),
