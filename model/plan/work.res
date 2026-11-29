@@ -98,11 +98,20 @@ let items: array<item> = [
     holds: Committed({repo: "canmi-labs/works", commit: "e553120d"}),
   },
   {
-    id: "plan-board",
-    says: "a small tool of the author's, its name to come: a Cloudflare Worker with D1 built on webstack, SvelteKit with lib's design, kit and ui, showing the plan by line, which integrators are open and what each does, and each repository's latest CI run, with a remote MCP on the same Worker by Cloudflare's Agents SDK so the advisor and integrators read and write it, and a GitHub App for repository and CI reads; no Linux server in its first version",
-    repos: ["canmi-labs/workshop"],
+    id: "lookout-local",
+    says: "Lookout's first slice, run on this machine under wrangler dev with nothing deployed: the Worker's Durable Object, its page, its MCP of six tools and the routing of /bridge, /live and /mcp ahead of SvelteKit in canmi-labs/workshop, and the workspace's `lookout bridge` streaming the plan, the seats, the jobs and the watchdog's events to it",
+    repos: ["canmi-labs/workshop", "workspace"],
     after: ["lib-revived"],
-    holds: Owes("the tool, its repository and its name"),
+    holds: Committed({repo: "workspace", commit: "724517b6"}),
+  },
+  {
+    id: "plan-board",
+    says: "Lookout, a small tool of the author's at canmi-labs/workshop apps/lookout: a Cloudflare Worker whose Durable Object keeps the board in its own SQLite and fans it out over hibernating WebSockets, D1 only where something needs it, SvelteKit with lib's design, kit and web, showing the plan by line, which integrators are open and what each does, and each repository's latest CI run from a GitHub App's webhook; a remote MCP on the same Worker by Cloudflare's Agents SDK so the advisor and integrators read and write it; the Mac's bridge connected while work goes on, the page saying since when it is offline; no Linux server in its first version",
+    repos: ["canmi-labs/workshop"],
+    after: ["lib-revived", "lookout-local"],
+    holds: Owes(
+      "deployed behind Access, CI from the GitHub App, the watchdog starting the bridge, and the page in lib's mono design",
+    ),
   },
   {
     id: "rfcs-workspace-part",
