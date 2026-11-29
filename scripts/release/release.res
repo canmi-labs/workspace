@@ -24,6 +24,10 @@ let placed = (~exists, here) => {
 
 let (root, part) = placed(~exists=Node.existsSync, Node.cwd())
 
+/** Where a relative asset path is read from, the part's own directory where one releases apart. */
+let based = (~root, part, path) =>
+  Node.isAbsolute(path) ? path : Node.join([root, ...part->Option.mapOr([], part => [part]), path])
+
 /** What the tags of this run's releases begin with, the part and a hyphen, nothing for a whole. */
 let prefix = part->Option.mapOr("", part => `${part}-`)
 
@@ -141,7 +145,7 @@ let measured = artifact =>
   ->Manifest.list("assets")
   ->Array.map(asset => {
     let path = asset->Manifest.text("path")->Option.getOr("")
-    let at = Node.isAbsolute(path) ? path : Node.join([root, path])
+    let at = based(~root, part, path)
     let (size, sha256) = if Node.existsSync(at) {
       (
         Net.statSync(at).size,

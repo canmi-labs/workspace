@@ -571,6 +571,12 @@ describe("a directory releasing apart", () => {
     ))
   })
 
+  test("a part reads its assets from its own directory, a whole from the root", () => {
+    expect(Release.based(~root="/r", Some("runtime"), "dist/a.tar"))->toBe("/r/runtime/dist/a.tar")
+    expect(Release.based(~root="/r", None, "dist/a.tar"))->toBe("/r/dist/a.tar")
+    expect(Release.based(~root="/r", Some("runtime"), "/elsewhere/a.tar"))->toBe("/elsewhere/a.tar")
+  })
+
   test("a part reads only the releases its tags begin with", () => {
     let tagged = tag => JSON.parseOrThrow(`{"tag_name": "${tag}"}`)
     let all = [tagged("driver-2026.11.29"), tagged("runtime-2026.11.29"), tagged("2026.11.02")]
