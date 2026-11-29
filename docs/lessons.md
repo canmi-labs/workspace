@@ -41,6 +41,9 @@ For private notes and work in progress, see [agent-protocol.md](agents/agent-pro
 
 ## Other sessions and formatters
 
+- **A commit id handed to another session is read back from jj or the API and pasted**, never typed
+  or completed from memory: on 2026-11-28 a full SHA written by hand, its first twelve characters
+  real, looked right, and only the receiving session's read-back from GitHub caught it.
 - **A notification of a job's end is not its end; the ledger is.** On 2026-11-03 a Monitor
   notice said "ended: status 0, 29.4 s" for job 20261103-053145-c4a7 while the ledger held only its
   start; the watcher's own later line, "status 1, 28.3 s", matched the ledger. The cause, outside the
