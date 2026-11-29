@@ -2,7 +2,7 @@
 
 # Rules
 
-8 rules, 1 pending a check.
+9 rules, 2 pending a check.
 
 ## Code
 
@@ -54,6 +54,13 @@ A FIXME or TODO says what it waits for.
 
 - doc: [docs/code.md](../../docs/code.md)
 - held by: pending, owed: telling a marker that names what it waits on from one that does not
+
+### worker-bundled
+
+A repository deploying a Worker runs `wrangler deploy --dry-run` for each in its verify.
+
+- doc: [docs/repos.md](../../docs/repos.md)
+- held by: pending, owed: reading each repository's wrangler configuration against its verify task
 
 ### generated-marked
 

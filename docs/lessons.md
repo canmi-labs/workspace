@@ -81,6 +81,9 @@ For private notes and work in progress, see [agent-protocol.md](agents/agent-pro
 
 ## Shell
 
+- **A manifest is edited only after the install running in the background has returned.** On
+  2026-11-29 a `package.json` edit made in monoflake/console while a background `pnpm add` still ran
+  was overwritten when the install finished and wrote the manifest it had read before the edit.
 - **A hook that cannot run fails a pre-tool call closed.** Use the main checkout's built hooks from
   a lane, and exit 2 for a pre-tool call when no build is available.
 - **A wait on a oneshot reads its ActiveState, never `systemctl is-active`.** Read `systemctl show

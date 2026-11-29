@@ -63,6 +63,12 @@ let rules: array<Rule.t> = [
     held: Pending("telling a marker that names what it waits on from one that does not"),
   },
   {
+    name: "worker-bundled",
+    says: "A repository deploying a Worker runs `wrangler deploy --dry-run` for each in its verify",
+    doc: "docs/repos.md",
+    held: Pending("reading each repository's wrangler configuration against its verify task"),
+  },
+  {
     name: "generated-marked",
     says: "Generated code opens with @generated and is marked linguist-generated",
     doc: "docs/repos.md",

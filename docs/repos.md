@@ -429,6 +429,10 @@ every one keeps:
   read from the `workspace:` dependencies. Any of them runs the three whole-program gates -- the
   type check, the linter, the test suite -- and a package with gates of its own runs them only when
   it is reached: an app's checks when the app or anything under it moved.
+- **A Worker's verify reaches `wrangler deploy --dry-run`**, every Worker the repository deploys,
+  its second builds among them, as a bundling failure passes `vite build` and is found only by the
+  deploy: on 2026-11-29 monoflake/console's mail cron could not resolve `$app/env` from a library and
+  Workers Builds failed while every gate passed.
 - **A change to the gates reaches every gate.** `mise.toml` and `.mise/tasks/` are how everything
   is checked, so a change there is checked against everything.
 
