@@ -176,6 +176,16 @@ let items: array<item> = [
     }),
   },
   {
+    id: "scan-member-access",
+    defect: true,
+    says: "The push's scan for private identifiers reads a member access as the bare identifier, so a property read off `Math`, the sine function, refuses canmi-labs/works' push as the bare word, as kit's theme/sun.ts on lib's first push and web's motion on 2026-11-28, each passed by SKIP=scan",
+    repos: ["workspace"],
+    after: [],
+    holds: Owes(
+      "the scan passing over an identifier that follows a dot, with a test, a bare one still refused",
+    ),
+  },
+  {
     id: "dep-add-git",
     defect: true,
     says: "`mise run dep add` has no git form, so a dependency on our packages by commit, `github:canmi-labs/works#<commit>&path:pkgs/<name>`, is added with plain `pnpm add`, as monoflake/console's switch to works was on 2026-11-28",
