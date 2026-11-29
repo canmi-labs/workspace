@@ -114,6 +114,18 @@ describe("what a push sends", () => {
     expect(Scan.holds("xmachine.example machine.example", "machine.example"))->toBe(true)
   })
 
+  test("a word read as a member passes, and the same word bare or in a host is still a hit", () => {
+    expect(Scan.holds("0.032077 * Math.kestrel(year) -", "kestrel"))->toBe(false)
+    expect(Scan.holds("value?.kestrel ?? list[0].kestrel", "kestrel"))->toBe(false)
+    expect(Scan.holds("ssh kestrel", "kestrel"))->toBe(true)
+    expect(Scan.holds("const kestrel = 1", "kestrel"))->toBe(true)
+    expect(Scan.holds("{ kestrel: true }", "kestrel"))->toBe(true)
+    expect(Scan.holds("reach node.kestrel.example", "kestrel"))->toBe(true)
+    expect(Scan.holds("reach a.kestrel-b.example", "kestrel"))->toBe(true)
+    expect(Scan.holds("at .kestrel", "kestrel"))->toBe(true)
+    expect(Scan.holds("reach sub.machine.example", "machine.example"))->toBe(true)
+  })
+
   test("an identifier is matched in any case", () => {
     expect(Scan.holds("Machine.Example starts it", "machine.example"))->toBe(true)
     expect(Scan.holds("MACHINE.EXAMPLE", "machine.example"))->toBe(true)

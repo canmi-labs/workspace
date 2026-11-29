@@ -59,15 +59,22 @@ let listed = text => {
   )
 }
 
-/** An identifier as a pattern in any case, no letter, digit or underscore on either side. */
-let pattern = identifier =>
-  RegExp.fromString(
-    `(?<![A-Za-z0-9_])${identifier->String.replaceRegExp(
-        /[.*+?^${}()|[\]\\]/g,
-        "\\$&",
-      )}(?![A-Za-z0-9_])`,
-    ~flags="i",
-  )
+/** An identifier that is one word, which code may read as a member, as a sine read off `Math`. */
+let word = /^[A-Za-z_][A-Za-z0-9_]*$/
+
+/**
+ * An identifier as a pattern in any case, no letter, digit or underscore on either side. A word
+ * read as a member, a dot after a name or a bracket, is code and passes, unless a dot or a hyphen
+ * follows it as in a host's name.
+ */
+let pattern = identifier => {
+  let escaped = identifier->String.replaceRegExp(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  let source =
+    word->RegExp.test(identifier)
+      ? `(?<![A-Za-z0-9_])(?:(?<![A-Za-z0-9_$)\\]?]\\.)${escaped}(?![A-Za-z0-9_])|${escaped}(?=[.-]))`
+      : `(?<![A-Za-z0-9_])${escaped}(?![A-Za-z0-9_])`
+  RegExp.fromString(source, ~flags="i")
+}
 
 /** An exception as a pattern in any case, a whole word as an identifier is, matched everywhere. */
 let exception_ = source =>

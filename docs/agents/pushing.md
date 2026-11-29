@@ -99,12 +99,14 @@ a selfhosted machine's account is named for are exempt and in no list.
 
 **Push scans a public repository twice**. **The lines and the commit messages it sends are refused
 on a hit**, each outgoing commit's own lines and message read apart, so one a later commit undoes
-still counts, and each identifier matched as a whole word in any case. **Every file it tracks is
-scanned too, and a hit there is reported, never refused**: what is already on the remote cannot be
-held back by refusing, so the integrator reads each hit and fixes a real leak on the spot. A hit in
-what it sends, a line or a commit message, that is no leak, as a field git names alike, passes by
-the escape named on the command, `SKIP=scan mise run push ...`, as `SKIP=verify` names a commit's,
-and each use is a record of friction naming the word and why it was none.
+still counts, and each identifier matched as a whole word in any case. **A one-word identifier read
+as a member passes**, after a dot that follows a name or a bracket, as a sine read off `Math`, since
+that is code; with a dot or a hyphen after it, as in a host's name, it is still a hit. **Every file
+it tracks is scanned too, and a hit there is reported, never refused**: what is already on the
+remote cannot be held back by refusing, so the integrator reads each hit and fixes a real leak on
+the spot. A hit in what it sends, a line or a commit message, that is no leak, as a field git names
+alike, passes by the escape named on the command, `SKIP=scan mise run push ...`, as `SKIP=verify`
+names a commit's, and each use is a record of friction naming the word and why it was none.
 
 **An entry of the list may carry its own exceptions**: on its line after it, each after a tab, a
 regular expression matched in any case and as a whole word, as the identifier is. A hit inside a

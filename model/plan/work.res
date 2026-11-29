@@ -190,9 +190,10 @@ let items: array<item> = [
     says: "The push's scan for private identifiers reads a member access as the bare identifier, so a property read off `Math`, the sine function, refuses canmi-labs/works' push as the bare word, as kit's theme/sun.ts on lib's first push and web's motion on 2026-11-28, each passed by SKIP=scan",
     repos: ["workspace"],
     after: [],
-    holds: Owes(
-      "the scan passing over an identifier that follows a dot, with a test, a bare one still refused",
-    ),
+    holds: Observed({
+      at: "2026-11-29",
+      what: "the scan passes a one-word identifier read as a member, Math.kestrel standing in its tests for the sine read off Math, and still refuses one bare, as a key or inside a host",
+    }),
   },
   {
     id: "dep-add-git",
