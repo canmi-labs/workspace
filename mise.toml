@@ -124,6 +124,12 @@ run = "test -f scripts/workspace/runs/watch.res.mjs || mise run build; node scri
 description = "Start a long command in the ledger, or read it: `job start|run [--by <who>] [--limit <seconds>] [--quiet] -- <command> | task start <what> | task end <id> | read <id> | stop <id> [--by <who>] | list | table [--since <date>] | events | register <role> <name> [--thread <name>] [--transcript <file>] | unregister <name> | watchdog | install [--dry-run]`"
 run = "test -f scripts/workspace/runs/job.res.mjs || mise run build; node scripts/workspace/runs/job.res.mjs"
 
+# Lookout's bridge, streaming the plan and the run ledger to its board while work goes on.
+[tasks.lookout]
+description = "Stream the plan, the seats, the jobs and the watchdog's events to Lookout: `lookout bridge [--to <url>] [--token-file <file>] [--idle <minutes>] [--dry-run]`"
+depends = ["build"]
+run = "node scripts/workspace/lookout/bridge.res.mjs"
+
 # Who holds the advisor's seat, docs/agents/advisor.md.
 [tasks.advisor]
 description = "Who holds the advisor's seat: `advisor case | where | claim <name> [--author-said] | handing <name> | pass <name> <pid> | order-from <name>`"
