@@ -142,6 +142,14 @@ let items: array<item> = [
     waits: Author,
   },
   {
+    id: "platform-codes-three-forms",
+    says: "the platform's services meet the envelope's three forms of code, invalid_*, no_such_* and *_unavailable, their forbidden_*, rate_limited and job_running folded into them, when they next take the envelope, as @canmi/response's TypeScript side answers only those since 2026-11-29 while the crate's catalog, codes.json, keeps the rest for now",
+    repos: ["monoflake/platform", "canmi-labs/works"],
+    after: [],
+    holds: Owes("codes.json holding the three forms alone, and the services answering them"),
+    parked: true,
+  },
+  {
     id: "site-takes-ui",
     says: "canmi.net takes the article thumbnail primitives and the svg-canvas CSS from @canmi/ui at the version it pins into its own repository once canmi/web is unfrozen, as works deleted @canmi/ui on 2026-11-29, the site alone using them, by the author's rule that what one project uses lives with it",
     repos: ["canmi/web"],
