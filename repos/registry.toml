@@ -4,6 +4,7 @@
 "canmi/web" = "canmi21:web"
 "canmi-labs/works" = "canmi-labs:works"
 "canmi-labs/workshop" = "canmi-labs:workshop"
+"canmi-labs/lime" = "canmi-labs:lime"
 "canmi/rfcs" = "canmi21:rfcs"
 seam = "canmi21:seam"
 "monoflake/platform" = "monoflake:platform"

@@ -8,6 +8,7 @@ config_roots = [
 	"repos/canmi/web*",
 	"repos/canmi-labs/works*",
 	"repos/canmi-labs/workshop*",
+	"repos/canmi-labs/lime*",
 	"repos/canmi/rfcs*",
 	"repos/seam*",
 	"repos/monoflake/platform*",

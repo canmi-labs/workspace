@@ -235,6 +235,9 @@ depends on no other project in it, only on works, by git**, as
 when it goes public, needs a release or CI of its own, or gains a contributor**, and leaves with its
 history by `git filter-repo`.
 
+**canmi-labs/lime is the one exception, a private repository of its own from its first commit**, by the
+author's word on 2026-11-29: the orchestration layer the other projects are to be built through.
+
 ## `repos/registry.toml` lists them; `mise.toml` says it again
 
 `repos/registry.toml` maps a local directory to a remote:
