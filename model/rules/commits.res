@@ -34,11 +34,6 @@ let unrolled = [
   ),
   (
     "canmi-labs/works",
-    "@canmi/ui",
-    "dated: its version is set from the date by the release dispatched on demand, and the source keeps 0.0.0",
-  ),
-  (
-    "canmi-labs/works",
     "@canmi/web",
     "dated: its version is set from the date by the release dispatched on demand, and the source keeps 0.0.0",
   ),

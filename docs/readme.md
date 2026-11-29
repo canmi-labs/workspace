@@ -54,8 +54,8 @@ MIT License © 2026 [Canmi](https://canmi.net)
   each; a table of its Cargo features or options; `## License`.
 - **One built for the author's own projects** says what it is in a line or two, and ends with its
   license.
-- **The title is made from the name, by what it means**, in Title Case: `Me` for `@canmi/me`, `UI`
-  for `@canmi/ui`, `Axum Governor` for `axum-governor`. Not a mechanical conversion.
+- **The title is made from the name, by what it means**, in Title Case: `Me` for `@canmi/me`,
+  `Axum Governor` for `axum-governor`. Not a mechanical conversion.
 - **Every fact in it is checked against the code** -- an API's name, a dependency, a feature -- and
   nothing in it tells a history that is not so: a new major is the same thing's next version, not
   something unrelated under its name.

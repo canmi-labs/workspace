@@ -139,6 +139,14 @@ let items: array<item> = [
     waits: Author,
   },
   {
+    id: "site-takes-ui",
+    says: "canmi.net takes the article thumbnail primitives and the svg-canvas CSS from @canmi/ui at the version it pins into its own repository once canmi/web is unfrozen, as works deleted @canmi/ui on 2026-11-29, the site alone using them, by the author's rule that what one project uses lives with it",
+    repos: ["canmi/web"],
+    after: [],
+    holds: Owes("the site unfrozen, reading neither piece from @canmi/ui"),
+    waits: Author,
+  },
+  {
     id: "rfcs-archived",
     line: Base,
     says: "canmi21/rfcs archived once every area is moved or left, and its path taken out of the registry and of Planning.bothLines",

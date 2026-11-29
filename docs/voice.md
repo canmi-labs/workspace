@@ -101,7 +101,7 @@ when the sentence leads somewhere different under the two.
 
 **"Shared lib", "shared library" and "lib" mean the library as a whole**: the author's own code that
 depends on nothing else of theirs, kept in one repository, `works`, and published as `@canmi/me`,
-`@canmi/kit`, `@canmi/ui`, `@canmi/web` and `@canmi/response`, and as the crates `canmi`, `response`
+`@canmi/kit`, `@canmi/design`, `@canmi/web` and `@canmi/response`, and as the crates `canmi`, `response`
 and the rest.
 
 Written into a file, the bare word is never left to be read the same way: it is "SvelteKit", or
