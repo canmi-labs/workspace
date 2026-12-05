@@ -160,6 +160,9 @@ situations, told apart by what the user is doing rather than by how much has cha
   they are adjusting how something looks or behaves and have not said it is right, every attempt is
   not a commit: a dozen commits of a dozen tries record nothing anybody will look for. When they
   move on to the next request, the one before is settled -- commit it then, and it may be pushed.
+  **A line changed is never a commit of its own, and a long run is never left uncommitted**: the
+  agent gathers a round of related changes into one and judges the moment itself, never asking, by
+  the author's word on 2026-12-05.
   **This holds where a push deploys too**, as the console's does: the change being shaped waits
   unpushed, the user's turning to the next thing is their approval of it, and the agent judges the
   moment itself and never asks when to push. **It holds for an integrator too**, whenever the user
