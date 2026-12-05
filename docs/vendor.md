@@ -20,7 +20,10 @@ prerelease included where that is the newest, as nothing it changes but a look c
 canmi-labs/marks, by the author's word on 2026-12-05, and not vendored into the app again: one copy
 of each, recorded once, and no app's history carrying it. The package keeps its files under
 `vendor/` with one `vendor/VENDOR.md`, as below, and an app takes `@canmi/marks/<entry>/<file>` by
-git commit as it takes works. monoflake/console keeps its own copy until it moves there.
+git commit as it takes works. **Each mark is calibrated once, in the package**, `@canmi/marks/optics`,
+its ink set on @canmi/design's 24-unit icon grid with its optical offset and scale, so a mark at
+scale 1 stands as large as an icon beside it and an app draws it through that table untouched.
+monoflake/console keeps its own copy until it moves there.
 
 ## Where it sits
 
