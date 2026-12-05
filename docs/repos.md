@@ -235,12 +235,12 @@ depends on no other project in it, only on works, by git**, as
 when it goes public, needs a release or CI of its own, or gains a contributor**, and leaves with its
 history by `git filter-repo`.
 
-**canmi-labs/lime, canmi-labs/identity and canmi-labs/marks are the exceptions, each a private
+**canmi-labs/lime, canmi-labs/identity and canmi-labs/assets are the exceptions, each a private
 repository of its own from its first commit**, by the author's word: lime on 2026-11-29, the
 orchestration layer the other projects are to be built through; identity on 2026-12-03, the one
-account every app signs in by; and marks on 2026-12-05, the brands' own marks a new app draws,
-packaged as `@canmi/marks` so no app's history carries them, kept private as their owners permit
-showing them and not passing them on.
+account every app signs in by; and assets on 2026-12-05, first named marks, what an app takes that
+is no code, brands' marks, fonts and fixed data, packaged as `@canmi/assets` so no app's history
+carries them, kept private as their owners permit showing them and not passing them on.
 
 ## `repos/registry.toml` lists them; `mise.toml` says it again
 

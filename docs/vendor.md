@@ -14,16 +14,18 @@ a list kept in a repository with no release, and of a package unfit to install f
 record states. A package of drawings alone, as an icon set, follows its newest channel, a
 prerelease included where that is the newest, as nothing it changes but a look can break.
 
-## A brand's mark comes from `@canmi/marks`
+## What is no code comes from `@canmi/assets`
 
-**A brand's own mark or app icon that a new app draws is taken from `@canmi/marks`**, the private
-canmi-labs/marks, by the author's word on 2026-12-05, and not vendored into the app again: one copy
-of each, recorded once, and no app's history carrying it. The package keeps its files under
-`vendor/` with one `vendor/VENDOR.md`, as below, and an app takes `@canmi/marks/<entry>/<file>` by
-git commit as it takes works. **Each mark is calibrated once, in the package**, `@canmi/marks/optics`,
-its ink set on @canmi/design's 24-unit icon grid with its optical offset and scale, so a mark at
-scale 1 stands as large as an icon beside it and an app draws it through that table untouched.
-monoflake/console keeps its own copy until it moves there.
+**A brand's own mark or app icon, a font, or fixed data a new app takes comes from
+`@canmi/assets`**, the private canmi-labs/assets, by the author's word on 2026-12-05, and is not
+vendored into the app again: one copy of each, recorded once, and no app's history carrying it. The
+package keeps what it takes from others under `vendor/` with one `vendor/VENDOR.md`, as below, and
+an app takes `@canmi/assets/<entry>/<file>` by git commit as it takes works. **Each mark is
+calibrated once, in the package**, `@canmi/assets/optics`, its ink set on @canmi/design's 24-unit
+icon grid with its optical offset and scale, so a mark at scale 1 stands as large as an icon beside
+it and an app draws it through that table untouched. **A font is updated by hand**, a task of the
+package's own run when wanted, its files committed there, and no build fetches one. monoflake/console
+keeps its own copies until it moves there.
 
 ## Where it sits
 

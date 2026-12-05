@@ -6,7 +6,7 @@
 "canmi-labs/workshop" = "canmi-labs:workshop"
 "canmi-labs/lime" = "canmi-labs:lime"
 "canmi-labs/identity" = "canmi-labs:identity"
-"canmi-labs/marks" = "canmi-labs:marks"
+"canmi-labs/assets" = "canmi-labs:assets"
 "canmi/rfcs" = "canmi21:rfcs"
 seam = "canmi21:seam"
 "monoflake/platform" = "monoflake:platform"
