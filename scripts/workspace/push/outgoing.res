@@ -22,8 +22,9 @@ let ahead = repo => {
 }
 
 /**
- * Each public repository with commits to push scanned by `Scan.judged`, a hit sent refusing every
- * push. See docs/agents/pushing.md, "A push carries nothing private".
+ * Each repository with commits to push scanned by `Scan.judged`, every one but a private one that
+ * opts out, a hit sent refusing every push. See docs/agents/pushing.md, "A push carries nothing
+ * private".
  */
 let scanned = (pending: array<(string, option<array<string>>)>, ~dry) => {
   let nothing = dry ? "a push would push nothing" : "push pushes nothing"
@@ -31,26 +32,26 @@ let scanned = (pending: array<(string, option<array<string>>)>, ~dry) => {
     switch commits {
     | None | Some([]) => None
     | Some(_) =>
-      switch Project.visibilityAt(repo) {
-      | Ok(visibility) => Some((repo, visibility == Project.public))
+      switch Project.scannedAt(repo) {
+      | Ok(scanned) => Some((repo, scanned))
       | Error(why) => Registry.fail(`${why}, so ${nothing}`)
       }
     }
   )
-  if outgoing->Array.some(((_, public)) => public) {
+  if outgoing->Array.some(((_, scanned)) => scanned) {
     let identifiers = switch Scan.identifiers() {
     | Some(identifiers) => identifiers
     | None =>
       Registry.fail(
         `no list of private identifiers that reads whole at ${Toolchain.privateIdentifiers}, ` ++
         `each exception a pattern, which a ` ++
-        `public repository's push is scanned against, so ${nothing}`,
+        `push is scanned against, so ${nothing}`,
       )
     }
     let skip = Node.env->Dict.get(Commits.skip)
-    let refused = outgoing->Array.flatMap(((repo, public)) => {
+    let refused = outgoing->Array.flatMap(((repo, scanned)) => {
       let place = Registry.label(repo)
-      switch Scan.judged(~public, ~skip, () => Scan.repository(repo, identifiers)) {
+      switch Scan.judged(~scanned, ~skip, () => Scan.repository(repo, identifiers)) {
       | Error(why) => Registry.fail(`${place} cannot be scanned, ${why}, so ${nothing}`)
       | Ok({refused, passed, warned}) =>
         warned->Array.forEach(hit =>

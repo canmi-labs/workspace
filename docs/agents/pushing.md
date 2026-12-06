@@ -79,7 +79,10 @@ Three layers.
 - **Before a push, the diff about to go out is scanned** by machine for the private identifiers, for
   the shapes of credentials and strings of high entropy, and for any address or domain written out
   that the allowed list does not hold. A vendor's adapter module is a place a vendor's name may
-  stand.
+  stand. **Every repository's push is scanned, a private one's as well**, by the author's word on
+  2026-12-07, after a person's address reached a private repository's history unseen; **a private
+  repository opts out alone, by `scan = false` under `[push]` in its workspace.toml**, and a public
+  one cannot.
 - **A reviewer of a public repository's wave reads its diff for leaks too**,
   [reviewer.md](seats/reviewer.md).
 

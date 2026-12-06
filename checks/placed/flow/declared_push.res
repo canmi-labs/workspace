@@ -50,6 +50,7 @@ let problems = (~push: Project.push, ~workflows: array<(string, bool)>): array<s
 let bare: Project.push = {
   visibility: Project.public,
   stated: true,
+  scan: true,
   ci: Some(Toolchain.rootPush),
   release: [],
 }

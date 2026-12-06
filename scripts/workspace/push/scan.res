@@ -1,5 +1,5 @@
 /**
- * What push scans a public repository for, the private identifiers in what it sends and in what it
+ * What push scans a repository for, the private identifiers in what it sends and in what it
  * tracks. See docs/agents/pushing.md, "A push carries nothing private".
  */
 @module("node:os") external homedir: unit => string = "homedir"
@@ -254,9 +254,9 @@ type judgment = {refused: array<hit>, passed: array<hit>, warned: array<hit>}
 
 let nothing = {refused: [], passed: [], warned: []}
 
-/** A repository's judgment, `scan` run only where it is public, or why it could not be scanned. */
-let judged = (~public, ~skip, scan: unit => result<(array<hit>, array<hit>), string>) =>
-  public
+/** A repository's judgment, `scan` run only where it is scanned, or why it could not be. */
+let judged = (~scanned, ~skip, scan: unit => result<(array<hit>, array<hit>), string>) =>
+  scanned
     ? scan()->Result.map(((sent, tracked)) => {
         let (passed, refused) = verdict(sent, ~skip)
         {refused, passed, warned: alreadyTracked(tracked, sent)}

@@ -24,6 +24,16 @@ describe("a repository's [push]", () => {
     expect(declared("[push]\nvisibility = \"internal\"\n")->Result.isError)->toBe(true)
   })
 
+  test("every repository is scanned unless a private one opts out", () => {
+    let scanned = toml => {
+      tree(root.contents, [("workspace.toml", toml)])
+      Project.scannedAt(root.contents)
+    }
+    expect(scanned("[push]\nvisibility = \"private\"\n"))->toEqual(Ok(true))
+    expect(scanned("[push]\nvisibility = \"private\"\nscan = false\n"))->toEqual(Ok(false))
+    expect(scanned("[push]\nvisibility = \"public\"\nscan = false\n")->Result.isError)->toBe(true)
+  })
+
   test("a key push does not read is refused", () => {
     expect(declared("[push]\nvisibility = \"public\"\ndeploy = true\n")->Result.isError)->toBe(true)
   })

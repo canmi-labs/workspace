@@ -54,10 +54,17 @@ type format = {unformatted: array<string>, testData: array<string>}
 
 /**
  * What push reads, the visibility one of `Toolchain.visibilities` and `stated` whether it was
- * written. The workflows a push starts are `ci` and those among them that release `release`, each
- * a file name under .github/workflows/, `ci` none where the table does not give it.
+ * written, and `scan` whether a push is scanned for private identifiers, every one by default and a
+ * private one opting out alone. The workflows a push starts are `ci` and those among them that
+ * release `release`, each a file name under .github/workflows/, `ci` none where not given.
  */
-type push = {visibility: string, stated: bool, ci: option<array<string>>, release: array<string>}
+type push = {
+  visibility: string,
+  stated: bool,
+  scan: bool,
+  ci: option<array<string>>,
+  release: array<string>,
+}
 
 /** What a landing's roll reads beyond the defaults, each table keyed by a package's directory. */
 type versions = {
@@ -307,14 +314,21 @@ let formatOf = (table: table): format => {
 let public = "public"
 
 let pushOf = (table: table): push => {
-  only(table, "push", ["visibility", "ci", "release"])
+  only(table, "push", ["visibility", "scan", "ci", "release"])
+  let visibility = switch table->Dict.get("visibility") {
+  | None => public
+  | Some(String(visibility)) if Toolchain.visibilities->Array.includes(visibility) => visibility
+  | Some(_) => fail(`push.visibility: not one of ${Toolchain.visibilities->Array.join(", ")}`)
+  }
   {
-    visibility: switch table->Dict.get("visibility") {
-    | None => public
-    | Some(String(visibility)) if Toolchain.visibilities->Array.includes(visibility) => visibility
-    | Some(_) => fail(`push.visibility: not one of ${Toolchain.visibilities->Array.join(", ")}`)
-    },
+    visibility,
     stated: table->Dict.get("visibility")->Option.isSome,
+    scan: switch table->Dict.get("scan") {
+    | None | Some(Boolean(true)) => true
+    | Some(Boolean(false)) if visibility != public => false
+    | Some(Boolean(false)) => fail("push.scan: a public repository is always scanned")
+    | Some(_) => fail("push.scan: not true or false")
+    },
     ci: table->Dict.get("ci")->Option.map(_ => texts(table, "ci", "push")),
     release: texts(table, "release", "push"),
   }
@@ -471,6 +485,14 @@ let visibilityAt = (root: string): result<string, string> =>
     Ok(public)
   } else {
     read(root)->Result.map(declared => declared.push.visibility)
+  }
+
+/** Whether a push of the repository at `root` is scanned, all but a private one opting out. */
+let scannedAt = (root: string): result<bool, string> =>
+  if !Node.existsSync(Node.join([root, "workspace.toml"])) {
+    Ok(true)
+  } else {
+    read(root)->Result.map(declared => declared.push.scan)
   }
 
 /** The `[format]` table of the repository at `root`, empty where it declares none or none reads. */

@@ -3,6 +3,7 @@ open Testing
 let push = (~stated=true, ~ci=Some([]), ~release=[]): Project.push => {
   visibility: "public",
   stated,
+  scan: true,
   ci,
   release,
 }

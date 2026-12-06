@@ -225,10 +225,10 @@ A push fetches nothing; one that finds main moved, as last fetched or refused by
 
 ### push-scanned
 
-A public repository's push carries no private identifier, credential, high-entropy string, or address or domain outside `documentation`.
+A repository's push carries no private identifier, credential, high-entropy string, or address or domain outside `documentation`, every repository scanned but a private one whose workspace.toml opts out by `[push] scan = false`.
 
 - doc: [docs/agents/pushing.md](../../docs/agents/pushing.md)
-- held by: pending, owed: push refuses a private identifier in the lines and messages a public repository sends since 2026-10-24; credentials, high-entropy strings and addresses wait
+- held by: pending, owed: push refuses a private identifier in the lines and messages a repository sends since 2026-10-24, every repository but a private one opting out since 2026-12-07; credentials, high-entropy strings and addresses wait
 
 ### kill-by-recorded-pid
 

@@ -174,26 +174,26 @@ describe("what a push of one repository is told", () => {
     () => Ok((Scan.sent(one(~diff, ~message), identifiers), Scan.tracked(files, identifiers)))
 
   test("a hit in a line sent refuses", () => {
-    let judged = Scan.judged(~public=true, ~skip=None, scan(~diff))
+    let judged = Scan.judged(~scanned=true, ~skip=None, scan(~diff))
     expect(judged->Result.map(({refused}) => refused->Array.length))->toEqual(Ok(2))
   })
 
   test("a hit in a commit message refuses as a line's does", () => {
-    let judged = Scan.judged(~public=true, ~skip=None, scan(~message="see machine.example"))
+    let judged = Scan.judged(~scanned=true, ~skip=None, scan(~message="see machine.example"))
     expect(judged->Result.map(({refused}) => refused->Array.length))->toEqual(Ok(1))
   })
 
   test("SKIP=scan passes a hit rather than refusing it", () => {
-    let judged = Scan.judged(~public=true, ~skip=Some("scan"), scan(~diff))
+    let judged = Scan.judged(~scanned=true, ~skip=Some("scan"), scan(~diff))
     expect(
       judged->Result.map(({refused, passed}) => (refused->Array.length, passed->Array.length)),
     )->toEqual(Ok((0, 2)))
   })
 
-  test("a private repository is not scanned", () => {
+  test("a repository opting out is not scanned", () => {
     let called = ref(false)
     let judged = Scan.judged(
-      ~public=false,
+      ~scanned=false,
       ~skip=None,
       () => {
         called := true
@@ -204,12 +204,12 @@ describe("what a push of one repository is told", () => {
   })
 
   test("why a repository cannot be scanned is kept", () => {
-    expect(Scan.judged(~public=true, ~skip=None, () => Error("no jj")))->toEqual(Error("no jj"))
+    expect(Scan.judged(~scanned=true, ~skip=None, () => Error("no jj")))->toEqual(Error("no jj"))
   })
 
   test("a tracked hit also being sent is not called already tracked", () => {
     let judged = Scan.judged(
-      ~public=true,
+      ~scanned=true,
       ~skip=None,
       scan(~diff, ~files=[("notes.md", "\n\n\nmachine.example\n"), ("old.md", "192.0.2.1\n")]),
     )
