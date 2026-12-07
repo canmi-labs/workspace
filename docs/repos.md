@@ -235,10 +235,11 @@ depends on no other project in it, only on works, by git**, as
 when it goes public, needs a release or CI of its own, or gains a contributor**, and leaves with its
 history by `git filter-repo`.
 
-**canmi-labs/lime, canmi-labs/identity and canmi-labs/assets are the exceptions, each a private
-repository of its own from its first commit**, by the author's word: lime on 2026-11-29, the
-orchestration layer the other projects are to be built through; identity on 2026-12-03, the one
-account every app signs in by; and assets on 2026-12-05, first named marks, what an app takes that
+**canmi-labs/limium, canmi-labs/lime and canmi-labs/assets are the exceptions, each a private
+repository of its own from its first commit**, by the author's word: limium on 2026-11-29, the
+orchestration layer the other projects are to be built through, first named lime; lime on
+2026-12-03, Lime Passport, the one account every app signs in by, first named identity, the two
+renamed on 2026-12-07 so lime holds the passport and what comes after it; and assets on 2026-12-05, first named marks, what an app takes that
 is no code, brands' marks, fonts and fixed data, packaged as `@canmi/assets` so no app's history
 carries them, kept private as their owners permit showing them and not passing them on.
 
