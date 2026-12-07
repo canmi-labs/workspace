@@ -151,6 +151,13 @@ tarball, and an entry naming `github:` or the tarball's host does not match. Tes
 A package taken from git does not wait the day below, which only a registry version does; the
 exemption below applies only where a repository still installs our packages from the registry.
 
+**A consumer taking our packages by git turns pnpm's `blockExoticSubdeps` off**, by the author's
+word on 2026-12-07: `@canmi/web` names `@canmi/response` an optional peer, and where an app takes
+both by git, pnpm resolves the peer as a subdependency of `@canmi/web` from the same commit, which
+that setting refuses, and pnpm 12 holds no list of exceptions to it. The line stands in the
+consumer's `pnpm-workspace.yaml` beside `minimumReleaseAge`, saying why, as canmi-labs/lime's and
+monoflake/console's do. Found installing lime's account pages on 2026-12-07.
+
 ### A dependency is added and removed by `mise run dep`, never by hand
 
 `mise run dep add <repository> <package> [--dev] [--rust] [--in <member>] [--dry-run]` adds a
