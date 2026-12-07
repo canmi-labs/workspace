@@ -213,6 +213,15 @@ the viewer's zone, a byte count as `1.2 GB` -- and derives no fact of its own. S
 one API, a dashboard, a desktop app or a command line, shows the same thing, and a rule lives once,
 where the API answers, rather than once in every client.
 
+### A page is styled against its whole data, and drops what history lacks
+
+**A page is designed and tuned in development against data with every field it can show filled**,
+by the author's word on 2026-12-10: every optional row, every version, every place, so what is
+judged is the fullest the page will ever be. Data a development server makes for itself is made
+whole, and rows it already holds are filled by hand with example values as a real person's would
+read. **In the world, a field an older record never kept is left out, its row with it**, never
+shown empty, guessed or filled from another record; the page degrades by omission alone.
+
 ## Tests
 
 Colocated with source as `src/*.test.ts`, run by vitest from the repo root.
