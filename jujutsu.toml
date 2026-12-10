@@ -31,3 +31,8 @@ patterns = ["glob:'**/*.res'"]
 [fix.tools.rescript-interface]
 command = ["rescript", "format", "--stdin", ".resi"]
 patterns = ["glob:'**/*.resi'"]
+
+# swift format finds .swift-format by the path it is told, reading the file from stdin.
+[fix.tools.swift-format]
+command = ["swift", "format", "--assume-filename", "$path", "-"]
+patterns = ["glob:'**/*.swift'"]

@@ -2,6 +2,13 @@
 type package = {devDependencies?: Dict.t<string>, dependencies?: Dict.t<string>}
 @scope("JSON") @val external parsePackage: string => package = "parse"
 @scope("JSON") @val external parseLint: string => {"rules": Nullable.t<Dict.t<JSON.t>>} = "parse"
+@scope("JSON") @val
+external parseSwiftFormat: string => {
+  "indentation": Nullable.t<{
+    "tabs": Nullable.t<int>,
+  }>,
+  "tabWidth": Nullable.t<int>,
+} = "parse"
 
 /** The value `key` takes in `section` of an INI-shaped file such as .editorconfig, if any. */
 let iniValue = (text, ~section, ~key) => {
@@ -159,6 +166,14 @@ let main = (~root): array<string> => {
       say(`rustfmt.toml does not say ${line}`)
     }
   )
+  let swiftFormat = parseSwiftFormat(read(".swift-format"))
+  let tabs =
+    swiftFormat["indentation"]
+    ->Nullable.toOption
+    ->Option.flatMap(indentation => indentation["tabs"]->Nullable.toOption)
+  if tabs != Some(1) || swiftFormat["tabWidth"]->Nullable.toOption != Some(2) {
+    say(".swift-format does not indent by one tab of width 2")
+  }
 
   let lint =
     parseLint(read(".oxlintrc.json")->String.replaceRegExp(jsonComment, ""))["rules"]

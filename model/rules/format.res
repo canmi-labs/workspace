@@ -36,6 +36,7 @@ let owners = [
   (".cfg", Unformatted),
   (".nix", Formats("nixfmt")),
   (".sh", Formats("shfmt")),
+  (".swift", Formats("swift format --in-place")),
 ]
 
 /** Each language's linter, its semantic half alone. */

@@ -20,7 +20,8 @@ not do, since the machine and the runtimes have no model directory. The same tab
 declares a directory of test data, which the suffixes part and the hook pass over. Each formatter is
 versioned by mise or by the package manager whose resolution it takes part in, nixfmt by the
 `flake.lock` of the repository it formats, as [versions.md](versions.md), "Nix is installed on the
-machine, and pins its own tools", has it.
+machine, and pins its own tools", has it, and swift format by the Xcode the machine has installed,
+which ships it inside its toolchain and which mise cannot install.
 
 ## A file is formatted as it is written
 
@@ -56,8 +57,8 @@ replace not found in file".
 
 ## Formatting is applied, never negotiated
 
-Formatting is written, not checked. `jj fix` pipes changed files through oxfmt and rustfmt
-and rewrites the revisions in place -- history included, not just the working copy. There is
+Formatting is written, not checked. `jj fix` pipes changed files through oxfmt, rustfmt, rescript
+format and swift format, by `jujutsu.toml`, and rewrites the revisions in place -- history included, not just the working copy. There is
 no "check formatting" step to pass and nothing for an agent to decide.
 
 So: **never hand-format, never argue with the formatter, never turn a rule off to make a
@@ -241,8 +242,9 @@ the settings part holds `.editorconfig` and `rustfmt.toml` to.
 
 `.editorconfig` is the single source of truth. oxfmt reads it directly, so `.oxfmtrc.json`
 deliberately sets no indentation keys. rustfmt does not read it, so `rustfmt.toml` restates
-`hard_tabs` and `tab_spaces` -- the one place the same fact is written twice, and only
-because rustfmt gives no alternative.
+`hard_tabs` and `tab_spaces`, and swift format does not either, so `.swift-format` restates
+`indentation.tabs` and `tabWidth` -- the two places the same fact is written twice, each only
+because its formatter gives no alternative, and the settings part holds both.
 
 YAML is one exception: the YAML specification forbids tabs for indentation, so
 `[*.{yml,yaml}]` uses 2 spaces. This is a language constraint, not a preference.

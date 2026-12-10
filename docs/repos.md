@@ -33,7 +33,7 @@ infra's `spec/repository.md`.
 
 ## Configuration is inherited by position, not copied
 
-`.editorconfig`, `rustfmt.toml`, `rust-toolchain.toml`, `.oxlintrc.json`, `.oxfmtrc.json`, the
+`.editorconfig`, `rustfmt.toml`, `.swift-format`, `rust-toolchain.toml`, `.oxlintrc.json`, `.oxfmtrc.json`, the
 `[tools]` in `mise.toml` and the agent hooks all live here and are found by walking up. A project
 below carries no copy and needs none.
 
