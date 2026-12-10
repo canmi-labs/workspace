@@ -2,9 +2,11 @@
 
 ## Language
 
-- **Chat / spoken reply**: simplified Chinese mixed with English technical nouns. Don't translate
-  established English terminology (e.g., "fetchpriority", "viewBox", "Hono", "OKLCH", "preset") —
-  keep them as proper nouns inside Chinese sentences.
+- **Chat / spoken reply**: simplified Chinese mixed with English, by the author's word on
+  2026-12-10: Chinese carries the sentence, and English stays wherever it is the working word -- a
+  technical noun, a command, a state such as `check passed` or `deploy`, a short phrase read as a
+  term. Don't translate established English terminology (e.g., "fetchpriority", "viewBox", "Hono",
+  "OKLCH", "preset") — keep them as proper nouns inside Chinese sentences.
 - **The reply that ends a turn is in the chat language, and a hook holds it.** After a stretch of
   reading English specs and English tool output, the one-line updates between tool calls turn
   English, and then the reply does, and nothing from inside the drift notices it. So
