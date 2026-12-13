@@ -14,6 +14,16 @@ let fits = (segment, ~file) => {
     Naming.shape->RegExp.test(underscored ? bare->String.replaceAll("_", "-") : bare)
 }
 
+/** The segments of `relative` the rule reads, none inside a document of `toolDocuments`. */
+let named = relative => {
+  let segments = relative->String.split("/")
+  let at =
+    segments->Array.findIndex(segment =>
+      Naming.toolDocuments->Array.some(suffix => segment->String.endsWith(suffix))
+    )
+  at < 0 ? segments : segments->Array.slice(~start=0, ~end=at + 1)
+}
+
 /** Every name `root` tracks that breaks the naming rule. */
 let names = (~root): array<string> =>
   References.tracked(root)
@@ -27,9 +37,8 @@ let names = (~root): array<string> =>
     )
   )
   ->Array.filterMap(relative => {
-    let segments = relative->String.split("/")
-    let last = segments->Array.length - 1
-    segments
+    let last = relative->String.split("/")->Array.length - 1
+    named(relative)
     ->Array.mapWithIndex((segment, at) => (segment, at == last))
     ->Array.find(((segment, file)) => !fits(segment, ~file))
     ->Option.map(((segment, _)) => `${relative}: ${segment} breaks the naming rule`)

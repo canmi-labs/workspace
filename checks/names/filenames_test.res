@@ -26,4 +26,14 @@ describe("file and directory names", () => {
     ]->Array.forEach(segment => expect(Filenames.fits(segment, ~file=false))->toBe(false))
     expect(Filenames.fits("[step].ts", ~file=true))->toBe(false)
   })
+
+  test("reads a tool's document by its own name and nothing inside it", () => {
+    expect(Filenames.named("apps/ios/icons/app.icon/Assets/flake.svg"))->toEqual([
+      "apps",
+      "ios",
+      "icons",
+      "app.icon",
+    ])
+    expect(Filenames.named("src/Assets/a.svg"))->toEqual(["src", "Assets", "a.svg"])
+  })
 })

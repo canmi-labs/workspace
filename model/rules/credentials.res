@@ -93,6 +93,7 @@ let table = [
   neutral("SALT_TEST_MASTER", "SALT", Test, "MASTER"),
   // The console's sign-in, WorkOS's staging key, in monoflake/console.
   vendor("WORKOS_API_KEY", "WORKOS", Foundation, "API_KEY"),
+  vendor("APPLE_TEAM_ID", "APPLE", Foundation, "TEAM_ID"),
   // The console's sealing keys, one an environment reads as SEALING_KEY, by the author's word.
   neutral("CONSOLE_PRODUCTION_SEALING_KEY", "CONSOLE", Production, "SEALING_KEY"),
   neutral("CONSOLE_DEVELOPMENT_SEALING_KEY", "CONSOLE", Development, "SEALING_KEY"),

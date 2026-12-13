@@ -35,6 +35,9 @@ let routeWrapping = /[\[\]().=]/g
 /** A directory a tool writes whole and names the files of, drizzle-kit's migrations and journal. */
 let toolWritten = ["drizzle"]
 
+/** A document a tool saves as a directory and names the inside of, Icon Composer's `.icon`. */
+let toolDocuments = [".icon"]
+
 /** No instruction file but AGENTS.md, since one would stop Claude Code reading it. */
 let refused = ["CLAUDE.md"]
 
