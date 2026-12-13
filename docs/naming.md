@@ -263,6 +263,24 @@ used again, and a replacement draws a new one. Cloudflare honors a bucket's name
 it is used, and an id used once is what makes a name say nothing but which resource it is. It is
 `Pending` until something records the names deleted resources held.
 
+## An app's bundle identifier is the domain it stays with, then what it is
+
+**A bundle identifier is the reversed domain of whoever the app stays with, then one word for what
+the app is.** An app that may leave the author, an organization's or one that may be transferred,
+takes that organization's domain, `com.monoflake.app`; one that stays the author's takes `canmi.app`
+reversed, `app.canmi.limium`. A product's own domain is not used for its own sake: the identifier
+outlives every name, as the App Store never lets one change once an app is published, so it stands
+on the most lasting namespace that will go where the app goes. Apple checks no domain, only that the
+identifier is unused, so the reversed domain is what keeps it from meeting anybody else's.
+
+**The last word says what the app is, never one function of it or a platform**: `app` for an
+organization's one app rather than `console`, which names what it does today, and never `ios`, as a
+Mac app sold with it shares its identifier.
+
+**A development build appends `.dev`**, `com.monoflake.app.dev`, installed beside the production
+one, never a second domain: one app's two builds are a dimension of one name, as "One concept is
+one word" above has it, and a domain already says what its own services are.
+
 ## A credential has three forms, the vendor first
 
 **Every token or key has three forms**: its variable in `UPPER_SNAKE`, as a `secrets.json` and the
