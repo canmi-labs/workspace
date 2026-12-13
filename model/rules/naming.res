@@ -17,6 +17,7 @@ let assigned = [
   "Cargo.toml",
   "Cargo.lock",
   "Dockerfile",
+  "Package.swift",
 ]
 
 /** A leading mark a framework finds a file by, kept as written: SvelteKit's `+page.svelte`. */
