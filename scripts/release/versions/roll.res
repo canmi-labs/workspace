@@ -94,12 +94,14 @@ let owing = (
     }
     built->Option.forEach(kind => {
       let holder = Counted.owner(directories, path)
+      // A lockfile resolves the packages below its own directory, which its holder may not be.
+      let resolved = path->String.split("/")->Array.slice(~start=0, ~end=-1)->Array.join("/")
       packages
       ->Array.filter(
         package =>
           package.builds->Array.includes(kind) &&
           package.directory != holder &&
-          Counted.under(package.directory, holder),
+          Counted.under(package.directory, resolved),
       )
       ->Array.forEach(package => note(package.directory, path))
     })

@@ -197,6 +197,11 @@ describe("who owes", () => {
     ])
   })
 
+  test("a lockfile in a directory no package holds raises nothing outside it", () => {
+    let built = [package(~name="root", ""), package(~name="worker", "worker", ~builds=[Node])]
+    expect(owing(built, ["gone/pnpm-lock.yaml"]))->toEqual([("root", "0.1.1"), ("worker", "0.1.0")])
+  })
+
   test("a package serving several raises its minor when one of them rises", () => {
     let versions = {...nothing, serves: dict{"code/apart": ["a", "b"]}}
     expect(
