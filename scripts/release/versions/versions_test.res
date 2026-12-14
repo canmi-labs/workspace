@@ -16,6 +16,7 @@ let rolled = (~base=?, ~now, ~changed=false, ~target=?, ~minor=false) =>
 let nothing: Project.versions = {
   counts: Dict.make(),
   serves: Dict.make(),
+  follows: Dict.make(),
   contracts: None,
   repository: None,
   pin: None,
@@ -174,6 +175,23 @@ describe("who owes", () => {
       ("user", "0.1.0"),
       ("apart", "0.1.1"),
     ])
+  })
+
+  test("a follower takes its leader's version, either one changing both", () => {
+    let pair = [
+      package(~name="console", "apps/console", ~version="0.1.339"),
+      package(~name="ios", "apps/ios", ~version="0.1.3"),
+    ]
+    let versions = {...nothing, follows: dict{"apps/ios": "apps/console"}}
+    expect(owing(~versions, pair, ["apps/ios/a.ts"]))->toEqual([
+      ("console", "0.1.340"),
+      ("ios", "0.1.340"),
+    ])
+    expect(owing(~versions, pair, ["apps/console/a.ts"]))->toEqual([
+      ("console", "0.1.340"),
+      ("ios", "0.1.340"),
+    ])
+    expect(owing(~versions, pair, []))->toEqual([("console", "0.1.339"), ("ios", "0.1.339")])
   })
 
   test("a lockfile raises what it builds and the root, and no library", () => {

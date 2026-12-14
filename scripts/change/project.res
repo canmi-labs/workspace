@@ -70,6 +70,8 @@ type push = {
 type versions = {
   counts: Dict.t<array<string>>,
   serves: Dict.t<array<string>>,
+  /** Each package whose version is another's, its directory to that other's. */
+  follows: Dict.t<string>,
   /** The contracts file, the sibling repository holding it, and the file pinning that sibling. */
   contracts: option<string>,
   repository: option<string>,
@@ -352,10 +354,20 @@ let textOf = (table: table, key): option<string> =>
   }
 
 let versionsOf = (table: table): versions => {
-  only(table, "versions", ["counts", "serves", "contracts", "repository", "pin"])
+  only(table, "versions", ["counts", "serves", "follows", "contracts", "repository", "pin"])
   {
     counts: listsOf(table, "counts"),
     serves: listsOf(table, "serves"),
+    follows: tableAt(table, "follows", "versions")
+    ->Option.getOr(Dict.make())
+    ->Dict.toArray
+    ->Array.map(((follower, leader)) =>
+      switch leader {
+      | String(leader) => (follower, leader)
+      | _ => fail(`versions.follows.${follower}: not a package's directory`)
+      }
+    )
+    ->Dict.fromArray,
     contracts: textOf(table, "contracts"),
     repository: textOf(table, "repository"),
     pin: textOf(table, "pin"),

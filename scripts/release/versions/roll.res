@@ -145,7 +145,19 @@ let owing = (
     }
   }
   spread()
-  packages->Array.map(package => {
+  // A package following another's version changes with it, whichever of the two changed.
+  versions.follows
+  ->Dict.toArray
+  ->Array.forEach(((follower, leader)) => {
+    let led = because->Dict.get(leader)->Option.isSome
+    if because->Dict.get(follower)->Option.isSome {
+      note(leader, `${follower} follows it`)
+    }
+    if led {
+      note(follower, `follows ${leader}`)
+    }
+  })
+  let rows = packages->Array.map(package => {
     let served = versions.serves->Dict.get(package.directory)->Option.getOr([])
     let target = switch served {
     | [one] => after->Option.flatMap(after => after->Dict.get(one))
@@ -167,6 +179,24 @@ let owing = (
       },
     }
   })
+  // A follower owes exactly what its leader rolls to, whatever it holds now.
+  rows->Array.map(row =>
+    switch versions.follows
+    ->Dict.get(row.package.directory)
+    ->Option.flatMap(leader => rows->Array.find(other => other.package.directory == leader)) {
+    | None => row
+    | Some(leader) => {
+        ...row,
+        asked: {
+          base: Some(Numbers.rolled(leader.asked)),
+          now: row.package.version,
+          changed: false,
+          target: None,
+          minor: false,
+        },
+      }
+    }
+  )
 }
 
 /** The packages of `root` the versions part rolls, those `Commits.unrolled` names aside. */

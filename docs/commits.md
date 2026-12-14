@@ -264,6 +264,10 @@ escape.
 - **A package moved to another path keeps its version** where its name stood elsewhere at the base,
   and a manifest whose name is new starts at the version it is written with.
 - **A lockfile move raises each binary or Worker built from it, and the root, and no library.**
+- **A package declared under `[versions.follows]` in `workspace.toml` holds its leader's version**,
+  its directory to the leader's: a change to either raises both, and the follower is written what
+  the leader rolls to. monoflake/console's iOS app follows the console, by the author's word of
+  2026-12-14, so the app and the console online carry one version.
 
 **Versions roll at landing on a main line, by `mise run bump`, and never in a lane**: it refuses a
 lane's checkout, `--dry-run` aside, and writes the manifests and `Cargo.lock` of a main checkout.
