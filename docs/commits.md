@@ -263,6 +263,10 @@ escape.
   written there. A version moved in a manifest is no change of it.
 - **A package moved to another path keeps its version** where its name stood elsewhere at the base,
   and a manifest whose name is new starts at the version it is written with.
+- **A Swift package holds its version in a `version.swift`** beside its sources, as `Package.swift`
+  holds none, `static let name` and `static let version` the manifest read and written, by the
+  author's word of 2026-12-15. canmi-labs/works's Hull starts at `0.1.33`, its count of commits so
+  far.
 - **A lockfile move raises each binary or Worker built from it, and the root, and no library.**
 - **A package declared under `[versions.follows]` in `workspace.toml` holds its leader's version**,
   its directory to the leader's: a change to either raises both, and the follower is written what

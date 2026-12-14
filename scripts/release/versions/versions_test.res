@@ -271,6 +271,12 @@ describe("a manifest", () => {
     expect(
       Packages.written({path: "apps/a/package.json", kind: Node, text: bare}, (0, 1, 0)),
     )->toBe(node->String.replace("0.0.0", "0.1.0"))
+    let swift = "public enum Hull {\n\tpublic static let name = \"hull\"\n\tpublic static let version = \"0.1.32\"\n}\n"
+    let manifest = {Packages.path: "swift/hull/sources/version.swift", kind: Swift, text: swift}
+    expect(Packages.written(manifest, (0, 1, 33)))->toBe(swift->String.replace("0.1.32", "0.1.33"))
+    expect(Packages.versionOf(manifest))->toEqual(Ok((0, 1, 32)))
+    expect(Packages.nameOf(manifest))->toEqual(Some("hull"))
+    expect(Packages.kindOf("swift/hull/sources/version.swift"))->toEqual(Some(Packages.Swift))
   })
 
   test("a crate's lock follows it, and a registry's crate of one name does not", () => {

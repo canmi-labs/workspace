@@ -106,6 +106,8 @@ let table = [
     Production,
     "OAUTH_CLIENT_SECRET",
   ),
+  // The console's builds reading the private @canmi/assets, a read-only token of the author's.
+  neutral("ASSETS_READ_TOKEN", "ASSETS", Foundation, "READ_TOKEN"),
   // The photo behind an organization's sign-in card, Unsplash's access key, in monoflake/console.
   vendor("UNSPLASH_ACCESS_KEY", "UNSPLASH", Foundation, "ACCESS_KEY"),
   // The console vault's identity at Oracle, which may only use the one HSM key, RFC 3knhu.

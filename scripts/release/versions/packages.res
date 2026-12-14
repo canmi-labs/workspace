@@ -1,5 +1,8 @@
-/** The crates and packages of a repository, each directory one package, its root one too. */
-type kind = Cargo | Node
+/**
+ * The crates and packages of a repository, each directory one package, its root one too, a Swift
+ * package's version held in its `version.swift`, as its manifest holds none.
+ */
+type kind = Cargo | Node | Swift
 
 type manifest = {path: string, kind: kind, text: string}
 
@@ -16,6 +19,8 @@ type t = {
 let cargo = /^\[package\]/m
 let cargoVersion = /^version\s*=\s*"([^"]*)"/m
 let cargoName = /^name\s*=\s*"([^"]*)"/m
+let swiftVersion = /static let version\s*=\s*"([^"]*)"/
+let swiftName = /static let name\s*=\s*"([^"]*)"/
 
 let group = (pattern, text) =>
   pattern
@@ -40,6 +45,7 @@ let versionOf = ({path, kind, text}) => {
   let written = switch kind {
   | Cargo => group(cargoVersion, text)
   | Node => nodeText(text, "version")
+  | Swift => group(swiftVersion, text)
   }
   switch written {
   | None => Ok(Numbers.zero)
@@ -55,6 +61,7 @@ let nameOf = ({kind, text}) =>
   switch kind {
   | Cargo => group(cargoName, text)
   | Node => nodeText(text, "name")
+  | Swift => group(swiftName, text)
   }
 
 /** A manifest's text at `version`, the rest of it untouched. */
@@ -65,6 +72,7 @@ let written = ({kind, text}, version) => {
   | Node if nodeText(text, "version")->Option.isSome =>
     text->String.replaceRegExp(/"version":\s*"[^"]*"/, `"version": "${shown}"`)
   | Node => text->String.replaceRegExp(/^(\s*)("name":[^\n]*\n)/m, `$1$2$1"version": "${shown}",\n`)
+  | Swift => text->String.replaceRegExp(swiftVersion, `static let version = "${shown}"`)
   }
 }
 
@@ -87,6 +95,7 @@ let kindOf = path =>
   switch path->String.split("/")->Array.at(-1) {
   | Some("Cargo.toml") => Some(Cargo)
   | Some("package.json") => Some(Node)
+  | Some("version.swift") => Some(Swift)
   | _ => None
   }
 
@@ -192,6 +201,7 @@ let uses = (packages: array<t>, package: t) =>
         )
       | _ => []
       }
+    | Swift => []
     }
   )
 
