@@ -146,6 +146,14 @@ let rules: array<Rule.t> = [
     held: Check("names"),
   },
   {
+    name: "product-name",
+    says: "A product's own name, as Hull, appears only where it represents the product: its module, its version, a user agent's token and the words a person reads",
+    doc,
+    held: Pending(
+      "own-name's scan over the product names each repository declares in workspace.toml, its module and version files passed",
+    ),
+  },
+  {
     name: "vendor-name",
     says: "A name in `vendors` appears only in a file the vendor defines, a dependency's package name, a declared adapter module, where a model declares its ground and drivers, or a rule's list of words",
     doc,

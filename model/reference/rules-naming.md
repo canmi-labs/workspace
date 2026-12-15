@@ -2,7 +2,7 @@
 
 # Rules
 
-16 rules, 7 pending a check.
+17 rules, 8 pending a check.
 
 ## Naming
 
@@ -47,6 +47,13 @@ The project's own name appears only where a datum leaves the system and meets ot
 
 - doc: [docs/naming.md](../../docs/naming.md)
 - held by: check part `names`
+
+### product-name
+
+A product's own name, as Hull, appears only where it represents the product: its module, its version, a user agent's token and the words a person reads.
+
+- doc: [docs/naming.md](../../docs/naming.md)
+- held by: pending, owed: own-name's scan over the product names each repository declares in workspace.toml, its module and version files passed
 
 ### vendor-name
 

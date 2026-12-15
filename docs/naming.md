@@ -188,6 +188,13 @@ being data and versioned; the manifests, the domain and the one configured value
 identifier in the code changes. A new case is judged by the principle: does this datum leave the
 system and meet other people's.
 
+**A product's own name is held the same way**, by the author's word of 2026-12-16: a library or an
+app the author names, as Hull, is defined once and stands only where it represents the product,
+its module, its version, the token it puts in a user agent and the words a person reads; inside,
+a bridge, a URL scheme, a page's property, a variable and a label are named for what they do, as
+Hull's `shell` and `app://pages/`. `product-name` in
+[model/rules/naming.res](../model/rules/naming.res) holds it, pending.
+
 `own-name` in [model/rules/naming.res](../model/rules/naming.res) is the rule, and the names part
 of `check <repository>` holds a repository's code to it, its documents unread; where the name is
 data, the repository's `workspace.toml` names each file and its spelling under `[[names.data]]`.

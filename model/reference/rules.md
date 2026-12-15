@@ -3,7 +3,7 @@
 # Rules
 
 - [Commits](rules-commits.md), 16 rules
-- [Naming](rules-naming.md), 16 rules
+- [Naming](rules-naming.md), 17 rules
 - [Layout](rules-layout.md), 18 rules
 - [Toolchain](rules-toolchain.md), 46 rules
 - [Code](rules-code.md), 9 rules
