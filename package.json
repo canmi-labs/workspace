@@ -1,6 +1,6 @@
 {
 	"name": "workspace",
-	"version": "0.1.203",
+	"version": "0.1.204",
 	"private": true,
 	"type": "module",
 	"dependencies": {
@@ -12,11 +12,11 @@
 		"yaml": "^2.9.1"
 	},
 	"devDependencies": {
-		"@types/node": "26.6.6",
-		"oxfmt": "^0.79.0",
+		"@types/node": "26.6.12",
+		"oxfmt": "^0.83.0",
 		"rescript": "^12.3.1",
-		"svelte": "^5.59.2",
+		"svelte": "^5.61.0",
 		"typescript": "7.0.2",
-		"vitest": "5.1.0"
+		"vitest": "5.1.2"
 	}
 }

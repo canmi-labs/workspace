@@ -48,7 +48,7 @@ runs:
         path: repos/monoflake/platform
         persist-credentials: false
     # A self-hosted runner keeps its tools on its own disk, so only a hosted one caches, docs/ci.md.
-    - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
+    - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
       with:
         working_directory: ${{ inputs.path == '' && '.' || format('repos/{0}', inputs.path) }}
         cache: ${{ runner.environment == 'github-hosted' }}
@@ -62,7 +62,7 @@ runs:
       run: mise run build
     - name: Install nix
       if: inputs.nix == 'true'
-      uses: NixOS/nix-installer-action@62c1943b776c509394b550f3f983adc14e9212d6 # v1.0.0
+      uses: NixOS/nix-installer-action@a327cb1833c3e1477682d112e58a40b219d22b78 # v1.1.1
       with:
         installer-version: 2.35.3 # The installer only bootstraps.
     # The caller's workspace.toml [boundary] depends is cloned too, siblings.res.
