@@ -11,6 +11,7 @@ config_roots = [
 	"repos/canmi-labs/limium*",
 	"repos/canmi-labs/lime*",
 	"repos/canmi-labs/assets*",
+	"repos/canmi-labs/canmi.net*",
 	"repos/canmi/rfcs*",
 	"repos/seam*",
 	"repos/monoflake/platform*",

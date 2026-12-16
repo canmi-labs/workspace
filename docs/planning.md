@@ -17,7 +17,7 @@ only a question not yet decided is a draft RFC -- RFC 8q1af, and [rfcs.md](rfcs.
 
 **Work runs on two lines at once, by the author's word of 2026-11-28, and neither waits on the
 other.** The monoflake line is monoflake's repositories; the webstack line is canmi-labs/works, and
-the site once canmi21/web is unfrozen as canmi.net. **The workspace is the base, on no line**: what
+the site, canmi-labs/canmi.net. **The workspace is the base, on no line**: what
 it holds serves both lines, and the integrator the advisor names writes it. seam and apps/rdm are
 side projects, on neither line, as are apps/cue and apps/still while they are kept. The monoflake
 line uses what works publishes and asks the webstack line for a change there, writing what is urgent

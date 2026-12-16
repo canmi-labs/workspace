@@ -211,9 +211,10 @@ warning: adding embedded git repository: repos/web
 
 ## Who sees a repository
 
-**Public, by the author's word of 2026-11-28: the workspace, canmi-labs/works, the site, canmi21/web
-and later canmi.net, monoflake/platform, seam and apps/rdm. Private: monoflake/cloud,
-monoflake/console, canmi-labs/workshop, apps/still and apps/cue.** `Layout.visibility` lists them,
+**Public, by the author's word of 2026-11-28: the workspace, canmi-labs/works, canmi21/web,
+monoflake/platform, seam and apps/rdm. Private: monoflake/cloud, monoflake/console,
+canmi-labs/workshop, apps/still and apps/cue, and canmi-labs/canmi.net, the site begun anew, by
+the author's word of 2026-12-25.** `Layout.visibility` lists them,
 and a registered repository's `[push] visibility` in its workspace.toml is held to it,
 `visibility-declared`. **A new project starts private, in canmi-labs/workshop, and is made public
 only on the author's word**, once the push's scan for private identifiers has read its whole
@@ -235,11 +236,12 @@ depends on no other project in it, only on works, by git**, as
 when it goes public, needs a release or CI of its own, or gains a contributor**, and leaves with its
 history by `git filter-repo`.
 
-**canmi-labs/limium, canmi-labs/lime and canmi-labs/assets are the exceptions, each a private
-repository of its own from its first commit**, by the author's word: limium on 2026-11-29, the
+**canmi-labs/limium, canmi-labs/lime, canmi-labs/assets and canmi-labs/canmi.net are the exceptions,
+each a private repository of its own from its first commit**, by the author's word: limium on 2026-11-29, the
 orchestration layer the other projects are to be built through, first named lime; lime on
 2026-12-03, Lime Passport, the one account every app signs in by, first named identity, the two
-renamed on 2026-12-07 so lime holds the passport and what comes after it; and assets on 2026-12-05, first named marks, what an app takes that
+renamed on 2026-12-07 so lime holds the passport and what comes after it; canmi.net on 2026-12-25,
+the site written anew while canmi21/web stays as it was, to look back at; and assets on 2026-12-05, first named marks, what an app takes that
 is no code, brands' marks, fonts and fixed data, packaged as `@canmi/assets` so no app's history
 carries them, kept private as their owners permit showing them and not passing them on.
 
