@@ -36,6 +36,7 @@ let owners = [
   (".cfg", Unformatted),
   (".nix", Formats("nixfmt")),
   (".sh", Formats("shfmt")),
+  (".glsl", Formats("clang-format -i")),
   (".swift", Formats("swift format --in-place")),
 ]
 

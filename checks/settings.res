@@ -166,6 +166,12 @@ let main = (~root): array<string> => {
       say(`rustfmt.toml does not say ${line}`)
     }
   )
+  let clangFormat = read(".clang-format")
+  ["UseTab: Always", "IndentWidth: 2", "TabWidth: 2"]->Array.forEach(line =>
+    if !(clangFormat->String.split("\n")->Array.includes(line)) {
+      say(`.clang-format does not say ${line}`)
+    }
+  )
   let swiftFormat = parseSwiftFormat(read(".swift-format"))
   let tabs =
     swiftFormat["indentation"]

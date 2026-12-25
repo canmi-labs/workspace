@@ -58,7 +58,7 @@ replace not found in file".
 ## Formatting is applied, never negotiated
 
 Formatting is written, not checked. `jj fix` pipes changed files through oxfmt, rustfmt, rescript
-format and swift format, by `jujutsu.toml`, and rewrites the revisions in place -- history included, not just the working copy. There is
+format, clang-format and swift format, by `jujutsu.toml`, and rewrites the revisions in place -- history included, not just the working copy. There is
 no "check formatting" step to pass and nothing for an agent to decide.
 
 So: **never hand-format, never argue with the formatter, never turn a rule off to make a
@@ -242,9 +242,10 @@ the settings part holds `.editorconfig` and `rustfmt.toml` to.
 
 `.editorconfig` is the single source of truth. oxfmt reads it directly, so `.oxfmtrc.json`
 deliberately sets no indentation keys. rustfmt does not read it, so `rustfmt.toml` restates
-`hard_tabs` and `tab_spaces`, and swift format does not either, so `.swift-format` restates
-`indentation.tabs` and `tabWidth` -- the two places the same fact is written twice, each only
-because its formatter gives no alternative, and the settings part holds both.
+`hard_tabs` and `tab_spaces`, swift format does not either, so `.swift-format` restates
+`indentation.tabs` and `tabWidth`, and neither does clang-format, which lays out GLSL, so
+`.clang-format` restates `UseTab` and `IndentWidth` -- the three places the same fact is written
+again, each only because its formatter gives no alternative, and the settings part holds all three.
 
 YAML is one exception: the YAML specification forbids tabs for indentation, so
 `[*.{yml,yaml}]` uses 2 spaces. This is a language constraint, not a preference.

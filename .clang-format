@@ -1,0 +1,12 @@
+# How clang-format lays out a GLSL shader, read as C++, docs/toolchain/lint-format.md.
+# It reads no .editorconfig, so the tabs of width 2 are restated here.
+BasedOnStyle: LLVM
+UseTab: Always
+IndentWidth: 2
+TabWidth: 2
+ContinuationIndentWidth: 2
+AlignAfterOpenBracket: DontAlign
+AlignOperands: DontAlign
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortFunctionsOnASingleLine: None
+ColumnLimit: 100
