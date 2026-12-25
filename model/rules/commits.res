@@ -49,6 +49,7 @@ let since = [
   ("canmi-labs/lime", "root()"),
   ("canmi-labs/assets", "root()"),
   ("canmi-labs/canmi.net", "root()"),
+  ("canmi-labs/netawiki", "root()"),
   ("canmi/rfcs", "76bab398"),
   ("seam", "ae2feb96"),
   // monoflake/platform's own start, and the driver's as it came in with its history, found by its

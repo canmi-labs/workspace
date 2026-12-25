@@ -49,7 +49,7 @@ let unshaped = path => vendored(path) || appended(path)
  */
 let archives = ["canmi/rfcs"]
 
-/** Who sees each repository, by GitHub name, by the author's word of 2026-11-28 and 2026-12-25. */
+/** Who sees each repository, by GitHub name, by the author's word of 2026-11-28 to 2026-12-30. */
 let visibility = [
   ("canmi-labs/workspace", "public"),
   ("canmi-labs/works", "public"),
@@ -63,6 +63,7 @@ let visibility = [
   ("canmi21/still", "private"),
   ("canmi21/cue", "private"),
   ("canmi-labs/canmi.net", "private"),
+  ("canmi-labs/netawiki", "private"),
 ]
 
 /** Where every new private project starts, and the groups it is filed under there. */

@@ -8,6 +8,7 @@
 "canmi-labs/lime" = "canmi-labs:lime"
 "canmi-labs/assets" = "canmi-labs:assets"
 "canmi-labs/canmi.net" = "canmi-labs:canmi.net"
+"canmi-labs/netawiki" = "canmi-labs:netawiki"
 "canmi/rfcs" = "canmi21:rfcs"
 seam = "canmi21:seam"
 "monoflake/platform" = "monoflake:platform"
