@@ -1,6 +1,7 @@
 /**
  * Holds every file of ours to `Code`'s line limits, docs/code.md, `lines [root ...]`. What is
- * generated, vendored or binary is not ours, and `lines=deferred` passes a file known to be over.
+ * generated, vendored or binary is not ours, a record is as long as what it records, and
+ * `lines=deferred` passes a file known to be over.
  */
 let soft = Code.softLines
 let hard = Code.hardLines
@@ -143,10 +144,12 @@ let lineCount: Node.bytes => int = %raw(`bytes => {
 
 /** Every file of ours in `tree` with its line count, and the ones it defers. */
 let measured = (tree, ~workspace) => {
+  let records = Project.read(tree.root)->Result.mapOr([], declared => declared.layout.records)
   let paths = tree.paths->Array.filter(path => {
     let parts = path->String.split("/")
     let name = parts->Array.at(-1)->Option.getOr(path)
     !(workspace && path->String.startsWith("repos/")) &&
+    !(records->Array.some(directory => path->String.startsWith(`${directory}/`))) &&
     !(
       parts
       ->Array.slice(~start=0, ~end=parts->Array.length - 1)

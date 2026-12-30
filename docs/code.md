@@ -307,7 +307,7 @@ is the size of a file, it is the same problem one level in, and the file limit i
 **What is measured is every file of ours, prose and data included.** The argument for the limit
 is that a file is read whole, and that holds for a spec an agent reads before it works as much as
 for code; a spec long because its reasoning is long is reasoning that splits by topic as readily as
-a module does. What is left out is what is not ours to shorten, in four steps:
+a module does. What is left out is what is not ours to shorten, in five steps:
 
 - what version control does not keep -- `jj file list`, or `git ls-files` where there is no jj --
   so whatever a tool wrote and git ignores is out without a list;
@@ -317,7 +317,9 @@ a module does. What is left out is what is not ours to shorten, in four steps:
   GitHub's language statistics read too, so one hand-kept list serves both and a long generated
   file nobody marked fails the gate rather than skewing a statistic in silence;
 - any directory named `vendor` or starting with it, which is the only place somebody else's source
-  may sit (see [vendor.md](vendor.md)).
+  may sit (see [vendor.md](vendor.md));
+- a directory of records, `[layout] records`, whose files are each as long as what they record
+  ([repos.md](repos.md), "A tree grows by nesting, never by spreading").
 
 **A file known to be over and owed a split is marked `lines=deferred`** in its project's
 `.gitattributes`, beside a comment naming where the split is written down. The check reports it on

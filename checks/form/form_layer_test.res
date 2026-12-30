@@ -125,6 +125,16 @@ describe("since when a form finding has held", () => {
     expect(Check.gate(root, ~bookmarks=["main"]))->toBe(1)
   })
 
+  test("passes a file of any length in a declared directory of records, and no other", () => {
+    let root = root.contents
+    let long = numbered(Code.hardLines + 1)
+    let declared = ("workspace.toml", "[layout]\nrecords = [\"kept\"]\n")
+    history(root, [("records", [declared, ("kept/long.txt", long)])])
+    expect(Lines.main(~given=[root], ~pushing=true))->toBe(0)
+    tree(root, [("keptnot/long.txt", long)])
+    expect(Lines.main(~given=[root], ~pushing=true))->toBe(1)
+  })
+
   test("lets a comment block past its limit pass a commit and stops a push", () => {
     let root = root.contents
     let block = Array.fromInitializer(~length=Code.openingLines + 1, _ => "// words")

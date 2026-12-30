@@ -26,7 +26,7 @@ let rules: array<Rule.t> = [
   },
   {
     name: "file-short",
-    says: "A file of ours aims under `softLines`, and one over `hardLines` fails",
+    says: "A file of ours aims under `softLines`, and one over `hardLines` fails, a declared directory of records aside",
     doc,
     held: Check("lines"),
     layer: Form,

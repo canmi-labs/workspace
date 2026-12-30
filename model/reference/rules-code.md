@@ -15,7 +15,7 @@ A lane closes and is handed in only with each file it changed under `hardLines`,
 
 ### file-short
 
-A file of ours aims under `softLines`, and one over `hardLines` fails.
+A file of ours aims under `softLines`, and one over `hardLines` fails, a declared directory of records aside.
 
 - doc: [docs/code.md](../../docs/code.md)
 - held by: check part `lines`

@@ -467,9 +467,10 @@ neither be nested nor merged. **A part is a root too**: a repository's root kept
 another, as monoflake/platform holds the driver, the machine and the runtimes, is named in that
 repository's `workspace.toml` as `[layout] parts`, by the author's word of 2026-11-28, and holds
 configuration as a root does, its width free and the depth below it counted from it.
-**A directory of records is free in width alone**, one that only gains files, each a whole record
-read by its name, as netawiki's `content/` holds a file an entry. It is named as `[layout] records`,
-by the author's word of 2026-12-30, and holds no code. The directories in it are measured as any other.
+**A directory of records is free in width and its files in length, never in depth**, one that only
+gains files, each a whole record read by its name, as netawiki's `content/` holds a file an entry
+in three languages. It is named as `[layout] records`, by the author's word of 2026-12-30, and holds
+no code. The directories in it are measured as any other.
 
 ## `each` is the verb for everything else
 
