@@ -139,7 +139,7 @@ let texts = (table: table, key, where) =>
   }
 
 let layoutOf = (root, table: table): Graph.layout => {
-  only(table, "layout", ["packages", "apps", "parts"])
+  only(table, "layout", ["packages", "apps", "parts", "records"])
   {
     root,
     packageDirectories: texts(table, "packages", "layout"),
@@ -148,6 +148,7 @@ let layoutOf = (root, table: table): Graph.layout => {
     | _ => texts(table, "apps", "layout")
     },
     parts: texts(table, "parts", "layout"),
+    records: texts(table, "records", "layout"),
   }
 }
 

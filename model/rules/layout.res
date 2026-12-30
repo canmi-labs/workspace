@@ -150,7 +150,7 @@ let rules: array<Rule.t> = [
   },
   {
     name: "tree-wide",
-    says: "No directory but a repository's root holds more than `widest` entries",
+    says: "No directory but a repository's root, a part or a directory of records holds more than `widest` entries",
     doc,
     held: Check("shape"),
     layer: Form,

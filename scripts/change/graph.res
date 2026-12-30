@@ -12,6 +12,8 @@ type layout = {
   appRoots: array<string>,
   /** Each directory that is another repository's root kept whole inside this one, as a root. */
   parts: array<string>,
+  /** Each directory of records, which only gains files, free in width. */
+  records: array<string>,
 }
 
 /** dependency -> its dependents, or path -> what reads it. */

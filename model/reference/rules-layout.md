@@ -92,7 +92,7 @@ A repository's task for a verb of `dryRunVerbs` takes --dry-run.
 
 ### tree-wide
 
-No directory but a repository's root holds more than `widest` entries.
+No directory but a repository's root, a part or a directory of records holds more than `widest` entries.
 
 - doc: [docs/repos.md](../../docs/repos.md)
 - held by: check part `shape`

@@ -6,6 +6,7 @@ let layout = (): Graph.layout => {
   packageDirectories: [],
   appRoots: ["apps/control", "apps/data"],
   parts: [],
+  records: [],
 }
 
 describe("an app", () => {

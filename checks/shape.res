@@ -23,9 +23,10 @@ let parentOf = path => {
 
 /**
  * Every way `files` break the layout rules, by rule and path; `cargo` is the root Cargo.toml, and
- * each of `parts` stands as a root does, its width free and depth counted from it.
+ * each of `parts` stands as a root does, its width free and depth counted from it. Each of
+ * `records` is free in width alone.
  */
-let located = (files: array<string>, ~cargo: option<string>, ~parts=[]): array<(
+let located = (files: array<string>, ~cargo: option<string>, ~parts=[], ~records=[]): array<(
   string,
   string,
   string,
@@ -41,7 +42,7 @@ let located = (files: array<string>, ~cargo: option<string>, ~parts=[]): array<(
   ->Array.forEach(path =>
     if path != "." {
       let count = inside(path)->Array.length
-      if count > Layout.widest && !(parts->Array.includes(path)) {
+      if count > Layout.widest && !(Array.concat(parts, records)->Array.includes(path)) {
         found->Array.push((
           "tree-wide",
           path,
@@ -104,11 +105,11 @@ let located = (files: array<string>, ~cargo: option<string>, ~parts=[]): array<(
   found
 }
 
-let ruled = (files, ~cargo, ~parts=[]) =>
-  located(files, ~cargo, ~parts)->Array.map(((rule, _, says)) => (rule, says))
+let ruled = (files, ~cargo, ~parts=[], ~records=[]) =>
+  located(files, ~cargo, ~parts, ~records)->Array.map(((rule, _, says)) => (rule, says))
 
-let problems = (files, ~cargo, ~parts=[]) =>
-  ruled(files, ~cargo, ~parts)->Array.map(((_, says)) => says)
+let problems = (files, ~cargo, ~parts=[], ~records=[]) =>
+  ruled(files, ~cargo, ~parts, ~records)->Array.map(((_, says)) => says)
 
 /** Since when a directory too wide or too deep has been so, by the files under it. */
 let onset = (~root, rule, path, ~at=?) =>
@@ -120,16 +121,19 @@ let onset = (~root, rule, path, ~at=?) =>
   }
 
 /** A tree's findings over what version control keeps, `Layout.unshaped` passed over. */
-let measured = (tree: Lines.tree): array<Form_layer.finding> =>
+let measured = (tree: Lines.tree): array<Form_layer.finding> => {
+  let layout = Project.read(tree.root)->Result.map(declared => declared.layout)
   located(
     tree.paths->Array.filter(path => !Layout.unshaped(path)),
     ~cargo=tree.bytes("Cargo.toml")->Option.map(Node.chunkText),
-    ~parts=Project.read(tree.root)->Result.mapOr([], declared => declared.layout.parts),
+    ~parts=layout->Result.mapOr([], one => one.parts),
+    ~records=layout->Result.mapOr([], one => one.records),
   )->Array.map(((rule, path, says)): Form_layer.finding => {
     rule,
     says,
     onset: () => onset(~root=tree.root, rule, path, ~at=?tree.at),
   })
+}
 
 /** A repository's findings over its working copy. */
 let tagged = (~root) => measured(Lines.disk(root))

@@ -28,6 +28,15 @@ describe("the shape of a tree", () => {
     expect(Shape.problems([`part/${path}/file.md`], ~cargo=None, ~parts=["part"]))->toEqual([])
   })
 
+  test("leaves a declared directory of records free in width, and no deeper than another", () => {
+    let wide = Array.fromInitializer(~length=Layout.widest + 1, at => `kept/${Int.toString(at)}.md`)
+    expect(Shape.problems(wide, ~cargo=None, ~records=["kept"]))->toEqual([])
+    let path =
+      Array.fromInitializer(~length=Layout.deepest + 1, at => Int.toString(at + 1))->Array.join("/")
+    let deep = [`kept/${path}/file.md`]
+    expect(Shape.problems(deep, ~cargo=None, ~records=["kept"])->Array.length)->toBe(1)
+  })
+
   test("keeps the root to configuration, its Cargo.toml virtual and its rules in docs", () => {
     expect(
       Shape.problems(
